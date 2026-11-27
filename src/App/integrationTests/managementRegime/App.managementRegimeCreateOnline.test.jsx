@@ -60,7 +60,7 @@ describe('Online', () => {
     // form empty
     expect(screen.getByTestId('name-input')).toHaveValue('')
     expect(screen.getByTestId('secondary-name-input')).toHaveValue('')
-    expect(screen.getByTestId('year-established-input')).toHaveValue(null)
+    expect(screen.getByTestId('year-established-input')).toHaveValue('')
     expect(screen.getByTestId('area-input')).toHaveValue(null)
 
     const parties = screen.getByTestId('parties')
@@ -105,7 +105,7 @@ describe('Online', () => {
     // Wait for formik to reinitialize with saved data on the edit page
     await waitFor(() => expect(screen.getByTestId('name-input')).toHaveValue('Rebecca'))
     expect(screen.getByTestId('secondary-name-input')).toHaveValue('Becca')
-    expect(screen.getByTestId('year-established-input')).toHaveValue(1980)
+    expect(screen.getByTestId('year-established-input')).toHaveValue('1980')
     expect(screen.getByTestId('area-input')).toHaveValue(40)
     await waitFor(() =>
       expect(
@@ -179,7 +179,7 @@ describe('Online', () => {
     // edits persisted
     expect(screen.getByTestId('name-input')).toHaveValue('Rebecca')
     expect(screen.getByTestId('secondary-name-input')).toHaveValue('Becca')
-    expect(screen.getByTestId('year-established-input')).toHaveValue(1980)
+    expect(screen.getByTestId('year-established-input')).toHaveValue('1980')
     expect(screen.getByTestId('area-input')).toHaveValue(40)
     expect(within(screen.getByTestId('parties')).getByTestId('parties-ngo-checkbox')).toBeChecked()
     expect(within(screen.getByTestId('rules')).getByTestId('rules-open-access-radio')).toBeChecked()
@@ -218,7 +218,7 @@ describe('Online', () => {
     // edits persisted
     expect(screen.getByTestId('name-input')).toHaveValue('Rebecca')
     expect(screen.getByTestId('secondary-name-input')).toHaveValue('Becca')
-    expect(screen.getByTestId('year-established-input')).toHaveValue(1980)
+    expect(screen.getByTestId('year-established-input')).toHaveValue('1980')
     expect(screen.getByTestId('area-input')).toHaveValue(40)
     expect(within(screen.getByTestId('parties')).getByTestId('parties-ngo-checkbox')).toBeChecked()
     expect(within(screen.getByTestId('rules')).getByTestId('rules-open-access-radio')).toBeChecked()

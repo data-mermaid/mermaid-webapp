@@ -34,6 +34,7 @@ import DeleteRecordButton from '../../DeleteRecordButton'
 import EnhancedPrompt from '../../generic/EnhancedPrompt'
 import IdsNotFound from '../IdsNotFound/IdsNotFound'
 import InputCheckboxGroupWithLabelAndValidation from '../../mermaidInputs/InputCheckboxGroupWithLabelAndValidation'
+import LocaleNumberInput from '../../mermaidInputs/LocaleNumberInput/LocaleNumberInput'
 import InputWithLabelAndValidation from '../../mermaidInputs/InputWithLabelAndValidation'
 import LoadingModal from '../../LoadingModal/LoadingModal'
 import ManagementRulesInput from '../ManagementRulesInput'
@@ -154,9 +155,18 @@ const ManagementRegimeForm = ({ formik, managementComplianceOptions, managementP
         <InputWithLabelAndValidation
           label={t('management_regimes.year_est')}
           id="est_year"
-          type="number"
           testId="year-established"
-          {...formik.getFieldProps('est_year')}
+          renderInput={(inputProps) => (
+            <LocaleNumberInput
+              {...inputProps}
+              name="est_year"
+              value={formik.values.est_year ?? null}
+              onChange={(value) => formik.setFieldValue('est_year', value)}
+              onBlur={formik.handleBlur}
+              decimalPlaces={0}
+              withThousandSeparator={false}
+            />
+          )}
         />
         <InputWithLabelAndValidation
           label={t('management_regimes.area')}

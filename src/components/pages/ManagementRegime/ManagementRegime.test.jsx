@@ -132,7 +132,7 @@ test('Management Regime component - form inputs are initialized with the correct
   // Wait for formik to initialize with fetched data
   await waitFor(() => expect(screen.getByTestId('name-input')).toHaveValue('Management Regimes B'))
   expect(screen.getByTestId('secondary-name-input')).toHaveValue('Management Regimes 2')
-  expect(screen.getByTestId('year-established-input')).toHaveValue(null)
+  expect(screen.getByTestId('year-established-input')).toHaveValue('')
   expect(screen.getByTestId('area-input')).toHaveValue(10)
   const parties = screen.getByTestId('parties')
 
@@ -154,4 +154,50 @@ test('Management Regime component - form inputs are initialized with the correct
 
   expect(screen.getByTestId('compliance-select')).toHaveDisplayValue('none')
   expect(screen.getByTestId('notes-textarea')).toHaveValue('Some notes')
+})
+
+const renderEditManagementRegime = async () => {
+  const { dexiePerUserDataInstance } = getMockDexieInstancesAllSuccess()
+
+  await initiallyHydrateOfflineStorageWithMockData(dexiePerUserDataInstance)
+
+  const { user } = renderAuthenticatedOnline(
+    <Routes>
+      <Route
+        path="/projects/:projectId/management-regimes/:managementRegimeId"
+        element={<ManagementRegime isNewManagementRegime={false} />}
+      />
+    </Routes>,
+    {
+      initialEntries: ['/projects/5/management-regimes/1'],
+      dexiePerUserDataInstance,
+      isSyncInProgressOverride: true,
+    },
+  )
+
+  await waitForElementToBeRemoved(() => screen.queryByTestId('loading-indicator'))
+
+  return { user, dexiePerUserDataInstance }
+}
+
+test('Edit Management Regime - a stored year established shows without a thousands separator', async () => {
+  await renderEditManagementRegime()
+
+  await waitFor(() =>
+    expect(screen.getByTestId('year-established-input')).toHaveDisplayValue('2021'),
+  )
+})
+
+test('Edit Management Regime - year established refuses a decimal', async () => {
+  const { user } = await renderEditManagementRegime()
+
+  const yearInput = screen.getByTestId('year-established-input')
+
+  await waitFor(() => expect(screen.getByTestId('name-input')).not.toHaveValue(''))
+
+  await user.clear(yearInput)
+  await user.type(yearInput, '1999.5')
+  await user.click(screen.getByTestId('name-input'))
+
+  expect(yearInput).toHaveDisplayValue('1999')
 })

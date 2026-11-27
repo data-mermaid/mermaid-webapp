@@ -6,7 +6,7 @@ const getManagementRegimeInitialValues = (managementRegimeRecord) => {
   return {
     name: managementRegimeRecord?.name ?? '',
     name_secondary: managementRegimeRecord?.name_secondary ?? '',
-    est_year: managementRegimeRecord?.est_year ?? '',
+    est_year: managementRegimeRecord?.est_year ?? null,
     size: managementRegimeRecord?.size ?? '',
     parties: managementRegimeRecord?.parties ?? [],
     open_access: managementRegimeRecord?.open_access ?? true,
