@@ -96,7 +96,7 @@ test('Edit Site page - clear latitude or longitude inputs shows inline error val
   const countryInput = await screen.findByTestId('country-input')
 
   // Wait for formik to initialize with fetched data before interacting
-  await waitFor(() => expect(latitudeInput).toHaveValue(-17.3774))
+  await waitFor(() => expect(latitudeInput).toHaveValue('-17.3774'))
 
   await user.clear(latitudeInput)
   await user.click(countryInput)
@@ -148,7 +148,7 @@ test('Edit Site page - enter invalid inputs to latitude shows inline error valid
   const countryInput = screen.getByTestId('country-input')
 
   // Wait for formik to initialize with fetched data before interacting
-  await waitFor(() => expect(latitudeInput).toHaveValue(-17.3774))
+  await waitFor(() => expect(latitudeInput).toHaveValue('-17.3774'))
 
   await user.clear(latitudeInput)
   await user.type(latitudeInput, '91')
@@ -189,12 +189,12 @@ test('Edit Site page - enter invalid inputs to longitude shows inline error vali
   const countryInput = screen.getByTestId('country-input')
 
   // Wait for formik to initialize with fetched data before interacting
-  await waitFor(() => expect(longitudeInput).toHaveValue(179.4206))
+  await waitFor(() => expect(longitudeInput).toHaveValue('179.4206'))
 
   await user.click(longitudeInput)
   await user.clear(longitudeInput)
   await user.type(longitudeInput, '181')
-  await waitFor(() => expect(longitudeInput).toHaveValue(181))
+  await waitFor(() => expect(longitudeInput).toHaveValue('181'))
   await user.click(countryInput)
 
   await screen.findByTestId('longitude-validation')
@@ -205,5 +205,144 @@ test('Edit Site page - enter invalid inputs to longitude shows inline error vali
   await user.type(longitudeInput, '20')
   await user.click(countryInput)
 
+  await waitFor(() => expect(screen.getByTestId('save-button-site-form')).toBeEnabled())
+})
+
+const renderEditSite = async ({ coordinates } = {}) => {
+  const { dexiePerUserDataInstance } = getMockDexieInstancesAllSuccess()
+
+  await initiallyHydrateOfflineStorageWithMockData(dexiePerUserDataInstance)
+
+  if (coordinates) {
+    const site = await dexiePerUserDataInstance.project_sites.get('1')
+
+    await dexiePerUserDataInstance.project_sites.put({
+      ...site,
+      location: { ...site.location, coordinates },
+    })
+  }
+
+  const { user } = renderAuthenticatedOnline(
+    <Routes>
+      <Route path="/projects/:projectId/sites/:siteId" element={<Site isNewSite={false} />} />
+    </Routes>,
+    {
+      initialEntries: ['/projects/5/sites/1'],
+      dexiePerUserDataInstance,
+      isSyncInProgressOverride: true,
+    },
+  )
+
+  await waitForElementToBeRemoved(() => screen.queryByTestId('loading-indicator'))
+
+  return { user }
+}
+
+test('Edit Site page - a 7th coordinate decimal is rounded to 6 when the field loses focus', async () => {
+  const { user } = await renderEditSite()
+
+  const latitudeInput = screen.getByTestId('latitude-input')
+
+  await waitFor(() => expect(latitudeInput).toHaveDisplayValue('-17.3774'))
+
+  await user.clear(latitudeInput)
+  await user.type(latitudeInput, '12.1234567')
+  await user.click(screen.getByTestId('country-input'))
+
+  expect(latitudeInput).toHaveDisplayValue('12.123457')
+})
+
+test('Edit Site page - a coordinate typed with a comma decimal separator is stored as a number', async () => {
+  const originalLanguage = navigator.language
+  Object.defineProperty(navigator, 'language', { value: 'de-DE', configurable: true })
+
+  try {
+    const { user } = await renderEditSite()
+
+    const latitudeInput = screen.getByTestId('latitude-input')
+    const longitudeInput = screen.getByTestId('longitude-input')
+
+    await waitFor(() => expect(latitudeInput).toHaveDisplayValue('-17,3774'))
+
+    await user.clear(latitudeInput)
+    await user.type(latitudeInput, '1,5')
+    await user.click(screen.getByTestId('country-input'))
+
+    // The swap moves the stored value into the other field, which formats it again from the
+    // number. A string such as "1,5" would not survive that round trip.
+    await user.click(screen.getAllByRole('button', { name: /sites.swap_coordinates/ })[0])
+
+    expect(longitudeInput).toHaveDisplayValue('1,5')
+    expect(latitudeInput).toHaveDisplayValue('179,4206')
+  } finally {
+    Object.defineProperty(navigator, 'language', { value: originalLanguage, configurable: true })
+  }
+})
+
+test('Edit Site page - a negative coordinate can be typed and the coordinate fields ask for the full keyboard', async () => {
+  const { user } = await renderEditSite()
+
+  const latitudeInput = screen.getByTestId('latitude-input')
+  const longitudeInput = screen.getByTestId('longitude-input')
+
+  await waitFor(() => expect(latitudeInput).toHaveDisplayValue('-17.3774'))
+
+  // The iOS numeric keypads have no minus key.
+  expect(latitudeInput).toHaveAttribute('inputmode', 'text')
+  expect(longitudeInput).toHaveAttribute('inputmode', 'text')
+
+  await user.clear(latitudeInput)
+  await user.type(latitudeInput, '-17.5')
+  await user.click(screen.getByTestId('country-input'))
+
+  expect(latitudeInput).toHaveDisplayValue('-17.5')
+  expect(screen.queryByTestId('latitude-validation')).toBeEmptyDOMElement()
+})
+
+test('Edit Site page - the swap button swaps latitude and longitude', async () => {
+  const { user } = await renderEditSite()
+
+  const latitudeInput = screen.getByTestId('latitude-input')
+  const longitudeInput = screen.getByTestId('longitude-input')
+
+  await waitFor(() => expect(latitudeInput).toHaveDisplayValue('-17.3774'))
+
+  await user.click(screen.getAllByRole('button', { name: /sites.swap_coordinates/ })[0])
+
+  expect(latitudeInput).toHaveDisplayValue('179.4206')
+  expect(longitudeInput).toHaveDisplayValue('-17.3774')
+})
+
+test('Edit Site page - moving through the untouched coordinates leaves the form clean', async () => {
+  const { user } = await renderEditSite()
+
+  const latitudeInput = screen.getByTestId('latitude-input')
+  const longitudeInput = screen.getByTestId('longitude-input')
+
+  await waitFor(() => expect(latitudeInput).toHaveDisplayValue('-17.3774'))
+
+  await user.click(latitudeInput)
+  await user.click(longitudeInput)
+  await user.click(screen.getByTestId('country-input'))
+
+  expect(latitudeInput).toHaveDisplayValue('-17.3774')
+  expect(longitudeInput).toHaveDisplayValue('179.4206')
+  expect(screen.getByTestId('save-button-site-form')).toBeDisabled()
+})
+
+test('Edit Site page - stored coordinates with more than 6 decimals are rounded when the field loses focus', async () => {
+  const { user } = await renderEditSite({ coordinates: [179.42061234, -17.37741234] })
+
+  const latitudeInput = screen.getByTestId('latitude-input')
+  const longitudeInput = screen.getByTestId('longitude-input')
+
+  await waitFor(() => expect(latitudeInput).toHaveDisplayValue('-17.37741234'))
+
+  await user.click(latitudeInput)
+  await user.click(longitudeInput)
+  await user.click(screen.getByTestId('country-input'))
+
+  expect(latitudeInput).toHaveDisplayValue('-17.377412')
+  expect(longitudeInput).toHaveDisplayValue('179.420612')
   await waitFor(() => expect(screen.getByTestId('save-button-site-form')).toBeEnabled())
 })
