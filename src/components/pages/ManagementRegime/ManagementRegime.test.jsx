@@ -133,7 +133,7 @@ test('Management Regime component - form inputs are initialized with the correct
   await waitFor(() => expect(screen.getByTestId('name-input')).toHaveValue('Management Regimes B'))
   expect(screen.getByTestId('secondary-name-input')).toHaveValue('Management Regimes 2')
   expect(screen.getByTestId('year-established-input')).toHaveValue('')
-  expect(screen.getByTestId('area-input')).toHaveValue(10)
+  expect(screen.getByTestId('area-input')).toHaveValue('10')
   const parties = screen.getByTestId('parties')
 
   expect(within(parties).getByTestId('parties-ngo-checkbox')).not.toBeChecked()
@@ -200,4 +200,54 @@ test('Edit Management Regime - year established refuses a decimal', async () => 
   await user.click(screen.getByTestId('name-input'))
 
   expect(yearInput).toHaveDisplayValue('1999')
+})
+
+test('Edit Management Regime - area is rounded to 3 decimals when the field loses focus', async () => {
+  const { user } = await renderEditManagementRegime()
+
+  const areaInput = screen.getByTestId('area-input')
+
+  await waitFor(() => expect(areaInput).toHaveDisplayValue('123'))
+
+  await user.clear(areaInput)
+  await user.type(areaInput, '5.3333')
+  await user.click(screen.getByTestId('name-input'))
+
+  expect(areaInput).toHaveDisplayValue('5.333')
+})
+
+test('Edit Management Regime - emptying year established and area saves null', async () => {
+  const { user, dexiePerUserDataInstance } = await renderEditManagementRegime()
+  const putSpy = vi.spyOn(dexiePerUserDataInstance.project_managements, 'put')
+
+  const yearInput = screen.getByTestId('year-established-input')
+  const areaInput = screen.getByTestId('area-input')
+
+  await waitFor(() => expect(areaInput).toHaveDisplayValue('123'))
+
+  await user.clear(yearInput)
+  await user.clear(areaInput)
+  await user.click(screen.getByTestId('name-input'))
+  await user.click(screen.getByTestId('save-button-management-regime-form'))
+
+  await waitFor(() =>
+    expect(putSpy).toHaveBeenCalledWith(expect.objectContaining({ est_year: null, size: null })),
+  )
+})
+
+test('Edit Management Regime - moving through the untouched year and area leaves the form clean', async () => {
+  const { user } = await renderEditManagementRegime()
+
+  const yearInput = screen.getByTestId('year-established-input')
+  const areaInput = screen.getByTestId('area-input')
+
+  await waitFor(() => expect(areaInput).toHaveDisplayValue('123'))
+
+  await user.click(yearInput)
+  await user.click(areaInput)
+  await user.click(screen.getByTestId('name-input'))
+
+  expect(yearInput).toHaveDisplayValue('2021')
+  expect(areaInput).toHaveDisplayValue('123')
+  expect(screen.getByTestId('save-button-management-regime-form')).toBeDisabled()
 })

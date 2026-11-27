@@ -61,7 +61,7 @@ describe('Online', () => {
     expect(screen.getByTestId('name-input')).toHaveValue('')
     expect(screen.getByTestId('secondary-name-input')).toHaveValue('')
     expect(screen.getByTestId('year-established-input')).toHaveValue('')
-    expect(screen.getByTestId('area-input')).toHaveValue(null)
+    expect(screen.getByTestId('area-input')).toHaveValue('')
 
     const parties = screen.getByTestId('parties')
 
@@ -106,7 +106,7 @@ describe('Online', () => {
     await waitFor(() => expect(screen.getByTestId('name-input')).toHaveValue('Rebecca'))
     expect(screen.getByTestId('secondary-name-input')).toHaveValue('Becca')
     expect(screen.getByTestId('year-established-input')).toHaveValue('1980')
-    expect(screen.getByTestId('area-input')).toHaveValue(40)
+    expect(screen.getByTestId('area-input')).toHaveValue('40')
     await waitFor(() =>
       expect(
         within(screen.getByTestId('parties')).getByTestId('parties-ngo-checkbox'),
@@ -180,7 +180,7 @@ describe('Online', () => {
     expect(screen.getByTestId('name-input')).toHaveValue('Rebecca')
     expect(screen.getByTestId('secondary-name-input')).toHaveValue('Becca')
     expect(screen.getByTestId('year-established-input')).toHaveValue('1980')
-    expect(screen.getByTestId('area-input')).toHaveValue(40)
+    expect(screen.getByTestId('area-input')).toHaveValue('40')
     expect(within(screen.getByTestId('parties')).getByTestId('parties-ngo-checkbox')).toBeChecked()
     expect(within(screen.getByTestId('rules')).getByTestId('rules-open-access-radio')).toBeChecked()
     expect(screen.getByTestId('compliance-select')).toHaveDisplayValue('somewhat')
@@ -219,7 +219,7 @@ describe('Online', () => {
     expect(screen.getByTestId('name-input')).toHaveValue('Rebecca')
     expect(screen.getByTestId('secondary-name-input')).toHaveValue('Becca')
     expect(screen.getByTestId('year-established-input')).toHaveValue('1980')
-    expect(screen.getByTestId('area-input')).toHaveValue(40)
+    expect(screen.getByTestId('area-input')).toHaveValue('40')
     expect(within(screen.getByTestId('parties')).getByTestId('parties-ngo-checkbox')).toBeChecked()
     expect(within(screen.getByTestId('rules')).getByTestId('rules-open-access-radio')).toBeChecked()
     expect(screen.getByTestId('compliance-select')).toHaveDisplayValue('somewhat')

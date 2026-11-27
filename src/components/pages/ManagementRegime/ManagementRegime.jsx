@@ -171,10 +171,18 @@ const ManagementRegimeForm = ({ formik, managementComplianceOptions, managementP
         <InputWithLabelAndValidation
           label={t('management_regimes.area')}
           id="size"
-          type="number"
           unit="ha"
           testId="area"
-          {...formik.getFieldProps('size')}
+          renderInput={(inputProps) => (
+            <LocaleNumberInput
+              {...inputProps}
+              name="size"
+              value={formik.values.size ?? null}
+              onChange={(value) => formik.setFieldValue('size', value)}
+              onBlur={formik.handleBlur}
+              decimalPlaces={3}
+            />
+          )}
         />
         <InputCheckboxGroupWithLabelAndValidation
           required={false}
