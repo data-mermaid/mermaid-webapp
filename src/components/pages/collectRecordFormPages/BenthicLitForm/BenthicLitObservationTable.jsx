@@ -29,7 +29,7 @@ import BenthicPitLitObservationSummaryStats from '../../../BenthicPitLitObservat
 import getObservationValidationInfo, {
   getCellMarkProps,
 } from '../CollectRecordFormPage/getObservationValidationInfo'
-import InputNumberNumericCharactersOnly from '../../../generic/InputNumberNumericCharctersOnly/InputNumberNumericCharactersOnly'
+import LocaleNumberInput from '../../../mermaidInputs/LocaleNumberInput/LocaleNumberInput'
 import ObservationValidationInfo from '../ObservationValidationInfo'
 import ObservationAutocomplete from '../../../ObservationAutocomplete/ObservationAutocomplete'
 import LabelWithTooltip from '../../../ColumnHeaderToolTip/LabelWithTooltip'
@@ -128,7 +128,7 @@ const BenthicLitObservationsTable = ({
         attribute,
         bleaching_status: bleachingStatus,
         growth_form = '',
-        length = '',
+        length,
       } = observation
       const isCoral = coralAttributeIds.has(attribute)
       const isBleachingCellEditable = isBleachingOn && isCoral
@@ -187,10 +187,7 @@ const BenthicLitObservationsTable = ({
         })
       }
 
-      const handleLengthChange = (event) => {
-        const regExNumbers = new RegExp(/\D/g)
-        const newValue = event.target.value.replace(regExNumbers, '')
-
+      const handleLengthChange = (newValue) => {
         setAreObservationsInputsDirty(true)
         observationsDispatch({
           type: 'updateLength',
@@ -280,8 +277,10 @@ const BenthicLitObservationsTable = ({
             </Select>
           </Td>
           <Td {...getCellMarkProps(cellMarks, 'length')} $align="right">
-            <InputNumberNumericCharactersOnly
-              value={length}
+            <LocaleNumberInput
+              id={`length-${observationId}`}
+              value={length ?? null}
+              decimalPlaces={0}
               aria-labelledby="length-label"
               onChange={handleLengthChange}
               onKeyDown={(event) =>
