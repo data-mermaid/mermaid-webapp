@@ -80,12 +80,12 @@ describe('Offline', () => {
     expect(screen.getByTestId('management-select')).toHaveDisplayValue(
       'Management Regimes C [Management Regimes 3]',
     )
-    expect(screen.getByTestId('depth-input')).toHaveValue(45)
+    expect(screen.getByTestId('depth-input')).toHaveValue('45')
     expect(screen.getByTestId('sample-date-input')).toHaveValue('2021-03-02')
     expect(screen.getByTestId('sample-time-input')).toHaveValue('11:55')
-    expect(screen.getByTestId('transect-number-input')).toHaveValue(2)
+    expect(screen.getByTestId('transect-number-input')).toHaveValue('2')
     expect(screen.getByTestId('label-input')).toHaveValue('FB-2')
-    expect(screen.getByTestId('len-surveyed-input')).toHaveValue(6)
+    expect(screen.getByTestId('len-surveyed-input')).toHaveValue('6')
     expect(screen.getByTestId('width-select')).toHaveDisplayValue('2 m')
     expect(screen.getByTestId('size-bin-select')).toHaveDisplayValue('5.0')
     expect(screen.getByTestId('reef-slope-select')).toHaveDisplayValue('flat')
@@ -272,13 +272,13 @@ describe('Offline', () => {
 
     await user.clear(depthInput)
     await user.type(depthInput, '45')
-    await waitFor(() => expect(depthInput).toHaveValue(45))
+    await waitFor(() => expect(depthInput).toHaveValue('45'))
 
     await user.click(screen.getByTestId('save-button'))
 
     expect(await screen.findByTestId('save-button'))
 
-    expect(await screen.findByTestId('depth-input')).toHaveValue(45)
+    expect(await screen.findByTestId('depth-input')).toHaveValue('45')
   })
 
   test('count keeps whole numbers', async () => {
