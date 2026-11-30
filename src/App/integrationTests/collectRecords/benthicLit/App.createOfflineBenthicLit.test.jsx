@@ -44,7 +44,7 @@ const saveBenthicLitRecord = async (user) => {
   )
 
   await user.type(depthInput, '10000')
-  expect(depthInput).toHaveValue(10000)
+  expect(depthInput).toHaveValue('10,000')
 
   await user.type(sampleDateInput, '2021-04-21')
   expect(sampleDateInput).toHaveValue('2021-04-21')
@@ -53,13 +53,13 @@ const saveBenthicLitRecord = async (user) => {
   expect(sampleTimeInput).toHaveValue('12:34')
 
   await user.type(transectNumberInput, '56')
-  expect(transectNumberInput).toHaveValue(56)
+  expect(transectNumberInput).toHaveValue('56')
 
   await user.type(labelInput, 'some label')
   expect(labelInput).toHaveValue('some label')
 
   await user.type(transectLengthInput, '2')
-  expect(transectLengthInput).toHaveValue(2)
+  expect(transectLengthInput).toHaveValue('2')
 
   await user.selectOptions(reefSlopeInput, 'c04bcf7e-2d5a-48d3-817a-5eb2a213b6fa')
   await waitFor(() =>
@@ -139,12 +139,12 @@ describe('Offline', () => {
       expect(screen.getByTestId('management-select')).toHaveDisplayValue(
         'Management Regimes B [Management Regimes 2]',
       )
-      expect(screen.getByTestId('depth-input')).toHaveValue(10000)
+      expect(screen.getByTestId('depth-input')).toHaveValue('10,000')
       expect(screen.getByTestId('sample-date-input')).toHaveValue('2021-04-21')
       expect(screen.getByTestId('sample-time-input')).toHaveValue('12:34')
-      expect(within(form).getByTestId('transect-number-input')).toHaveValue(56)
+      expect(within(form).getByTestId('transect-number-input')).toHaveValue('56')
       expect(within(form).getByTestId('label-input')).toHaveValue('some label')
-      expect(screen.getByTestId('len-surveyed-input')).toHaveValue(2)
+      expect(screen.getByTestId('len-surveyed-input')).toHaveValue('2')
       expect(screen.getByTestId('reef-slope-select')).toHaveDisplayValue('flat')
       expect(screen.getByTestId('visibility-select')).toHaveDisplayValue('1-5m - poor')
       expect(screen.getByTestId('current-select')).toHaveDisplayValue('high')
@@ -220,12 +220,12 @@ describe('Offline', () => {
       expect(screen.getByTestId('management-select')).toHaveDisplayValue(
         'Management Regimes B [Management Regimes 2]',
       )
-      expect(screen.getByTestId('depth-input')).toHaveValue(10000)
+      expect(screen.getByTestId('depth-input')).toHaveValue('10,000')
       expect(screen.getByTestId('sample-date-input')).toHaveValue('2021-04-21')
       expect(screen.getByTestId('sample-time-input')).toHaveValue('12:34')
-      expect(screen.getByTestId('transect-number-input')).toHaveValue(56)
+      expect(screen.getByTestId('transect-number-input')).toHaveValue('56')
       expect(screen.getByTestId('label-input')).toHaveValue('some label')
-      expect(screen.getByTestId('len-surveyed-input')).toHaveValue(2)
+      expect(screen.getByTestId('len-surveyed-input')).toHaveValue('2')
       expect(screen.getByTestId('reef-slope-select')).toHaveDisplayValue('flat')
       expect(screen.getByTestId('notes-textarea')).toHaveValue('some notes')
     })
