@@ -80,12 +80,12 @@ describe('Offline', () => {
       expect(screen.getByTestId('management-select')).toHaveDisplayValue(
         'Management Regimes B [Management Regimes 2]',
       )
-      expect(screen.getByTestId('depth-input')).toHaveValue(10000)
+      expect(screen.getByTestId('depth-input')).toHaveValue('10,000')
       expect(screen.getByTestId('sample-date-input')).toHaveValue('2021-04-21')
       expect(screen.getByTestId('sample-time-input')).toHaveValue('12:34')
-      expect(screen.getByTestId('transect-number-input')).toHaveValue(56)
+      expect(screen.getByTestId('transect-number-input')).toHaveValue('56')
       expect(screen.getByTestId('label-input')).toHaveValue('some label')
-      expect(screen.getByTestId('len-surveyed-input')).toHaveValue(2)
+      expect(screen.getByTestId('len-surveyed-input')).toHaveValue('2')
       expect(screen.getByTestId('width-select')).toHaveDisplayValue('10m')
       expect(screen.getByTestId('size-bin-select')).toHaveDisplayValue('1')
       expect(screen.getByTestId('reef-slope-select')).toHaveDisplayValue('flat')
@@ -165,12 +165,12 @@ describe('Offline', () => {
       expect(screen.getByTestId('management-select')).toHaveDisplayValue(
         'Management Regimes B [Management Regimes 2]',
       )
-      expect(screen.getByTestId('depth-input')).toHaveValue(10000)
+      expect(screen.getByTestId('depth-input')).toHaveValue('10,000')
       expect(screen.getByTestId('sample-date-input')).toHaveValue('2021-04-21')
       expect(screen.getByTestId('sample-time-input')).toHaveValue('12:34')
-      expect(screen.getByTestId('transect-number-input')).toHaveValue(56)
+      expect(screen.getByTestId('transect-number-input')).toHaveValue('56')
       expect(screen.getByTestId('label-input')).toHaveValue('some label')
-      expect(screen.getByTestId('len-surveyed-input')).toHaveValue(2)
+      expect(screen.getByTestId('len-surveyed-input')).toHaveValue('2')
       expect(screen.getByTestId('width-select')).toHaveDisplayValue('10m')
       expect(screen.getByTestId('size-bin-select')).toHaveDisplayValue('1')
       expect(screen.getByTestId('reef-slope-select')).toHaveDisplayValue('flat')
