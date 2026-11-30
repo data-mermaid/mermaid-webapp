@@ -21,6 +21,8 @@ const COUNT_PROPERTIES = [
   'count_dead',
 ]
 
+const PERCENT_COVER_TEST_IDS = ['percent-hard-input', 'percent-soft-input', 'percent-algae-input']
+
 const countsAsText = (observation) => ({
   ...observation,
   ...Object.fromEntries(
@@ -82,17 +84,46 @@ describe('Bleaching observation number inputs', () => {
     expect(countInput).toHaveDisplayValue('12')
   })
 
-  test('percent cover keeps whole numbers', async () => {
+  test.each(PERCENT_COVER_TEST_IDS)('%s keeps up to two decimal places', async (testId) => {
     const { user } = await renderBleachingRecord()
 
-    const percentInput = screen.getAllByTestId('percent-hard-input')[0]
+    const percentInput = screen.getAllByTestId(testId)[0]
+
+    expect(percentInput).toHaveAttribute('inputmode', 'decimal')
 
     await user.clear(percentInput)
     await user.type(percentInput, '12.5')
     await user.tab()
 
-    expect(percentInput).toHaveDisplayValue('12')
+    expect(percentInput).toHaveDisplayValue('12.5')
+
+    await user.clear(percentInput)
+    await user.type(percentInput, '12.346')
+    await user.tab()
+
+    expect(percentInput).toHaveDisplayValue('12.35')
   })
+
+  test.each(PERCENT_COVER_TEST_IDS)(
+    '%s refuses a keystroke that takes it over 100',
+    async (testId) => {
+      const { user } = await renderBleachingRecord()
+
+      const percentInput = screen.getAllByTestId(testId)[0]
+
+      await user.clear(percentInput)
+      await user.type(percentInput, '101')
+
+      expect(percentInput).toHaveDisplayValue('10')
+      expect(screen.getByText('forms.number_maximum')).toHaveAttribute('role', 'status')
+
+      await user.clear(percentInput)
+      await user.type(percentInput, '100')
+      await user.tab()
+
+      expect(percentInput).toHaveDisplayValue('100')
+    },
+  )
 
   test('percent cover saved as text by older versions is saved back as numbers', async () => {
     const { user, dexiePerUserDataInstance } = await renderBleachingRecord()

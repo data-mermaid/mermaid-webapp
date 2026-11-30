@@ -162,7 +162,8 @@ const PercentCoverObservationTable = ({
           <Td {...getCellMarkProps(cellMarks, 'percent_hard', 'total')} $align="right">
             <LocaleNumberInput
               id={`percent-hard-${observationId}`}
-              decimalPlaces={0}
+              decimalPlaces={2}
+              max={100}
               aria-labelledby="hard-coral-percent-cover-label"
               value={percent_hard ?? null}
               data-testid="percent-hard-input"
@@ -177,7 +178,8 @@ const PercentCoverObservationTable = ({
           <Td {...getCellMarkProps(cellMarks, 'percent_soft', 'total')} $align="right">
             <LocaleNumberInput
               id={`percent-soft-${observationId}`}
-              decimalPlaces={0}
+              decimalPlaces={2}
+              max={100}
               aria-labelledby="soft-coral-percent-cover-label"
               value={percent_soft ?? null}
               data-testid="percent-soft-input"
@@ -190,7 +192,8 @@ const PercentCoverObservationTable = ({
           <Td {...getCellMarkProps(cellMarks, 'percent_algae', 'total')} $align="right">
             <LocaleNumberInput
               id={`percent-algae-${observationId}`}
-              decimalPlaces={0}
+              decimalPlaces={2}
+              max={100}
               aria-labelledby="microalgae-percent-cover-label"
               value={percent_algae ?? null}
               data-testid="percent-algae-input"
