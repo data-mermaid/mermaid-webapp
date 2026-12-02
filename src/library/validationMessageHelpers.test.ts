@@ -274,11 +274,7 @@ test('every validation message key the helper uses exists in the English transla
 
 describe('getValidationMessage for bleaching on Benthic PIT and LIT', () => {
   test('coral rows with no status are counted, with "observation" for one', async () => {
-    // Tests run i18n in cimode, which skips plural keys, so this renders the helper's own call
-    // through a real English instance
-    const english = createInstance()
-    await english.init({ lng: 'en', resources: { en: { translation: en } } })
-    vi.spyOn(i18n, 't').mockImplementation(english.t.bind(english))
+    await renderThroughRealEnglish()
 
     const getMessage = (count: number) =>
       getValidationMessage({ code: 'missing_bleaching_status', context: { count } })
