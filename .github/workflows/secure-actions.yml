@@ -23,10 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      checks: write
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2  # v2.22.2
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a  # v2.22.4
         with:
           egress-policy: audit
 
@@ -34,7 +33,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: sparkgeo/github-actions/.github/actions/github-actionlint@349a429e52e0ee3c79345ac70f5e9e38b97cffaf
+      - uses: sparkgeo/github-actions/.github/actions/github-actionlint@a5647a7330aed6f5706430181cb7a96833b0d1ed
 
   # Static security analysis of workflow/action YAML with zizmor.
   # Uploads SARIF findings to the Security tab.
@@ -46,7 +45,7 @@ jobs:
       security-events: write
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@dc2769abcc0fcfbadfc1df54081c1608579ef6b2  # v2.22.2
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a  # v2.22.4
         with:
           egress-policy: audit
 
@@ -54,6 +53,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: sparkgeo/github-actions/.github/actions/zizmor@349a429e52e0ee3c79345ac70f5e9e38b97cffaf
+      - uses: sparkgeo/github-actions/.github/actions/zizmor@a5647a7330aed6f5706430181cb7a96833b0d1ed
         with:
           advanced-security: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
