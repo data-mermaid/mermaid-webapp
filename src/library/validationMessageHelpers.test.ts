@@ -272,6 +272,22 @@ test('every validation message key the helper uses exists in the English transla
   expect(missing).toEqual([])
 })
 
+describe('getValidationMessage for bleaching on Benthic PIT and LIT', () => {
+  test('coral rows with no status are counted, with "observation" for one', async () => {
+    await renderThroughRealEnglish()
+
+    const getMessage = (count: number) =>
+      getValidationMessage({ code: 'missing_bleaching_status', context: { count } })
+
+    expect(getMessage(1)).toBe(
+      '1 coral observation has no bleaching status. It is left out of the bleaching percentages.',
+    )
+    expect(getMessage(3)).toBe(
+      '3 coral observations have no bleaching status. They are left out of the bleaching percentages.',
+    )
+  })
+})
+
 describe('getMessageColumns', () => {
   test.each([
     [{ code: 'required', name: 'size_list_required_validator' }, ['size']],
