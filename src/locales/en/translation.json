@@ -1303,6 +1303,7 @@
   "bleaching_status": {
     "na": "NA",
     "normal": "Normal",
+    "not_recorded": "Not recorded",
     "pale": "Pale",
     "partially_bleached": "Partially bleached",
     "fully_bleached": "Fully bleached",

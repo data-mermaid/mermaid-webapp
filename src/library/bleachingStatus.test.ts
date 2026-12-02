@@ -47,7 +47,7 @@ describe('fillBleachingStatuses', () => {
 })
 
 describe('parseBleachingStatusValue', () => {
-  it('reads NA as no status, not as Normal', () => {
+  it('reads Not recorded as no status, not as Normal', () => {
     expect(parseBleachingStatusValue('')).toBeNull()
   })
 })
@@ -72,7 +72,7 @@ describe('getBleachingStatusAfterAttributeChange', () => {
     ).toBe(BLEACHING_STATUS_NORMAL)
   })
 
-  it('keeps the status, NA included, between two coral attributes', () => {
+  it('keeps the status, Not recorded included, between two coral attributes', () => {
     expect(
       getBleachingStatusAfterAttributeChange(
         { attribute: 'acropora', bleaching_status: 3 },
@@ -111,7 +111,7 @@ describe('getBleachedStatusPercents', () => {
 
   it.each([
     [
-      'PIT counts observations, with Normal in the base and NA and other coral types left out',
+      'PIT counts observations, with Normal in the base and Not recorded and other coral types left out',
       'pit',
       [
         { attribute: 'acropora', bleaching_status: BLEACHING_STATUS_NORMAL },

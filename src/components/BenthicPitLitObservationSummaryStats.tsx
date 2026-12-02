@@ -106,7 +106,7 @@ const BenthicPitLitObservationSummaryStats = ({
 }: BenthicPitLitObservationSummaryStatsProps) => {
   const { t } = useTranslation()
   // Held here, not in BleachingCoralTypeRows, so a coral type keeps its open state when all its
-  // observations go to NA (which removes its rows) and then get a status again.
+  // observations go to Not recorded (which removes its rows) and then get a status again.
   const [isHardCoralOpen, setIsHardCoralOpen] = useState(true)
   const [isSoftCoralOpen, setIsSoftCoralOpen] = useState(false)
 
