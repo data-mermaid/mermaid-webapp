@@ -143,8 +143,8 @@ describe('Benthic LIT bleaching', () => {
 
     expect(bleachingSelects[0]).toHaveDisplayValue('bleaching_status.na')
     expect(bleachingSelects[3]).toHaveDisplayValue('bleaching_status.partially_bleached')
-    // Reopening must not fill a coral row's NA with Normal
-    expect(bleachingSelects[4]).toHaveDisplayValue('bleaching_status.na')
+    // Reopening must not fill a coral row's Not recorded with Normal
+    expect(bleachingSelects[4]).toHaveDisplayValue('bleaching_status.not_recorded')
     expect(bleachingSelects[5]).toBeEnabled()
     expect(bleachingSelects[5]).toHaveDisplayValue('bleaching_status.pale')
   })

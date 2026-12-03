@@ -2,8 +2,8 @@ import type { TFunction } from 'i18next'
 
 import { roundToOneDecimal } from './numbers/roundToOneDecimal'
 
-// The ids match BLEACHING_STATUS_CHOICES in mermaid-api. A null or missing bleaching_status is
-// NA: not assessed, not coral, or a coral observation whose bleaching wasn't recorded.
+// The ids match BLEACHING_STATUS_CHOICES in mermaid-api. A null or missing bleaching_status means
+// no status: a coral observation shows it as Not recorded, any other observation as NA.
 export const BLEACHING_STATUS_NORMAL = 0
 
 const BLEACHING_STATUSES = [
@@ -14,17 +14,23 @@ const BLEACHING_STATUSES = [
   { id: 4, translationKey: 'bleaching_status.recent_bleaching_mortality' },
 ] as const
 
-const NA_OPTION_VALUE = ''
+const NOT_RECORDED_OPTION_VALUE = ''
 
-/** The options a coral observation's Bleaching select offers: the five statuses, then NA. */
+/**
+ * The options a coral observation's Bleaching select offers: the five statuses, then Not
+ * recorded.
+ */
 export const getBleachingStatusOptions = (t: TFunction) => [
   ...BLEACHING_STATUSES.map(({ id, translationKey }) => ({ value: id, label: t(translationKey) })),
-  { value: NA_OPTION_VALUE, label: t('bleaching_status.na') },
+  { value: NOT_RECORDED_OPTION_VALUE, label: t('bleaching_status.not_recorded') },
 ]
 
-/** The status to store for a Bleaching select value. NA is mapped first: `Number('')` is Normal. */
+/**
+ * The status to store for a Bleaching select value. Not recorded is mapped first: `Number('')`
+ * is Normal.
+ */
 export const parseBleachingStatusValue = (optionValue: string) =>
-  optionValue === NA_OPTION_VALUE ? null : Number(optionValue)
+  optionValue === NOT_RECORDED_OPTION_VALUE ? null : Number(optionValue)
 
 // Formik holds a select's value as a string; the record stores a boolean.
 export const INCLUDE_BLEACHING_YES = 'true'
@@ -84,7 +90,7 @@ interface ObservationWithBleachingStatus {
 
 /**
  * Sets every coral observation with no status to Normal. Call it only when bleaching is switched
- * on: afterwards, a coral observation with no status is one the diver set to NA.
+ * on: afterwards, a coral observation with no status is one the diver set to Not recorded.
  */
 export const fillBleachingStatuses = <T extends ObservationWithBleachingStatus>(
   observations: T[],
@@ -98,7 +104,8 @@ export const fillBleachingStatuses = <T extends ObservationWithBleachingStatus>(
 
 /**
  * An observation's status after its attribute changes: NA if the new attribute is not coral,
- * Normal if it has just become coral, and unchanged (NA included) between two coral attributes.
+ * Normal if it has just become coral, and unchanged (Not recorded included) between two coral
+ * attributes.
  */
 export const getBleachingStatusAfterAttributeChange = (
   { attribute, bleaching_status: bleachingStatus }: ObservationWithBleachingStatus,
@@ -132,9 +139,9 @@ export const clearBleachingStatuses = <T extends ObservationWithBleachingStatus>
 const BLEACHED_STATUSES = BLEACHING_STATUSES.filter(({ id }) => id !== BLEACHING_STATUS_NORMAL)
 
 /**
- * Each bleached status's share of one coral type's observations that have a status, so NA is
- * left out. PIT counts observations; LIT weights them by length, as % cover does. Null when no
- * observation of the type has a status, since there is nothing to take a share of.
+ * Each bleached status's share of one coral type's observations that have a status, so Not
+ * recorded is left out. PIT counts observations; LIT weights them by length, as % cover does.
+ * Null when no observation of the type has a status, since there is nothing to take a share of.
  */
 export const getBleachedStatusPercents = (
   observations: ObservationWithBleachingStatus[],
