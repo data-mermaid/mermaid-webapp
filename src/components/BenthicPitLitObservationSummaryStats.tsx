@@ -1,5 +1,6 @@
 import React, { useId, useMemo, useState } from 'react'
 import { styled } from 'styled-components'
+import theme from '../theme'
 import { roundToOneDecimal } from '../library/numbers/roundToOneDecimal'
 import { sortArrayByObjectKey } from '../library/arrays/sortArrayByObjectKey'
 import { ObservationsSummaryStats, Td, Th, Tr } from './generic/Table/table'
@@ -43,6 +44,19 @@ const CoralTypeToggle = styled(ButtonThatLooksLikeLink)`
   font-weight: inherit;
 `
 
+// The bleaching rows are shares of a different total from the cover rows above, so a rule sets
+// them apart. The specificity beats ObservationsSummaryStats' row styles.
+const BleachingHeadingTr = styled(Tr)`
+  &&& > th {
+    border-top: ${theme.spacing.borderSmall} solid ${theme.color.tableBorderColor};
+  }
+`
+
+const StatusTh = styled(Th)`
+  padding-left: ${theme.spacing.xlarge};
+  font-weight: 400;
+`
+
 interface BleachedStatusPercent {
   id: number
   translationKey: string
@@ -84,7 +98,7 @@ const BleachingCoralTypeRows = ({
       <tbody id={statusRowsId} hidden={!isOpen}>
         {statusPercents.map(({ id, translationKey, percent }) => (
           <Tr key={id}>
-            <Th>{`% ${t(translationKey)}`}</Th>
+            <StatusTh>{`% ${t(translationKey)}`}</StatusTh>
             <Td>{percent}</Td>
           </Tr>
         ))}
@@ -197,9 +211,9 @@ const BenthicPitLitObservationSummaryStats = ({
       {hardCoralPercents || softCoralPercents ? (
         <>
           <tbody>
-            <Tr>
+            <BleachingHeadingTr>
               <Th colSpan={2}>{t('observations.bleaching_summary_heading')}</Th>
-            </Tr>
+            </BleachingHeadingTr>
           </tbody>
           {hardCoralPercents ? (
             <BleachingCoralTypeRows
