@@ -18,7 +18,7 @@
     "@mantine/core": "^9.8.2",
     "@mantine/hooks": "^9.8.2",
     "@mui/material": "^5.15.16",
-    "@sentry/react": "^10.75.0",
+    "@sentry/react": "^11.18.0",
     "@turf/bbox": "^7.4.0",
     "@turf/bbox-polygon": "^7.4.0",
     "@turf/boolean-contains": "^7.4.0",
