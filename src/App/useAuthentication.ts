@@ -16,8 +16,13 @@ const NETWORK_ERROR_MESSAGES = [
   'Load failed',
 ]
 
+// auth0-spa-js wraps fetch in its own timeout (httpTimeoutInSeconds, 10 s by default) and
+// rejects with a plain Error carrying this message when /oauth/token takes longer than that.
+const AUTH0_FETCH_TIMEOUT_MESSAGE = "Timeout when executing 'fetch'"
+
 export const isNetworkError = (error: unknown): boolean =>
-  error instanceof TypeError && NETWORK_ERROR_MESSAGES.includes(error.message)
+  (error instanceof TypeError && NETWORK_ERROR_MESSAGES.includes(error.message)) ||
+  (error instanceof Error && error.message === AUTH0_FETCH_TIMEOUT_MESSAGE)
 
 interface DexieCurrentUserInstance {
   currentUser: {
@@ -68,7 +73,7 @@ const useAuthentication = ({
         return
       }
 
-      // A dropped connection on the refresh-token request. auth0-spa-js has already retried it
+      // A dropped or timed-out connection on the refresh-token request. auth0-spa-js has already retried it
       // three times and the next getAccessTokenSilently call tries again, so this is network
       // noise rather than an Auth0 fault: keep a breadcrumb for context, but don't report it or
       // tell the user authentication failed.

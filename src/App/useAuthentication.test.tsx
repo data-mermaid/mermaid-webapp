@@ -54,6 +54,16 @@ test('a network failure refreshing the token is not reported to Sentry or shown 
   expect(toast.error).not.toHaveBeenCalled()
 })
 
+test('an auth0-spa-js fetch timeout refreshing the token is not reported to Sentry or shown to the user', async () => {
+  const getAccessTokenSilently = mountWithTokenError(new Error("Timeout when executing 'fetch'"))
+
+  await waitFor(() => expect(Sentry.addBreadcrumb).toHaveBeenCalled())
+
+  expect(getAccessTokenSilently).toHaveBeenCalled()
+  expect(Sentry.captureException).not.toHaveBeenCalled()
+  expect(toast.error).not.toHaveBeenCalled()
+})
+
 test('other token errors are still reported to Sentry and shown to the user', async () => {
   const error = new Error('invalid_grant')
   mountWithTokenError(error)
@@ -72,9 +82,16 @@ test('isNetworkError recognises the fetch failure message of each browser', () =
   expect(isNetworkError(new TypeError('Load failed'))).toBe(true)
 })
 
+test("isNetworkError recognises auth0-spa-js's fetch timeout", () => {
+  expect(isNetworkError(new Error("Timeout when executing 'fetch'"))).toBe(true)
+})
+
 test('isNetworkError rejects errors that only look like network failures', () => {
   expect(isNetworkError(new Error('Failed to fetch'))).toBe(false)
   expect(isNetworkError(new TypeError('Cannot read properties of undefined'))).toBe(false)
   expect(isNetworkError(new Error('Timeout'))).toBe(false)
   expect(isNetworkError('Failed to fetch')).toBe(false)
+  expect(isNetworkError(new Error("Timeout when executing 'fetch' (custom)"))).toBe(false)
+  expect(isNetworkError("Timeout when executing 'fetch'")).toBe(false)
+  expect(isNetworkError(new Error('invalid_grant'))).toBe(false)
 })
