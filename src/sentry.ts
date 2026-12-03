@@ -33,6 +33,21 @@ export function initSentry() {
     // xbrowser comes from an extension autofill routine, and the Object Not
     // Found message from the CefSharp runtime behind Outlook's link scanner.
     ignoreErrors: [/Object Not Found Matching Id/, /xbrowser is not defined/],
+    // Collect request bodies hold survey data and requests carry a bearer token,
+    // so keep collection restrictive. Leaving this unset collects all of it.
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: {
+        request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+        response: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+      },
+      httpBodies: [],
+      urlQueryParams: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+    },
+    // captureMessage is used for informational events such as the offline
+    // switch. A stack trace would count those as errors in release health.
+    attachStacktrace: false,
     // Sample 10% of transactions in production; 100% elsewhere for visibility
     tracesSampleRate: import.meta.env.VITE_ENVIRONMENT === 'production' ? 0.1 : 1.0,
   })
