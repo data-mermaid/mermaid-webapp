@@ -16,6 +16,7 @@ import InputWithLabelAndValidation from '../../../mermaidInputs/InputWithLabelAn
 import TextareaWithLabelAndValidation from '../../../mermaidInputs/TextareaWithLabelAndValidation'
 import InputSelectWithLabelAndValidation from '../../../mermaidInputs/InputSelectWithLabelAndValidation'
 import IncludeBleachingInput from '../../../mermaidInputs/IncludeBleachingInput'
+import GatedFeature from '../../../generic/GatedFeature'
 import { HelperTextLink } from '../../../generic/links'
 import { links } from '../../../../link_constants'
 
@@ -255,16 +256,18 @@ const BenthicLitTransectInputs = ({
           unit="m"
           helperText={t('sample_units.transect_length_surveyed_info')}
         />
-        <IncludeBleachingInput
-          areValidationsShowing={areValidationsShowing}
-          coralAttributeIds={coralAttributeIds}
-          formik={formik}
-          ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
-          markBleachingValidationsStale={markBleachingValidationsStale}
-          observationsReducer={observationsReducer}
-          unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
-          validationsApiData={validationsApiData}
-        />
+        <GatedFeature featureFlag="pitlit_bleaching">
+          <IncludeBleachingInput
+            areValidationsShowing={areValidationsShowing}
+            coralAttributeIds={coralAttributeIds}
+            formik={formik}
+            ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
+            markBleachingValidationsStale={markBleachingValidationsStale}
+            observationsReducer={observationsReducer}
+            unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
+            validationsApiData={validationsApiData}
+          />
+        </GatedFeature>
         <InputSelectWithLabelAndValidation
           label={t('reef_slope')}
           required={false}
