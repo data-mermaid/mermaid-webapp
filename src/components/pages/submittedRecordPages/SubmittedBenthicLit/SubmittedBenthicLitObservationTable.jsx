@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   choicesPropType,
@@ -12,6 +12,10 @@ import { StyledOverflowWrapper } from '../../collectRecordFormPages/CollectingFo
 import { getObjectById } from '../../../../library/getObjectById'
 import { getOptions } from '../../../../library/getOptions'
 import BenthicPitLitObservationSummaryStats from '../../../BenthicPitLitObservationSummaryStats'
+import {
+  getBleachingStatusLabel,
+  getCoralAttributeIdsByType,
+} from '../../../../library/bleachingStatus'
 
 const SubmittedBenthicLitObservationTable = ({
   benthicAttributeOptions,
@@ -19,8 +23,16 @@ const SubmittedBenthicLitObservationTable = ({
   submittedRecord = undefined,
 }) => {
   const { t } = useTranslation()
-  const { obs_benthic_lits } = submittedRecord
+  const { include_bleaching: includeBleaching, obs_benthic_lits } = submittedRecord
   const growthFormOptions = getOptions(choices.growthforms.data)
+  const coralAttributeIdsByType = useMemo(
+    () => getCoralAttributeIdsByType(benthicAttributeOptions),
+    [benthicAttributeOptions],
+  )
+  const coralAttributeIds = useMemo(
+    () => new Set([...coralAttributeIdsByType.hardCoral, ...coralAttributeIdsByType.softCoral]),
+    [coralAttributeIdsByType],
+  )
 
   const observationsBenthicLit = obs_benthic_lits.map((item, index) => (
     <Tr key={item.id}>
@@ -28,6 +40,11 @@ const SubmittedBenthicLitObservationTable = ({
       <Td $align="right">{getObjectById(benthicAttributeOptions, item.attribute)?.label}</Td>
       <Td $align="right">{getObjectById(growthFormOptions, item.growth_form)?.label}</Td>
       <Td $align="left">{item.length}</Td>
+      {includeBleaching ? (
+        <Td $align="right">
+          {getBleachingStatusLabel(t, item.bleaching_status, coralAttributeIds.has(item.attribute))}
+        </Td>
+      ) : null}
     </Tr>
   ))
 
@@ -44,6 +61,9 @@ const SubmittedBenthicLitObservationTable = ({
               <TheadItem $align="left">{`${t('observations.length')} (${t(
                 'measurements.centimeter_short',
               )})`}</TheadItem>
+              {includeBleaching ? (
+                <TheadItem $align="right">{t('observations.bleaching')}</TheadItem>
+              ) : null}
             </Tr>
           </thead>
           <tbody>{observationsBenthicLit}</tbody>
@@ -52,6 +72,8 @@ const SubmittedBenthicLitObservationTable = ({
       <UnderTableRow>
         <BenthicPitLitObservationSummaryStats
           benthicAttributeSelectOptions={benthicAttributeOptions}
+          coralAttributeIdsByType={coralAttributeIdsByType}
+          includeBleaching={includeBleaching}
           observations={obs_benthic_lits}
           recordType={'lit'}
         />

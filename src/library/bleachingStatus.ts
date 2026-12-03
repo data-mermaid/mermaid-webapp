@@ -26,6 +26,24 @@ export const getBleachingStatusOptions = (t: TFunction) => [
 ]
 
 /**
+ * A stored status's label on a page where it can't be changed: its name, or with no status, Not
+ * recorded on a coral observation and NA on any other.
+ */
+export const getBleachingStatusLabel = (
+  t: TFunction,
+  bleachingStatus: number | null | undefined,
+  isCoral: boolean,
+) => {
+  const status = BLEACHING_STATUSES.find(({ id }) => id === bleachingStatus)
+
+  if (status) {
+    return t(status.translationKey)
+  }
+
+  return t(isCoral ? 'bleaching_status.not_recorded' : 'bleaching_status.na')
+}
+
+/**
  * The status to store for a Bleaching select value. Not recorded is mapped first: `Number('')`
  * is Normal.
  */

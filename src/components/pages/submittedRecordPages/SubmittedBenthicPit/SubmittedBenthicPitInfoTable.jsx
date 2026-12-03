@@ -33,7 +33,7 @@ const SubmittedBenthicPitInfoTable = ({
     notes,
   } = submittedRecord.benthic_transect
 
-  const { interval_size, interval_start } = submittedRecord
+  const { include_bleaching, interval_size, interval_start } = submittedRecord
 
   const { visibilities, currents, relativedepths, reefslopes, tides } = choices
 
@@ -68,6 +68,10 @@ const SubmittedBenthicPitInfoTable = ({
         <TableRowItem
           title={`${t('observations.interval_start')} (${t('measurements.meter_short')})`}
           value={interval_start}
+        />
+        <TableRowItem
+          title={t('observations.include_bleaching')}
+          value={include_bleaching ? t('yes') : t('no')}
         />
         <TableRowItem title={t('reef_slope')} options={reefslopes.data} value={reef_slope} />
         <TableRowItem title={t('visibility')} options={visibilities.data} value={visibility} />
