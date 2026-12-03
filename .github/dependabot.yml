@@ -16,7 +16,9 @@ updates:
       # Tracks the Node major in .nvmrc.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
-      # TypeScript 7 drops the compiler API that typescript-eslint needs.
+      # typescript-eslint uses the TypeScript compiler API, which TypeScript 7 removes.
+      # This also blocks TypeScript 6, so upgrade majors by hand. Remove this ignore
+      # once `npm view typescript-eslint peerDependencies` accepts TypeScript 7.
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
     # Majors outside the vitest group arrive one per PR.
