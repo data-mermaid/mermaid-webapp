@@ -44,7 +44,7 @@
     "react": "^19.3.1",
     "react-csv": "^2.2.2",
     "react-dom": "^19.3.1",
-    "react-i18next": "^15.5.2",
+    "react-i18next": "^18.0.3",
     "react-router": "^7.18.4",
     "react-table": "^7.6.3",
     "react-toastify": "^11.2.0",
