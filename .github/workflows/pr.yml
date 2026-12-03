@@ -168,7 +168,7 @@ jobs:
       # against a placeholder account and needs no AWS access.
       - name: Configure AWS credentials
         if: github.actor != 'dependabot[bot]'
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           # PR CI assumes the least-privilege read-only role, not the AdministratorAccess
           # deploy role (card 2277). Role name is non-secret; account from the repo secret.
