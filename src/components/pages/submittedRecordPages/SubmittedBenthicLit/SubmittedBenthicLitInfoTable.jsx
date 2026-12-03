@@ -33,6 +33,8 @@ const SubmittedBenthicLitInfoTable = ({
     notes,
   } = submittedRecord.benthic_transect
 
+  const { include_bleaching } = submittedRecord
+
   const { visibilities, currents, relativedepths, reefslopes, tides } = choices
 
   return (
@@ -58,6 +60,10 @@ const SubmittedBenthicLitInfoTable = ({
         <TableRowItem
           title={`${t('sample_units.transect_length_surveyed')} (${t('measurements.meter_short')})`}
           value={len_surveyed}
+        />
+        <TableRowItem
+          title={t('observations.include_bleaching')}
+          value={include_bleaching ? t('yes') : t('no')}
         />
         <TableRowItem title={t('reef_slope')} options={reefslopes.data} value={reef_slope} />
         <TableRowItem title={t('visibility')} options={visibilities.data} value={visibility} />
