@@ -10,6 +10,7 @@ import LocaleNumberInput from './LocaleNumberInput'
 interface ControlledInputProps {
   initialValue?: number | null
   onChangeSpy?: (v: number | null) => void
+  onKeyDownSpy?: (key: string, value: number | null) => void
   decimalPlaces?: number
   max?: number
   allowNegatives?: boolean
@@ -18,15 +19,30 @@ interface ControlledInputProps {
 }
 
 // Stateful wrapper so the controlled component responds to onChange like it would in a form.
-function ControlledInput({ initialValue = null, onChangeSpy, ...rest }: ControlledInputProps) {
+function ControlledInput({
+  initialValue = null,
+  onChangeSpy,
+  onKeyDownSpy,
+  ...rest
+}: ControlledInputProps) {
   const [value, setValue] = useState<number | null>(initialValue ?? null)
   const handleChange = (v: number | null) => {
     setValue(v)
     onChangeSpy?.(v)
   }
+  // Reports the parent's value at keydown, as the observation tables read it on Tab.
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    onKeyDownSpy?.(event.key, value)
+  }
   return (
     <MantineProvider>
-      <LocaleNumberInput id="test" value={value} onChange={handleChange} {...rest} />
+      <LocaleNumberInput
+        id="test"
+        value={value}
+        onChange={handleChange}
+        onKeyDown={handleKeyDown}
+        {...rest}
+      />
     </MantineProvider>
   )
 }
@@ -73,6 +89,32 @@ describe('LocaleNumberInput', () => {
     await user.type(input, '1.239')
     fireEvent.blur(input)
     expect(onChangeSpy).toHaveBeenLastCalledWith(1.24)
+  })
+
+  it('passes the rounded value up as it is typed, before blur', async () => {
+    const onChangeSpy = vi.fn()
+    const { user } = renderUnauthenticatedOffline(
+      <ControlledInput onChangeSpy={onChangeSpy} decimalPlaces={2} />,
+    )
+    const input = screen.getByRole('textbox')
+    await user.type(input, '1.239')
+    expect(onChangeSpy).toHaveBeenLastCalledWith(1.24)
+    expect(input).toHaveDisplayValue('1.239')
+    fireEvent.blur(input)
+    expect(input).toHaveDisplayValue('1.24')
+  })
+
+  it('gives a keydown handler the rounded value before blur', async () => {
+    // Tab on a table's last cell copies the row from the parent's value, and keydown runs
+    // before blur.
+    const onKeyDownSpy = vi.fn()
+    const { user } = renderUnauthenticatedOffline(
+      <ControlledInput onKeyDownSpy={onKeyDownSpy} decimalPlaces={2} />,
+    )
+    const input = screen.getByRole('textbox')
+    await user.type(input, '1.239')
+    fireEvent.keyDown(input, { key: 'Tab', code: 'Tab' })
+    expect(onKeyDownSpy).toHaveBeenLastCalledWith('Tab', 1.24)
   })
 
   it('does not round when value already fits within decimalPlaces', async () => {
