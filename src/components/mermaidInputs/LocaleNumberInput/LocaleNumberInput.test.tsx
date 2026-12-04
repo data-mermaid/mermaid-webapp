@@ -80,13 +80,14 @@ describe('LocaleNumberInput', () => {
     }
   })
 
-  it('rounds to decimalPlaces on blur', async () => {
+  it('rounds to decimalPlaces on blur', () => {
+    // Typed values are rounded as they change, so start from a value the parent supplied.
     const onChangeSpy = vi.fn()
-    const { user } = renderUnauthenticatedOffline(
-      <ControlledInput onChangeSpy={onChangeSpy} decimalPlaces={2} />,
+    renderUnauthenticatedOffline(
+      <ControlledInput initialValue={1.239} onChangeSpy={onChangeSpy} decimalPlaces={2} />,
     )
     const input = screen.getByRole('textbox')
-    await user.type(input, '1.239')
+    fireEvent.focus(input)
     fireEvent.blur(input)
     expect(onChangeSpy).toHaveBeenLastCalledWith(1.24)
   })
