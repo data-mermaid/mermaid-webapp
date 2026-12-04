@@ -36,9 +36,20 @@ const IconWithTooltip = ({ ariaLabel, tooltipContent, maxWidth }: IconWithToolti
       }
     }
 
-    window.addEventListener('pointerdown', handlePointerDown, { capture: true })
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation()
+        setIsOpen(false)
+      }
+    }
 
-    return () => window.removeEventListener('pointerdown', handlePointerDown, { capture: true })
+    window.addEventListener('pointerdown', handlePointerDown, { capture: true })
+    window.addEventListener('keydown', handleKeyDown, { capture: true })
+
+    return () => {
+      window.removeEventListener('pointerdown', handlePointerDown, { capture: true })
+      window.removeEventListener('keydown', handleKeyDown, { capture: true })
+    }
   }, [isOpen])
 
   return (
