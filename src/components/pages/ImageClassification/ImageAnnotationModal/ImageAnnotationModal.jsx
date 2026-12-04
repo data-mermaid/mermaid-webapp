@@ -31,6 +31,8 @@ import { useHttpResponseErrorHandler } from '../../../../App/HttpResponseErrorHa
 import { DEFAULT_MAP_ANIMATION_DURATION } from '../imageClassificationConstants'
 import { useAnnotationSaveQueue } from './useAnnotationSaveQueue'
 import { useTranslation } from 'react-i18next'
+import IconWithTooltip from '../../../generic/IconWithTooltip/IconWithTooltip'
+import ClassifierInfo from './ClassifierInfo'
 
 const EXCLUDE_PARAMS =
   'classification_status,collect_record_id,comments,created_by,created_on,data,id,location,name,num_confirmed,num_unclassified,num_unconfirmed,photo_timestamp,thumbnail,updated_by,updated_on'
@@ -255,6 +257,12 @@ const ImageAnnotationModal = ({
       <EnhancedPrompt shouldPromptTrigger={hasUnsavedChanges} />
       <Modal
         title={dataToReview?.original_image_name ?? ''}
+        titleEndAdornment={
+          <IconWithTooltip
+            ariaLabel={t('image_classification.classifier_info.button_label')}
+            tooltipContent={<ClassifierInfo />}
+          />
+        }
         isOpen
         onDismiss={handleCloseModal}
         maxWidth="fit-content"

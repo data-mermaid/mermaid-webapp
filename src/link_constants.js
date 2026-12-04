@@ -1,6 +1,7 @@
 const imageClassificationLinks = {
   photoPreparationDoc:
     'https://datamermaid.org/documentation/image-classification-photos-preparation',
+  modelExplainedDoc: 'https://datamermaid.org/documentation/image-classification-model-explained',
 }
 export default imageClassificationLinks
 
