@@ -31,6 +31,87 @@ const promptToReload = () => {
   )
 }
 
+const REGISTRATION_RETRY_DELAY_MS = 3000
+
+const registerWorker = () => navigator.serviceWorker.register('/service-worker.js', { scope: '/' })
+
+const getRegistrationExtras = () => ({
+  isNavigatorOnline: navigator.onLine,
+  visibilityState: document.visibilityState,
+})
+
+const showSetupFailedToast = () => {
+  const showToast = () => toast.error(...getToastArguments(i18n.t('offline.setup_failed')))
+  // Registration can fail before the translation file has loaded.
+  if (i18n.isInitialized) {
+    showToast()
+  } else {
+    i18n.on('initialized', showToast)
+  }
+}
+
+const isAbortError = (error: unknown) =>
+  typeof error === 'object' && error !== null && (error as { name?: unknown }).name === 'AbortError'
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+const hasActiveWorker = async () => {
+  try {
+    const registration = await navigator.serviceWorker.getRegistration()
+
+    return Boolean(registration?.active)
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Handles a rejected service worker registration.
+ *
+ * Chrome rejects with an AbortError when it abandons the registration job, for example when the
+ * page navigates away (the Auth0 redirect), the context is torn down, or site storage is cleared
+ * during install. That is transient and not the app's fault, so it is retried once while the page
+ * is still visible, and otherwise reported as a warning. The toast is skipped if a worker is
+ * already active, since offline support is set up regardless. Every other error is a real setup
+ * failure.
+ */
+export const handleRegistrationError = async (
+  error: unknown,
+  { hasRetried = false }: { hasRetried?: boolean } = {},
+): Promise<void> => {
+  if (!isAbortError(error)) {
+    Sentry.captureException(error, { extra: getRegistrationExtras() })
+    showSetupFailedToast()
+
+    return
+  }
+
+  if (!hasRetried && document.visibilityState === 'visible') {
+    await wait(REGISTRATION_RETRY_DELAY_MS)
+
+    if (document.visibilityState === 'visible') {
+      try {
+        await registerWorker()
+
+        return
+      } catch (retryError) {
+        await handleRegistrationError(retryError, { hasRetried: true })
+
+        return
+      }
+    }
+  }
+
+  Sentry.captureMessage(`Service worker registration aborted: ${(error as Error).message}`, {
+    level: 'warning',
+    extra: getRegistrationExtras(),
+  })
+
+  if (!(await hasActiveWorker())) {
+    showSetupFailedToast()
+  }
+}
+
 /**
  * Registers the workbox service worker that vite-plugin-pwa emits as service-worker.js.
  *
@@ -60,20 +141,6 @@ export const registerServiceWorker = () => {
   })
 
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/service-worker.js', { scope: '/' }).catch((error) => {
-      Sentry.captureException(error, {
-        extra: {
-          isNavigatorOnline: navigator.onLine,
-          visibilityState: document.visibilityState,
-        },
-      })
-      // Registration can fail before the translation file has loaded.
-      const showToast = () => toast.error(...getToastArguments(i18n.t('offline.setup_failed')))
-      if (i18n.isInitialized) {
-        showToast()
-      } else {
-        i18n.on('initialized', showToast)
-      }
-    })
+    registerWorker().catch(handleRegistrationError)
   })
 }
