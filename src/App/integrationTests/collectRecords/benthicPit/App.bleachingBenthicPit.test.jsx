@@ -261,4 +261,23 @@ describe('Benthic PIT bleaching', () => {
     expect(bleachingSelects[5]).toBeEnabled()
     expect(bleachingSelects[5]).toHaveDisplayValue('bleaching_status.pale')
   })
+
+  test('hides Include bleaching observations from a user without the pitlit_bleaching feature', async () => {
+    const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
+
+    await initiallyHydrateOfflineStorageWithMockData(dexiePerUserDataInstance)
+    await dexieCurrentUserInstance.currentUser.update(
+      'enforceOnlyOneRecordEverStoredAndOverwritten',
+      { 'user.optional_features': [] },
+    )
+
+    renderAuthenticatedOffline(<App dexieCurrentUserInstance={dexieCurrentUserInstance} />, {
+      initialEntries: ['/projects/5/collecting/benthicpit/50'],
+      dexiePerUserDataInstance,
+      dexieCurrentUserInstance,
+    })
+
+    expect(await screen.findAllByTestId('observation-benthic-attribute-input')).not.toHaveLength(0)
+    expect(screen.queryByTestId('include-bleaching-select')).not.toBeInTheDocument()
+  })
 })
