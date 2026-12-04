@@ -20,3 +20,5 @@ export const IMAGE_CLASSIFICATION_STATUS_LABEL = {
   [IMAGE_CLASSIFICATION_STATUS.completed]: 'Completed',
   [IMAGE_CLASSIFICATION_STATUS.failed]: 'Failed',
 }
+
+export const CLASSIFIER_CREATED_ON = '2026-12-02'
