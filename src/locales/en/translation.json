@@ -53,6 +53,15 @@
   "benthic_photo_quadrats": "Benthic photo quadrats",
   "benthic_pit_lit_habitat": "Benthic: PIT, LIT, PQT, and habitat complexity",
   "biomass": "Biomass",
+  "bleaching_status": {
+    "fully_bleached": "Fully bleached",
+    "na": "NA",
+    "normal": "Normal",
+    "not_recorded": "Not recorded",
+    "pale": "Pale",
+    "partially_bleached": "Partially bleached",
+    "recent_bleaching_mortality": "Recent bleaching mortality"
+  },
   "buttons": {
     "add_row": "Add observation",
     "add_user": "Add user",
@@ -735,10 +744,6 @@
     "hard_coral_cover_info": "Hard coral cover as decimal percentage of quadrat total area (e.g. 33.3).",
     "include_bleaching": "Include bleaching observations",
     "include_bleaching_info": "Turning on bleaching adds a Bleaching column to your observations table, so you can record each coral record's bleaching status, from Normal to Recent bleaching mortality.<br /><protocolLink>Read the protocol</protocolLink><br /><gcrmnLink>GCRMN summary</gcrmnLink>",
-    "turn_off_bleaching_body_one": "This removes the bleaching status from {{count}} observation on this sample unit.",
-    "turn_off_bleaching_body_other": "This removes the bleaching status from {{count}} observations on this sample unit.",
-    "turn_off_bleaching_confirm": "Remove and turn off",
-    "turn_off_bleaching_title": "Turn off bleaching?",
     "interval": "Interval",
     "interval_size": "Interval size",
     "interval_size_info": "Distance between observations on a transect, in meters. May include decimal (e.g. 0.5).",
@@ -783,7 +788,11 @@
     "total_colonies": "Total number of colonies",
     "total_coral_genera": "Total number of coral genera",
     "total_density_units": "Total density (ind/ha)",
-    "trophic_group": "Trophic group"
+    "trophic_group": "Trophic group",
+    "turn_off_bleaching_body_one": "This removes the bleaching status from {{count}} observation on this sample unit.",
+    "turn_off_bleaching_body_other": "This removes the bleaching status from {{count}} observations on this sample unit.",
+    "turn_off_bleaching_confirm": "Remove and turn off",
+    "turn_off_bleaching_title": "Turn off bleaching?"
   },
   "offline": {
     "page_unavailable_offline": "This page is unavailable offline.",
@@ -1230,8 +1239,8 @@
     "high_density": "Fish biomass greater than {{max}} kg/ha",
     "incorrect_observation_count": "Incorrect number of observations; expected {{expectedCount}}",
     "invalid_benthic_transect": "One or more invalid fields: site, management, sample date, transect number, width, depth",
-    "invalid_bleaching_status": "Invalid bleaching status",
     "invalid_bleaching_observation": "Each {{obsType}} must be a positive number, and not blank. Invalid values: {{invalidValues}}",
+    "invalid_bleaching_status": "Invalid bleaching status",
     "invalid_fishbelt_transect": "One or more invalid fields: site, management, sample date, transect number, width, depth",
     "invalid_intervals": "Invalid intervals",
     "invalid_invert_belt_transect": "One or more invalid fields: site, management, sample date, transect number, width, depth",
@@ -1289,7 +1298,7 @@
     "unconfirmed_annotation": "All points must be confirmed",
     "unknown_protocol": "Unknown method",
     "value_not_set": "Value is not set",
-    "zero_or_greater": "Value must be zero or greater"
+    "zero_or_greater": "Value must be a whole number"
   },
   "validations": {
     "edited_revalidate": "Edited. Save and validate again to recheck.",
@@ -1306,14 +1315,5 @@
   "visibility_info": "The horizontal distance at which an object underwater can still be identified.",
   "width": "Width",
   "width_info": "The total width (NOT width to one side of the tape) of the fish belt transect, in meters.",
-  "yes": "Yes",
-  "bleaching_status": {
-    "na": "NA",
-    "normal": "Normal",
-    "not_recorded": "Not recorded",
-    "pale": "Pale",
-    "partially_bleached": "Partially bleached",
-    "fully_bleached": "Fully bleached",
-    "recent_bleaching_mortality": "Recent bleaching mortality"
-  }
+  "yes": "Yes"
 }
