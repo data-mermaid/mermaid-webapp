@@ -116,15 +116,15 @@ export const getFishNameTable = ({
       list-style-type: none;
     }
   `
-  const trophicGroupName = choices.fishgrouptrophics.data?.find(
+  const trophicGroupName = choices?.fishgrouptrophics?.data?.find(
     (item) => item.id === fishNameInfo?.trophic_group,
   )?.name
 
-  const functionalGroupName = choices.fishgroupfunctions.data?.find(
+  const functionalGroupName = choices?.fishgroupfunctions?.data?.find(
     (item) => item.id === fishNameInfo?.functional_group,
   )?.name
 
-  const fishGroupSizeName = choices.fishgroupsizes.data?.find(
+  const fishGroupSizeName = choices?.fishgroupsizes?.data?.find(
     (item) => item.id === fishNameInfo?.group_size,
   )?.name
 
