@@ -69,6 +69,11 @@ export const getFishNameTable = ({
     (item) => item.id === fishNameId,
   )
 
+  if (!fishNameInfo) {
+    // the fish name may be missing from the supplied lists (eg: stale state after proposing a new species)
+    return null
+  }
+
   const tableLanguage = {
     family: i18next.t('observations.family'),
     biomassConstants: i18next.t('observations.biomass_constants'),
@@ -147,7 +152,7 @@ export const getFishNameTable = ({
 
   return (
     <TableContainer>
-      {fishNameInfo.name === 'Others CRCP' ? (
+      {fishNameInfo?.name === 'Others CRCP' ? (
         <FishRefLinkContent />
       ) : (
         <>
