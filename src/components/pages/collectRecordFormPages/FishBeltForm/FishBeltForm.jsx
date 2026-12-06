@@ -214,17 +214,35 @@ const FishBeltForm = ({ isNewRecord = true }) => {
         databaseSwitchboardInstance.getFishSpecies(),
         databaseSwitchboardInstance.getFishGenera(),
         databaseSwitchboardInstance.getFishFamilies(),
-      ]).then(([species, genera, families]) => {
+        databaseSwitchboardInstance.getFishGroupings(),
+      ]).then(([species, genera, families, groupings]) => {
+        if (!isMounted.current) {
+          return
+        }
+
+        const updateFishNameConstants = getFishNameConstants({
+          species,
+          genera,
+          families,
+          groupings,
+        })
+
         const updateFishNameOptions = getFishNameOptions({
           species: getSelectableAttributes(species, currentUser.id),
           genera,
           families,
+          groupings,
         })
 
+        setFishNameConstants(updateFishNameConstants)
         setFishNameOptions(updateFishNameOptions)
+        setFishSpecies(species)
+        setFishGenera(genera)
+        setFishFamilies(families)
+        setFishGroupings(groupings)
       })
     }
-  }, [databaseSwitchboardInstance, currentUser])
+  }, [databaseSwitchboardInstance, currentUser, isMounted])
 
   const onSubmitNewFishSpecies = ({ genusId, genusName, speciesName }) => {
     databaseSwitchboardInstance
