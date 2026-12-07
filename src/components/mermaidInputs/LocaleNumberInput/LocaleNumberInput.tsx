@@ -25,6 +25,8 @@ export interface LocaleNumberInputProps {
   disabled?: boolean
   unit?: string
   alignUnitsLeft?: boolean
+  /** Groups thousands with the locale's separator. Turn off for values such as years. */
+  withThousandSeparator?: boolean
 }
 
 const innerInputStyles = css`
@@ -122,6 +124,17 @@ function floorToDecimalPlaces(value: number, places: number): number {
   return Number((rounded - 10 ** -places).toFixed(places))
 }
 
+function getInputMode(
+  decimalPlaces: number | undefined,
+  allowNegatives: boolean,
+): 'text' | 'numeric' | 'decimal' {
+  if (allowNegatives) {
+    return 'text'
+  }
+
+  return decimalPlaces === 0 ? 'numeric' : 'decimal'
+}
+
 const LocaleNumberInput = ({
   id,
   name,
@@ -141,6 +154,7 @@ const LocaleNumberInput = ({
   disabled = false,
   unit,
   alignUnitsLeft = false,
+  withThousandSeparator = true,
 }: LocaleNumberInputProps) => {
   const { t } = useTranslation()
   const locale = getBrowserLocale()
@@ -258,11 +272,13 @@ const LocaleNumberInput = ({
       // aria-describedby passed as a normal prop is overwritten with undefined.
       // The attributes prop targets the inner input directly and survives. The same applies to
       // inputMode, which NumberInput hardcodes to "decimal" after spreading its other props.
-      // A whole-number field asks for the digits-only mobile keypad instead.
+      // A whole-number field asks for the digits-only mobile keypad instead. The iOS numeric and
+      // decimal keypads have no minus key, so a field that accepts negatives asks for the full
+      // keyboard.
       attributes={{
         input: {
           'aria-describedby': ariaDescribedby,
-          inputMode: decimalPlaces === 0 ? 'numeric' : 'decimal',
+          inputMode: getInputMode(decimalPlaces, allowNegatives),
         },
       }}
       value={displayValue}
@@ -277,7 +293,7 @@ const LocaleNumberInput = ({
       fixedDecimalScale={applyFixedDecimals}
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore — thousandSeparator is a react-number-format prop forwarded via ...others
-      thousandSeparator={thousandSeparator}
+      thousandSeparator={withThousandSeparator ? thousandSeparator : undefined}
       hideControls
       // Over-maximum entries are refused as they are typed. Clamping on blur would swap in a
       // value the user never entered.
