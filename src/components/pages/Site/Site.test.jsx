@@ -7,6 +7,7 @@ import userEvent from '@testing-library/user-event'
 import { initiallyHydrateOfflineStorageWithMockData } from '../../../testUtilities/initiallyHydrateOfflineStorageWithMockData'
 import { getMockDexieInstancesAllSuccess } from '../../../testUtilities/mockDexie'
 import {
+  fireEvent,
   renderAuthenticatedOnline,
   screen,
   waitFor,
@@ -235,7 +236,7 @@ const renderEditSite = async ({ coordinates } = {}) => {
 
   await waitForElementToBeRemoved(() => screen.queryByTestId('loading-indicator'))
 
-  return { user }
+  return { user, dexiePerUserDataInstance }
 }
 
 test('Edit Site page - a 7th coordinate decimal is rounded to 6 when the field loses focus', async () => {
@@ -345,4 +346,29 @@ test('Edit Site page - stored coordinates with more than 6 decimals are rounded 
   expect(latitudeInput).toHaveDisplayValue('-17.377412')
   expect(longitudeInput).toHaveDisplayValue('179.420612')
   await waitFor(() => expect(screen.getByTestId('save-button-site-form')).toBeEnabled())
+})
+
+test('Edit Site page - Enter saves a coordinate edited down to a trailing decimal separator', async () => {
+  const { user, dexiePerUserDataInstance } = await renderEditSite()
+
+  const latitudeInput = screen.getByTestId('latitude-input')
+
+  await waitFor(() => expect(latitudeInput).toHaveDisplayValue('-17.3774'))
+
+  await user.type(screen.getByTestId('notes-textarea'), ' edited')
+  await user.click(latitudeInput)
+  await user.keyboard('{End}{Backspace}{Backspace}{Backspace}{Backspace}')
+  expect(latitudeInput).toHaveDisplayValue('-17.')
+
+  // In a browser, Enter submits the form through the save button, which sits outside it and
+  // links to it with form="site-form". user-event does not simulate that, so submit the form
+  // directly. The latitude field keeps focus, as it does on Enter.
+  fireEvent.submit(latitudeInput.form)
+  expect(latitudeInput).toHaveFocus()
+
+  await waitFor(async () => {
+    const savedSite = await dexiePerUserDataInstance.project_sites.get('1')
+    expect(savedSite.notes).toMatch(/ edited$/)
+    expect(savedSite.location.coordinates).toEqual([179.4206, -17])
+  })
 })

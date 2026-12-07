@@ -223,14 +223,26 @@ const LocaleNumberInput = ({
       committedValue.current = null
       lastExternalValue.current = null
       onChange(null)
-    } else if (typeof val === 'number') {
+    } else {
+      // Mantine sends some valid numbers as strings, such as "12." or "12.30", to keep what is
+      // on screen. The parent still needs the number: Enter can submit a form before blur.
+      // The raw value always uses "." as the separator, whatever the locale displays.
+      const numericValue = typeof val === 'number' ? val : Number(val)
+
+      // Strings that are not yet a number, such as "-", stay on screen only.
+      if (!Number.isFinite(numericValue)) {
+        return
+      }
+
       // Keydown runs before blur, so the parent must already hold the rounded value.
-      const committed = decimalPlaces === undefined ? val : roundToDecimalPlaces(val, decimalPlaces)
+      const committed =
+        decimalPlaces === undefined
+          ? numericValue
+          : roundToDecimalPlaces(numericValue, decimalPlaces)
       committedValue.current = committed
       lastExternalValue.current = committed
       onChange(committed)
     }
-    // Intermediate strings like "1." are reflected in displayValue but not propagated up.
   }
 
   const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
