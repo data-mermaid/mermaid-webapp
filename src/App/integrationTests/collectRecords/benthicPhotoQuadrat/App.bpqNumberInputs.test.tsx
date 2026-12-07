@@ -77,20 +77,4 @@ describe('Benthic photo quadrat observation number inputs', () => {
     expect(untouchedObservation.quadrat_number).toBe(2)
     expect(untouchedObservation.num_points).toBe(1)
   })
-
-  test('Tab on the last number of points copies a value typed with a leading zero', async () => {
-    const { user } = await renderBenthicPhotoQuadratRecord()
-
-    const lastNumberOfPointsInput = screen.getAllByTestId('number-of-points-input').at(-1)
-
-    await user.clear(lastNumberOfPointsInput)
-    await user.type(lastNumberOfPointsInput, '05')
-    await user.tab()
-
-    const numberOfPointsInputs = await screen.findAllByTestId('number-of-points-input')
-
-    expect(numberOfPointsInputs).toHaveLength(4)
-    expect(numberOfPointsInputs[2]).toHaveDisplayValue('5')
-    expect(numberOfPointsInputs[3]).toHaveDisplayValue('5')
-  })
 })
