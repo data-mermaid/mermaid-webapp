@@ -54,13 +54,13 @@
   "benthic_pit_lit_habitat": "Bentik: PIT, LIT, PQT, dan kompleksitas habitat",
   "biomass": "Biomassa",
   "bleaching_status": {
-    "fully_bleached": "Sudah diputihkan sepenuhnya",
-    "na": "NA",
+    "fully_bleached": "Memutih sepenuhnya",
+    "na": "N/A",
     "normal": "Normal",
-    "not_recorded": "Tidak tercatat",
+    "not_recorded": "Tidak dicatat",
     "pale": "Pucat",
-    "partially_bleached": "Terkikis sebagian",
-    "recent_bleaching_mortality": "Angka kematian akibat pemutihan terumbu karang baru-baru ini"
+    "partially_bleached": "Memutih sebagian",
+    "recent_bleaching_mortality": "Mortalitas akibat pemutihan terbaru"
   },
   "buttons": {
     "add_row": "Tambah pengamatan",
@@ -723,7 +723,7 @@
     "benthic_cover_heading": "Tutupan bentik",
     "biomass_constants": "Konstanta Biomassa",
     "bleaching": "Pemutihan",
-    "bleaching_info": "Catatan terumbu karang secara default ditampilkan sebagai \"Normal\" (tidak memutih). Catatan yang bukan terumbu karang ditampilkan sebagai \"NA\".",
+    "bleaching_info": "Pengamatan karang secara default ditetapkan sebagai “Normal” (tidak memutih). Jenis pengamatan lainnya menampilkan “N/A”.",
     "bleaching_severity": "Tingkat keparahan pemutihan",
     "bleaching_summary_heading": "Pemutihan",
     "colonies_bleached": "Pengamatan - Koloni Diputihkan",
@@ -736,7 +736,7 @@
     "hard_coral_cover": "Tutupan % karang keras",
     "hard_coral_cover_info": "Tutupan karang keras sebagai persentase desimal dari luas total kuadrat (misalnya 33,3).",
     "include_bleaching": "Sertakan pengamatan terkait pemutihan",
-    "include_bleaching_info": "Mengaktifkan fitur pemutihan akan menambahkan kolom “Pemutihan” ke tabel pengamatan Anda, sehingga Anda dapat mencatat status pemutihan setiap catatan karang, mulai dari “Normal” hingga “Kematian akibat pemutihan baru-baru ini”.<br /><protocolLink>Baca protokol</protocolLink><br /><gcrmnLink>Ringkasan GCRMN</gcrmnLink>",
+    "include_bleaching_info": "Memilih untuk menyertakan pengamatan pemutihan akan menambahkan kolom “Pemutihan” ke tabel “Pengamatan”. Anda dapat mencatat status pemutihan setiap pengamatan karang, dari “Normal” hingga “Mortalitas pemutihan terkini”.<br /><protocolLink>Baca protokol</protocolLink><br /><gcrmnLink>Ringkasan GCRMN</gcrmnLink>",
     "interval": "Interval",
     "interval_size": "Ukuran Interval",
     "interval_size_info": "Jarak antar pengamatan dalam transek, dalam meter. Dapat menggunakan angka desimal (contoh: 0,5).",
@@ -782,9 +782,9 @@
     "total_coral_genera": "Jumlah total genera karang",
     "total_density_units": "Kepadatan total (ind/ha)",
     "trophic_group": "Kelompok Trofik",
-    "turn_off_bleaching_body_other": "Hal ini menghapus status pemutihan dari pengamat {{count}} pada unit sampel ini.",
-    "turn_off_bleaching_confirm": "Lepaskan dan matikan",
-    "turn_off_bleaching_title": "Mematikan fungsi pemutihan?"
+    "turn_off_bleaching_body_other": "Tindakan ini menghapus status pemutihan dari {{count}} pengamatan pada unit sampel ini.",
+    "turn_off_bleaching_confirm": "Hapus dan nonaktifkan",
+    "turn_off_bleaching_title": "Nonaktifkan pemutihan?"
   },
   "offline": {
     "page_unavailable_offline": "Halaman ini tidak tersedia secara offline.",
@@ -988,7 +988,7 @@
       "validation_ignore": "Validasi ini tidak dapat diabaikan.",
       "validation_reset": "Validasi ini tidak dapat diatur ulang.",
       "validation_unavailable": "Validasi saat ini tidak tersedia untuk unit sampel ini.",
-      "validation_unignore": "Validasi ini tidak dapat dibatalkan."
+      "validation_unignore": "Mengabaikan validasi ini tidak dapat dibatalkan"
     },
     "last_edited_by": "Terakhir disunting oleh",
     "method": "Metode",
@@ -1186,7 +1186,7 @@
     "transfer_unsubmitted_units_from_other": "Transfer {{count}} unit sampel yang belum dikirim dari",
     "unsubmitted_sample_units": "Unit sampel yang tidak dikirimkan",
     "user": "Pengguna",
-    "user_records_unavailable": "Data catatan pengguna saat ini tidak tersedia.",
+    "user_records_unavailable": "Data pengguna saat ini tidak tersedia.",
     "user_roles": "Peran pengguna",
     "users": "Pengguna",
     "users_offline": "Pengguna offline"
@@ -1236,12 +1236,12 @@
     "management_not_found": "Rezim Manajemen tidak tersedia untuk validasi kesamaan",
     "maximum_metres": "Nilainya harus {{max}} m atau kurang",
     "minimum_total_fish_count": "Jumlah total ikan kurang dari {{minimumFishCount}}",
-    "missing_bleaching_status_other": "{{count}} Pengamatan terumbu karang tersebut tidak menunjukkan adanya gejala pemutihan. Oleh karena itu, terumbu karang tersebut tidak dimasukkan ke dalam persentase pemutihan.",
+    "missing_bleaching_status_other": "{{count}} pengamatan karang tidak memiliki status pemutihan. Pengamatan tersebut tidak disertakan dalam persentase pemutihan.",
     "missing_interval_numbers_other": "Interval yang hilang: {{intervals, list}}",
     "missing_quadrats_other": "Bilangan kuadrat yang hilang {{numbers, list}}",
     "no_region_match": "Karang atau ikan belum pernah diamati sebelumnya di wilayah situs",
     "not_part_of_fish_family_subset": "Ikan bukan merupakan bagian dari famili ikan yang ditetapkan proyek",
-    "not_unique_site": "Situs: catatan serupa terdeteksi",
+    "not_unique_site": "Ditemukan lokasi serupa",
     "obs_total_length_toolarge": "Total panjang pengamatan ({{totalLength}} cm) lebih besar dari panjang transek ({{transectLength}} m) + 50%",
     "obs_total_length_toosmall": "Total panjang pengamatan ({{totalLength}} cm) kurang dari 50% panjang transek ({{transectLength}} m)",
     "outside_of_range": "Di luar jangkauan {{min}} dan {{max}}",
@@ -1261,7 +1261,7 @@
     "similar_date_sample_unit": "Unit sampel lain dengan sampel kejadian yang sama memiliki tanggal sampel yang berbeda (+/- 30 hari)",
     "similar_name": "Rezim manajemen lainnya mirip dengan yang satu ini",
     "site_not_found_short": "Halaman tidak ditemukan",
-    "size_bin_required": "Kolom ukuran diperlukan jika suatu pengamatan memiliki ukuran",
+    "size_bin_required": "Kelas ukuran diperlukan untuk mencantumkan ukuran pengamatan",
     "size_larger_than_maximum_expected": "Ukuran lebih besar dari batas maksimum yang diperkirakan",
     "size_larger_than_maximum_observed": "Ukuran lebih besar dari nilai maksimum yang teramati",
     "size_not_positive": "Ukuran harus lebih besar dari nol",
@@ -1272,7 +1272,7 @@
     "unconfirmed_annotation": "Semua poin harus dikonfirmasi",
     "unknown_protocol": "Metode yang tidak dikenal",
     "value_not_set": "Nilai tidak ditetapkan",
-    "zero_or_greater": "Nilainya harus nol atau lebih besar dari nol"
+    "zero_or_greater": "Nilai harus berupa bilangan bulat"
   },
   "validations": {
     "edited_revalidate": "Sudah diedit. Simpan dan validasi lagi untuk memeriksa kembali.",
