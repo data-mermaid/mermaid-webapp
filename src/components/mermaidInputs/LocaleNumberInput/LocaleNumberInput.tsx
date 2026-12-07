@@ -173,6 +173,14 @@ const LocaleNumberInput = ({
   // change or blur.
   const [refusalMessage, setRefusalMessage] = useState<string | null>(null)
 
+  const [isFocused, setIsFocused] = useState(false)
+  const applyFixedDecimals = fixedDecimals && !isFocused
+
+  const handleFocus = (event: React.FocusEvent<HTMLInputElement>) => {
+    setIsFocused(true)
+    onFocus?.(event)
+  }
+
   const isAllowed: NumberInputProps['isAllowed'] = ({ value: rawValue, floatValue }) => {
     // rawValue always uses "." as the separator, whatever the locale displays. The separator
     // itself is let through so that "1.5" stops at "1." rather than running together as "15".
@@ -210,6 +218,7 @@ const LocaleNumberInput = ({
   const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
     const committed = committedValue.current
     setRefusalMessage(null)
+    setIsFocused(false)
 
     // Leaving an intermediate string such as "1." on screen would not match the stored number.
     if (typeof displayValue === 'string') {
@@ -254,13 +263,13 @@ const LocaleNumberInput = ({
       value={displayValue}
       onChange={handleChange}
       onBlur={handleBlur}
-      onFocus={onFocus}
+      onFocus={handleFocus}
       onKeyDown={onKeyDown}
       // eslint-disable-next-line jsx-a11y/no-autofocus
       autoFocus={autoFocus}
       decimalSeparator={decimalSeparator}
-      decimalScale={fixedDecimals ? decimalPlaces : undefined}
-      fixedDecimalScale={fixedDecimals}
+      decimalScale={applyFixedDecimals ? decimalPlaces : undefined}
+      fixedDecimalScale={applyFixedDecimals}
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore — thousandSeparator is a react-number-format prop forwarded via ...others
       thousandSeparator={thousandSeparator}
