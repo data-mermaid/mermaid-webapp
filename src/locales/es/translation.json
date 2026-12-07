@@ -6,17 +6,17 @@
     "app_not_authenticated_or_ready": "MERMAID no se cargó correctamente. Intenta cerrar sesión y volver a iniciarla.",
     "data_not_sync": "MERMAID no pudo sincronizar los datos.",
     "demo_project_exists": "Ya has creado un proyecto de demostración. Solo se permite un proyecto de demostración por usuario.",
-    "mermaid_error": "Error de SIRENA.",
+    "mermaid_error": "Error de MERMAID.",
     "no_server_response": "No se puede comunicar con el servidor. Los cambios se guardan en tu computadora, pero no en línea.",
     "no_sync_data_permission": "No tienes permiso para sincronizar datos con <strong>{{projectName}}</strong>Revise sus notificaciones y consulte con un administrador del proyecto sobre su rol en el proyecto.",
     "unauthorized_user": "El usuario actual no tiene permiso para hacer eso.",
     "unsaved_sync_data": "No se han guardado los siguientes:",
-    "unspecified_error": "Error de SIRENA: por favor contacte con support@datamermaid.org"
+    "unspecified_error": "Error de MERMAID: por favor contacte con support@datamermaid.org"
   },
   "atlas_legend_drawer": {
     "back_reef_slope": "Pendiente del arrecife posterior",
     "benthic_microalgae": "Microalgas bentónicas",
-    "coral_algae": "Coral/Algas",
+    "coral_algae": "Coral/algas",
     "deep_lagoon": "Laguna Profunda",
     "inner_reef_flat": "Planal de arrecife interior",
     "outer_reef_flat": "Plataforma arrecifal exterior",
@@ -55,12 +55,12 @@
   "biomass": "Biomasa",
   "bleaching_status": {
     "fully_bleached": "Totalmente blanqueado",
-    "na": "N / A",
+    "na": "N/A",
     "normal": "Normal",
     "not_recorded": "No registrado",
     "pale": "Pálido",
     "partially_bleached": "Parcialmente blanqueado",
-    "recent_bleaching_mortality": "Mortalidad por blanqueamiento reciente"
+    "recent_bleaching_mortality": "Mortalidad reciente por blanqueamiento"
   },
   "buttons": {
     "add_row": "Añadir observación",
@@ -234,7 +234,7 @@
     "number_maximum": "Arriba a {{max}}",
     "number_whole_only": "Solo números enteros",
     "required_field": "Este campo es obligatorio",
-    "submit_for_review": "Enviar a MERMAID para revisión"
+    "submit_for_review": "Enviar para revisión"
   },
   "gfcr": {
     "add_gfcr_indicators": "GFCR es una asociación global que tiene como objetivo movilizar recursos para apoyar proyectos de conservación y restauración de arrecifes de coral en todo el mundo.",
@@ -484,7 +484,7 @@
       "unclassified_points_other": "{{count}} Puntos sin clasificar",
       "unconfirmed": "Sin confirmar"
     },
-    "attribute_growth_form": "Atributo bentónico / forma de crecimiento",
+    "attribute_growth_form": "Atributo bentónico/forma de crecimiento",
     "benthic_attribute": "Atributo bentónico",
     "buttons": {
       "confirm_all": "Confirmar todo",
@@ -496,15 +496,15 @@
     "classifier_guesses_one": "Conjetura del clasificador",
     "classifier_guesses_other": "Conjeturas del clasificador",
     "classifier_info": {
-      "button_label": "Acerca del modelo de IA",
-      "created": "Creado {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
-      "description": "Entrenado con cuadrículas fotográficas confirmadas por usuarios de MERMAID y con nuevas fuentes de CoralNet. Mayor precisión en la clasificación de corales duros y blandos en comparación con la versión beta.",
+      "button_label": "Acerca del modelo de clasificación de imágenes",
+      "created": "Lanzado el {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
+      "description": "Entrenado con cuadrantes fotográficos validados por usuarios de MERMAID y con nuevas fuentes de CoralNet. Mayor precisión en la clasificación de corales duros y blandos en comparación con la versión beta.",
       "learn_more": "Más información",
-      "model_name": "IA SIRENA V1"
+      "model_name": "Modelo de clasificación de imágenes V1"
     },
     "confidence": "Confianza",
     "confirmed_points": "Puntos confirmados",
-    "confirmed_total": "Confirmados / total",
+    "confirmed_total": "Confirmados/total",
     "duplicate": "Duplicado",
     "errors": {
       "duplicate_file": "Archivo duplicado: {{fileName}}.",
@@ -701,9 +701,9 @@
       "uncropped_photo_example": "Ejemplo sin recortar"
     }
   },
-  "mermaid": "SIRENA",
-  "mermaid_explore": "SIRENA Explorar",
-  "mermaid_logo": "Logotipo de SIRENA",
+  "mermaid": "MERMAID",
+  "mermaid_explore": "MERMAID Explore",
+  "mermaid_logo": "Logotipo de MERMAID",
   "message_type": {
     "error": "error",
     "ignore": "ignorado",
@@ -730,7 +730,7 @@
     "benthic_cover_heading": "Cubierta bentónica",
     "biomass_constants": "Constantes de biomasa",
     "bleaching": "Blanqueamiento",
-    "bleaching_info": "Los registros de coral se muestran por defecto como Normal (sin blanqueamiento). Los registros que no son de coral se muestran como NA.",
+    "bleaching_info": "Observaciones de coral se establecen de forma predeterminada como «Normal» (sin blanqueamiento). Los demás tipos de observaciones muestran «N/A».",
     "bleaching_severity": "Severidad del blanqueamiento",
     "bleaching_summary_heading": "Blanqueamiento",
     "colonies_bleached": "Observaciones - Colonias blanqueadas",
@@ -739,11 +739,11 @@
     "group_size": "Tamaño del grupo",
     "growth_form": "Forma de crecimiento",
     "growth_form_info": "Forma de crecimiento del atributo bentónico observado. Seleccione una forma de crecimiento solo si es relevante para el atributo bentónico (p. ej., ramificación de Acropora).",
-    "hard_coral": "coral duro",
+    "hard_coral": "Coral duro",
     "hard_coral_cover": "Cobertura porcentual de coral duro",
     "hard_coral_cover_info": "Cobertura de coral duro como porcentaje decimal del área total del cuadrante (por ejemplo, 33,3).",
-    "include_bleaching": "Incluir observaciones sobre el blanqueamiento",
-    "include_bleaching_info": "Al activar el blanqueamiento, se añade una columna de Blanqueamiento a la tabla de observaciones, de modo que se puede registrar el estado de blanqueamiento de cada registro de coral, desde Normal hasta mortalidad por blanqueamiento reciente.<br /> <protocolLink>Lea el protocolo</protocolLink><br /> <gcrmnLink>Resumen de GCRMN</gcrmnLink>",
+    "include_bleaching": "Incluir observaciones de blanqueamiento",
+    "include_bleaching_info": "Incluir observaciones de blanqueamiento añade una columna «Blanqueamiento» a la tabla «Observaciones». Puede registrar el estado de blanqueamiento de cada observación de coral, desde «Normal» hasta «Mortalidad reciente por blanqueamiento».<br /> <protocolLink>Lea el protocolo</protocolLink><br /> <gcrmnLink>Resumen de GCRMN</gcrmnLink>",
     "interval": "Intervalo",
     "interval_size": "Tamaño del intervalo",
     "interval_size_info": "Distancia entre observaciones en un transecto, en metros. Puede incluir decimales (p. ej., 0,5).",
@@ -789,10 +789,10 @@
     "total_coral_genera": "Número total de géneros de coral",
     "total_density_units": "Densidad total (ind./ha)",
     "trophic_group": "Grupo trófico",
-    "turn_off_bleaching_body_one": "Esto elimina el estado de blanqueamiento de {{count}} observación en esta unidad de muestra.",
-    "turn_off_bleaching_body_other": "Esto elimina el estado de blanqueamiento de {{count}} observaciones sobre esta unidad de muestra.",
-    "turn_off_bleaching_confirm": "Retire y apague",
-    "turn_off_bleaching_title": "¿Desactivar el blanqueador?"
+    "turn_off_bleaching_body_one": "Esta acción elimina el estado de blanqueamiento de {{count}} observación en esta unidad de muestra.",
+    "turn_off_bleaching_body_other": "Esta acción elimina el estado de blanqueamiento de {{count}} observaciones en esta unidad de muestra.",
+    "turn_off_bleaching_confirm": "Eliminar y desactivar",
+    "turn_off_bleaching_title": "¿Desactivar el blanqueamiento?"
   },
   "offline": {
     "page_unavailable_offline": "Esta página no está disponible sin conexión.",
@@ -952,7 +952,7 @@
     "unknown_project_access": "El administrador de <code>nombre de proyecto desconocido</code> Puedo agregarte a este proyecto.",
     "user_confirm_delete": "¿Estás seguro que deseas eliminar? {{projectName}}?",
     "view_member_emails": "Ver el correo electrónico de los miembros del proyecto",
-    "warning_readonly_active_units": "No puede enviar estos registros de recopilación porque solo tiene acceso de solo lectura a este proyecto. Comuníquese con el administrador del proyecto."
+    "warning_readonly_active_units": "No puede enviar estas unidades de muestreo porque solo tiene acceso de lectura a este proyecto. Póngase en contacto con el administrador del proyecto."
   },
   "propose_new_species": "Proponer nuevas especies...",
   "protocol_titles": {
@@ -974,7 +974,7 @@
   "relative_depth": "Profundidad relativa",
   "relative_depth_info": "Si el muestreo es \"profundo\" o \"superficial\" en relación con otros transectos, independientemente de la profundidad numérica en metros.",
   "remove_as_observer": "Eliminar como observador",
-  "remove_observer_from_record": "Eliminar observador del registro",
+  "remove_observer_from_record": "Eliminar al observador de la unidad de muestreo",
   "remove_sort": "Eliminar clasificación",
   "remove_user": "Eliminar usuario",
   "remove_user_confirmation": "¿Está seguro de que desea eliminar <strong> {{userName}} </strong> como observador?",
@@ -1004,7 +1004,7 @@
       "validation_ignore": "Esta validación no puede ignorarse.",
       "validation_reset": "Esta validación no se puede restablecer.",
       "validation_unavailable": "La validación no está disponible actualmente para este registro.",
-      "validation_unignore": "Esta validación no puede ser ignorada."
+      "validation_unignore": "Ignorar esta validación es irreversible"
     },
     "last_edited_by": "Última edición por",
     "method": "Método",
@@ -1035,10 +1035,10 @@
     "submitted_readonly": "Las unidades de muestra enviadas son de solo lectura.",
     "submitted_readonly_and_movable_by_admin": "Las unidades de muestra enviadas son de solo lectura y solo un administrador puede moverlas a Recopilación.",
     "success": {
-      "record_deleted": "Registro eliminado.",
-      "record_saved": "Registro guardado.",
-      "record_submitted": "Registro enviado.",
-      "record_validated": "Registro validado exitosamente."
+      "record_deleted": "Unidad de muestreo eliminada.",
+      "record_saved": "Unidad de muestreo guardada.",
+      "record_submitted": "Unidad de muestreo enviada.",
+      "record_validated": "Unidad de muestreo validada correctamente."
     },
     "transect_length_surveyed": "Longitud del transecto",
     "transect_length_surveyed_info": "Longitud del transecto de una unidad de muestra, en metros. Puede incluir decimales (p. ej., 50,0).",
@@ -1046,7 +1046,7 @@
     "transfer": "Transferir unidades de muestra",
     "transfer_unsubmitted": "Transferir unidades de muestra no enviadas",
     "validation_announcement": {
-      "description": "La validación ahora es más rápida y muestra todos los errores y advertencias de la unidad de muestra a la vez. Pulse Siguiente para ir directamente a cada uno, corregirlo y, a continuación, enviar.",
+      "description": "La validación ahora es más rápida y muestra todos los errores y advertencias de la unidad de muestra a la vez. Pulse «Siguiente» para ir directamente a cada uno, corregirlo y, a continuación, enviar.",
       "done": "Hecho",
       "read_the_guide": "Lea la guía",
       "title": "Validación más rápida, envío más sencillo"
@@ -1207,7 +1207,7 @@
     "transfer_unsubmitted_units_from_other": "Transferir {{count}} unidades de muestra no enviadas de",
     "unsubmitted_sample_units": "Unidades de muestra no enviadas",
     "user": "Usuario",
-    "user_records_unavailable": "Los datos del registro de usuario no están disponibles actualmente.",
+    "user_records_unavailable": "Los datos del usuario no están disponibles actualmente.",
     "user_roles": "Roles de usuario",
     "users": "Usuarios",
     "users_offline": "Usuarios desconectados"
@@ -1215,13 +1215,13 @@
   "validation_messages": {
     "all_attributes_same_category": "Todos los atributos bentónicos son {{category}}",
     "all_equal": "Todas las observaciones son las mismas",
-    "bleaching_status_not_assessed": "Estado de decoloración establecido, pero Incluir observaciones de decoloración es No",
-    "bleaching_status_not_coral": "El estado de blanqueamiento solo se aplica a los corales duros o blandos.",
-    "count_not_positive": "El recuento debe ser mayor que cero.",
+    "bleaching_status_not_assessed": "El estado de blanqueamiento está definido, pero «Incluir observaciones de blanqueamiento» está establecido en «No»",
+    "bleaching_status_not_coral": "El estado de blanqueamiento solo se aplica a los corales duros o blandos",
+    "count_not_positive": "El recuento debe ser mayor que cero",
     "count_unusually_high": "Recuento inusualmente alto",
-    "count_zero_or_greater": "El recuento debe ser cero o mayor.",
-    "date_before_1900": "La fecha es anterior a 1900.",
-    "date_in_future": "La fecha es en el futuro.",
+    "count_zero_or_greater": "El número debe ser cero o mayor",
+    "date_before_1900": "La fecha es anterior a 1900",
+    "date_in_future": "La fecha es en el futuro",
     "decimal_places_exceeded_one": "Más que {{count}} lugar decimal",
     "decimal_places_exceeded_other": "Más que {{count}} decimales",
     "depth_out_of_range": "El valor debe ser mayor que cero y {{max}} metros o menos",
@@ -1250,7 +1250,7 @@
     "invalid_quadrat_transect": "Uno o más campos no válidos: sitio, gestión, fecha de muestra, número de transecto, profundidad",
     "invalid_sample_date": "Fecha inválida",
     "invalid_score": "Puntuación no válida",
-    "invalid_size": "Tamaño no válido",
+    "invalid_size": "Talla no válida",
     "invalid_total": "La suma de valores no debe ser menor que {{min}} o mayor que {{max}}",
     "large_num_quadrats": "El número de cuadrantes es demasiado grande",
     "len_surveyed_not_positive": "La longitud del transecto debe ser un número no negativo",
@@ -1259,18 +1259,18 @@
     "management_not_found": "Régimen de gestión no disponible para validación de similitud.",
     "maximum_metres": "El valor debe ser {{max}} metros o menos",
     "minimum_total_fish_count": "El recuento total de peces es menor que {{minimumFishCount}}",
-    "missing_bleaching_status_one": "{{count}} La observación de corales no tiene un estado de blanqueamiento. Se excluye de los porcentajes de blanqueamiento.",
-    "missing_bleaching_status_other": "{{count}} Las observaciones de coral no tienen un estado de blanqueamiento. Por lo tanto, no se incluyen en los porcentajes de blanqueamiento.",
+    "missing_bleaching_status_one": "{{count}} observación de coral no tiene estado de blanqueamiento. Esta observación no se incluye en los porcentajes de blanqueamiento.",
+    "missing_bleaching_status_other": "{{count}} observaciones de coral no tienen estado de blanqueamiento. Estas observaciones no se incluyen en los porcentajes de blanqueamiento.",
     "missing_interval_numbers_one": "Intervalo faltante: {{intervals, list}}",
     "missing_interval_numbers_other": "Intervalos faltantes: {{intervals, list}}",
     "missing_quadrats_one": "Número de cuadrante faltante {{numbers, list}}",
     "missing_quadrats_other": "Números de cuadrantes faltantes {{numbers, list}}",
     "no_region_match": "Coral o pez no observado previamente en la región del sitio",
     "not_part_of_fish_family_subset": "Los peces no forman parte de las familias de peces definidas por el proyecto.",
-    "not_unique_site": "Sitio: Se detectaron registros similares",
+    "not_unique_site": "Sitios similares encontrados",
     "obs_total_length_toolarge": "Longitud total de las observaciones ({{totalLength}} cm) es mayor que la longitud del transecto ({{transectLength}} m) + 50%",
     "obs_total_length_toosmall": "Longitud total de las observaciones ({{totalLength}} cm) es menor del 50% de la longitud del transecto ({{transectLength}} metro)",
-    "outside_of_range": "Fuera del alcance de {{min}} y {{max}}",
+    "outside_of_range": "Fuera del intervalo de {{min}} y {{max}}",
     "quadrat_count_differs_from_photos": "El número de cuadrículas no coincide con el número de fotos subidas.",
     "required": "Requerido",
     "required_benthic_attribute": "Atributo bentónico requerido",
@@ -1283,14 +1283,14 @@
     "required_number_of_points": "Número de puntos requeridos",
     "required_quadrat": "Se requiere cuadrante",
     "required_score": "Puntuación requerida",
-    "required_size": "Tamaño requerido",
+    "required_size": "Talla requerida",
     "similar_date_sample_unit": "Otras unidades de muestra con el mismo evento de muestra tienen una fecha de muestra diferente (+/- 30 días).",
     "similar_name": "Existe otro régimen de gestión similar a este.",
     "site_not_found_short": "Sitio no encontrado",
-    "size_bin_required": "Se requiere un intervalo de tamaño cuando una observación tiene un tamaño",
+    "size_bin_required": "Se requiere una clase de talla para incluir la talla de una observación",
     "size_larger_than_maximum_expected": "Tamaño mayor que el máximo esperado",
     "size_larger_than_maximum_observed": "Tamaño mayor que el máximo observado",
-    "size_not_positive": "El tamaño debe ser mayor que cero.",
+    "size_not_positive": "La talla debe ser mayor que cero",
     "system_validation_error": "Error de validación del sistema:",
     "too_few_observations": "Menos que {{min}} observaciones",
     "too_many_observations": "Más que {{max}} observaciones",
@@ -1298,7 +1298,7 @@
     "unconfirmed_annotation": "Todos los puntos deben ser confirmados",
     "unknown_protocol": "Método desconocido",
     "value_not_set": "El valor no está establecido",
-    "zero_or_greater": "El valor debe ser cero o mayor."
+    "zero_or_greater": "El valor debe ser un número entero"
   },
   "validations": {
     "edited_revalidate": "Editado. Guarda y valida de nuevo para comprobarlo.",

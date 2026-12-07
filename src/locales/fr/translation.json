@@ -16,7 +16,7 @@
   "atlas_legend_drawer": {
     "back_reef_slope": "Pente arrière du récif",
     "benthic_microalgae": "Microalgues benthiques",
-    "coral_algae": "Corail/Algues",
+    "coral_algae": "Corail/algues",
     "deep_lagoon": "Lagon profond",
     "inner_reef_flat": "Platière du récif intérieur",
     "outer_reef_flat": "Platière du récif extérieur",
@@ -55,8 +55,8 @@
   "biomass": "Biomasse",
   "bleaching_status": {
     "fully_bleached": "Entièrement blanchi",
-    "na": "N / A",
-    "normal": "Normale",
+    "na": "N/A",
+    "normal": "Normal",
     "not_recorded": "Non enregistré",
     "pale": "Pâle",
     "partially_bleached": "Partiellement blanchi",
@@ -484,7 +484,7 @@
       "unclassified_points_other": "{{count}} Points non classifiés",
       "unconfirmed": "Non confirmé"
     },
-    "attribute_growth_form": "Attribut benthique / forme de croissance",
+    "attribute_growth_form": "Attribut benthique/forme de croissance",
     "benthic_attribute": "Attribut benthique",
     "buttons": {
       "confirm_all": "Tout confirmer",
@@ -496,15 +496,15 @@
     "classifier_guesses_one": "Supposition du classificateur",
     "classifier_guesses_other": "Suppositions du classificateur",
     "classifier_info": {
-      "button_label": "À propos du modèle d'IA",
-      "created": "Créé {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
-      "description": "Entraîné sur des photoquadrats validés par les utilisateurs de MERMAID et sur de nouvelles sources CoralNet. Précision améliorée dans la classification des coraux durs et mous par rapport à la version bêta.",
-      "learn_more": "Apprendre encore plus",
-      "model_name": "IA SIRÈNE V1"
+      "button_label": "À propos du modèle de classification d’images",
+      "created": "Publié le {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
+      "description": "Entraîné à partir de quadrats photographiques validés par les utilisateurs de MERMAID et de nouvelles sources CoralNet. Précision accrue pour la classification des coraux durs et mous par rapport à la version bêta.",
+      "learn_more": "En savoir plus",
+      "model_name": "Modèle de classification d’images V1"
     },
     "confidence": "Confiance",
     "confirmed_points": "Points confirmés",
-    "confirmed_total": "Confirmé / total",
+    "confirmed_total": "Confirmé/total",
     "duplicate": "Double",
     "errors": {
       "duplicate_file": "Fichier en double : {{fileName}}",
@@ -729,10 +729,10 @@
     "avg_soft_coral_cover": "Couverture moyenne des coraux mous (%)",
     "benthic_cover_heading": "Couverture benthique",
     "biomass_constants": "Constantes de biomasse",
-    "bleaching": "Blanchiment",
-    "bleaching_info": "Les données relatives aux coraux sont par défaut considérées comme normales (non blanchies). Les données qui ne concernent pas les coraux affichent NA.",
+    "bleaching": "Blanchissement",
+    "bleaching_info": "Les observations de coraux sont définies par défaut sur « Normal » (non blanchis). Les autres types d’observations affichent « N/A ».",
     "bleaching_severity": "Intensité du blanchiment",
-    "bleaching_summary_heading": "Blanchiment",
+    "bleaching_summary_heading": "Blanchissement",
     "colonies_bleached": "Observations - Colonies blanchies",
     "family": "Famille",
     "functional_group": "Groupe fonctionnel",
@@ -742,8 +742,8 @@
     "hard_coral": "Corail dur",
     "hard_coral_cover": "Pourcentage de couverture des coraux durs",
     "hard_coral_cover_info": "couverture de corail dur en pourcentage décimal de la surface totale du quadrat (ex. 33,3).",
-    "include_bleaching": "Inclure les observations de blanchiment",
-    "include_bleaching_info": "L'activation du blanchiment ajoute une colonne Blanchiment à votre tableau d'observations, ce qui vous permet d'enregistrer l'état de blanchiment de chaque corail, de Normal à Mortalité récente due au blanchiment.<br /> <protocolLink>Lisez le protocole</protocolLink><br /> <gcrmnLink>Résumé du GCRMN</gcrmnLink>",
+    "include_bleaching": "Inclure les observations de blanchissement",
+    "include_bleaching_info": "Choisir d’inclure les observations de blanchissement ajoute une colonne « Blanchissement » au tableau « Observations ». Vous pouvez enregistrer l’état de blanchissement de chaque observation de corail, de « Normal » à « Mortalité récente due au blanchissement ».<br /><protocolLink>Lire le protocole</protocolLink><br /><gcrmnLink>Résumé du GCRMN</gcrmnLink>",
     "interval": "Intervalle",
     "interval_size": "Taille de l'intervalle",
     "interval_size_info": "Distance entre les points d'observation sur un transect, en mètres. Peut inclure une décimale (ex. 0,5).",
@@ -789,10 +789,10 @@
     "total_coral_genera": "Nombre total de genres de coraux",
     "total_density_units": "Densité totale (ind./ha)",
     "trophic_group": "Groupe trophique",
-    "turn_off_bleaching_body_one": "Cela supprime l'état de blanchiment de {{count}} observation sur cet échantillon.",
-    "turn_off_bleaching_body_other": "Cela supprime l'état de blanchiment de {{count}} observations sur cet échantillon.",
-    "turn_off_bleaching_confirm": "Retirer et éteindre",
-    "turn_off_bleaching_title": "Arrêter le blanchiment ?"
+    "turn_off_bleaching_body_one": "Cette action supprime l'état de blanchissement de {{count}} oobservation dans cette unité d’échantillonnage.",
+    "turn_off_bleaching_body_other": "Cette action supprime l'état de blanchissement de {{count}} observations dans cette unité d’échantillonnage.",
+    "turn_off_bleaching_confirm": "Supprimer et désactiver",
+    "turn_off_bleaching_title": "Désactiver le blanchissement ?"
   },
   "offline": {
     "page_unavailable_offline": "Cette page n'est pas disponible hors ligne.",
@@ -952,7 +952,7 @@
     "unknown_project_access": "L'administrateur de <code>nom de projet inconnu</code> peut vous ajouter à ce projet.",
     "user_confirm_delete": "Êtes-vous sûr de vouloir supprimer {{projectName}}?",
     "view_member_emails": "Afficher l'adresse e-mail des membres du projet",
-    "warning_readonly_active_units": "Vous ne pouvez pas soumettre ces données de collecte car vous ne disposez que d'un accès en lecture seule à ce projet. Veuillez contacter l'administrateur du projet."
+    "warning_readonly_active_units": "Vous ne pouvez pas soumettre ces unités d’échantillonnage, car vous ne disposez que d’un accès en lecture seule à ce projet. Veuillez contacter l’administrateur du projet."
   },
   "propose_new_species": "Proposer de nouvelles espèces...",
   "protocol_titles": {
@@ -974,7 +974,7 @@
   "relative_depth": "Profondeur relative",
   "relative_depth_info": "Indique si l'étude est « profonde » ou « peu profonde » par rapport aux autres transects étudiés, indépendamment de la profondeur numérique en mètres.",
   "remove_as_observer": "Retirer en tant qu'observateur",
-  "remove_observer_from_record": "Retirer l'observateur de l'enregistrement",
+  "remove_observer_from_record": "Retirer l’observateur de l’unité d’échantillonnage",
   "remove_sort": "Supprimer le tri",
   "remove_user": "Supprimer l'utilisateur",
   "remove_user_confirmation": "Êtes-vous sûr de vouloir supprimer <strong>{{userName}}</strong> en tant qu'observateur ?",
@@ -1004,7 +1004,7 @@
       "validation_ignore": "Cette validation ne peut être ignorée.",
       "validation_reset": "Cette validation ne peut pas être réinitialisée.",
       "validation_unavailable": "La validation de cet enregistrement est actuellement indisponible.",
-      "validation_unignore": "Cette validation ne peut être ignorée."
+      "validation_unignore": "Ignorer cette validation est irréversible"
     },
     "last_edited_by": "Dernière modification par",
     "method": "Méthode",
@@ -1035,10 +1035,10 @@
     "submitted_readonly": "Les échantillons soumis sont en lecture seule.",
     "submitted_readonly_and_movable_by_admin": "Les échantillons soumis sont en lecture seule et ne peuvent être déplacés vers la zone de Collecte que par un administrateur.",
     "success": {
-      "record_deleted": "Enregistrement supprimé.",
-      "record_saved": "Enregistrement sauvegardé.",
-      "record_submitted": "Dossier soumis.",
-      "record_validated": "Enregistrement validé avec succès."
+      "record_deleted": "Unité d’échantillonnage supprimée.",
+      "record_saved": "Unité d’échantillonnage enregistrée.",
+      "record_submitted": "Unité d’échantillonnage soumise.",
+      "record_validated": "Unité d’échantillonnage validée avec succès."
     },
     "transect_length_surveyed": "Longueur du transect relevée",
     "transect_length_surveyed_info": "Longueur du transect pour une unité d'échantillonnage, en mètres. Peut inclure une décimale (ex. : 50,0).",
@@ -1046,7 +1046,7 @@
     "transfer": "Transférer des unités d’échantillonnage",
     "transfer_unsubmitted": "Transférer les unités d'échantillons non soumises",
     "validation_announcement": {
-      "description": "La validation est désormais plus rapide et affiche simultanément toutes les erreurs et tous les avertissements de votre échantillon. Cliquez sur Suivant pour accéder directement à chaque erreur, la corriger, puis soumettre.",
+      "description": "La validation est plus rapide et affiche simultanément toutes les erreurs et avertissements de votre échantillon. Cliquez sur « Suivant » pour accéder directement à chaque, corriger, puis soumettre.",
       "done": "Fait",
       "read_the_guide": "Lisez le guide",
       "title": "Validation plus rapide, soumission plus simple"
@@ -1215,11 +1215,11 @@
   "validation_messages": {
     "all_attributes_same_category": "Tous les attributs benthiques sont {{category}}",
     "all_equal": "Toutes les observations sont identiques",
-    "bleaching_status_not_assessed": "État du blanchiment défini, mais l'option « Inclure les observations de blanchiment » est désactivée.",
-    "bleaching_status_not_coral": "Le blanchiment ne concerne que les coraux durs ou les coraux mous.",
+    "bleaching_status_not_assessed": "État de blanchissement défini, mais « Inclure les observations de blanchissement » est réglé sur « Non »",
+    "bleaching_status_not_coral": "L’état de blanchissement ne s’applique qu’aux coraux durs ou mous",
     "count_not_positive": "Le nombre doit être supérieur à zéro",
     "count_unusually_high": "Nombre inhabituellement élevé",
-    "count_zero_or_greater": "Le nombre doit être égal ou supérieur à zéro.",
+    "count_zero_or_greater": "Le nombre doit être égal ou supérieur à zéro",
     "date_before_1900": "La date est antérieure à 1900",
     "date_in_future": "La date est dans le futur",
     "decimal_places_exceeded_one": "Plus que {{count}} position décimale",
@@ -1259,18 +1259,18 @@
     "management_not_found": "Régime de gestion non disponible pour la validation de similarité.",
     "maximum_metres": "La valeur doit être {{max}} m ou moins",
     "minimum_total_fish_count": "Nombre total de poissons inférieur à {{minimumFishCount}}",
-    "missing_bleaching_status_one": "{{count}} L'observation des coraux ne donne pas lieu à un statut de blanchissement. Elle n'est donc pas prise en compte dans les pourcentages de blanchissement.",
-    "missing_bleaching_status_other": "{{count}} Les observations de coraux ne font pas l'objet d'un diagnostic de blanchissement. Elles ne sont donc pas prises en compte dans le calcul des pourcentages de blanchissement.",
+    "missing_bleaching_status_one": "{{count}} observation de corail n’a pas de statut de blanchissement. Elle n’est pas incluse dans les pourcentages de blanchissement.",
+    "missing_bleaching_status_other": "{{count}} observations de coraux n’ont pas de statut de blanchissement. Elles ne sont pas incluses dans les pourcentages de blanchissement.",
     "missing_interval_numbers_one": "Intervalle manquant : {{intervals, list}}",
     "missing_interval_numbers_other": "Intervalles manquants : {{intervals, list}}",
     "missing_quadrats_one": "Numéro de quadrat manquant {{numbers, list}}",
     "missing_quadrats_other": "Numéros de quadrat manquants {{numbers, list}}",
     "no_region_match": "Coraux ou poissons non observés auparavant dans la région du site",
     "not_part_of_fish_family_subset": "Le poisson ne fait pas partie des familles de poissons définies par le projet.",
-    "not_unique_site": "Site : Enregistrements similaires détectés",
+    "not_unique_site": "Sites similaires détectés",
     "obs_total_length_toolarge": "Longueur totale des observations ({{totalLength}} cm) est supérieur à la longueur du transect ({{transectLength}} m) + 50%",
     "obs_total_length_toosmall": "Longueur totale des observations ({{totalLength}} cm) est inférieur à 50% de la longueur du transect ({{transectLength}} m)",
-    "outside_of_range": "Hors de portée de {{min}} et {{max}}",
+    "outside_of_range": "Hors de l'intervalle de {{min}} et {{max}}",
     "quadrat_count_differs_from_photos": "Le nombre de quadrats ne correspond pas au nombre de photos téléchargées.",
     "required": "Requis",
     "required_benthic_attribute": "Attribut benthique requis",
@@ -1287,7 +1287,7 @@
     "similar_date_sample_unit": "D'autres unités d'échantillonnage ayant le même événement d'échantillonnage ont une date d'échantillonnage différente (+/- 30 jours).",
     "similar_name": "Un autre régime de gestion est similaire à celui-ci.",
     "site_not_found_short": "Site introuvable",
-    "size_bin_required": "Un intervalle de taille est requis lorsqu'une observation a une taille",
+    "size_bin_required": "Une classe de taille est requise pour indiquer la taille d’une observation",
     "size_larger_than_maximum_expected": "Taille supérieure à la taille maximale attendue",
     "size_larger_than_maximum_observed": "Taille supérieure à la taille maximale observée",
     "size_not_positive": "La taille doit être supérieure à zéro",
@@ -1298,7 +1298,7 @@
     "unconfirmed_annotation": "Tous les points doivent être confirmés",
     "unknown_protocol": "Métode inconnue",
     "value_not_set": "La valeur n'est pas définie",
-    "zero_or_greater": "La valeur doit être nulle ou supérieure à"
+    "zero_or_greater": "La valeur doit être un nombre entier"
   },
   "validations": {
     "edited_revalidate": "Modifié. Enregistrez et validez à nouveau pour revérifier.",

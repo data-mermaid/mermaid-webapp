@@ -54,13 +54,13 @@
   "benthic_pit_lit_habitat": "Benthic: PIT, LIT, PQT, at Habitat Complexity",
   "biomass": "Biomass",
   "bleaching_status": {
-    "fully_bleached": "Ganap na pinaputi",
-    "na": "NA",
+    "fully_bleached": "Ganap na namuti",
+    "na": "N/A",
     "normal": "Normal",
     "not_recorded": "Hindi naitala",
     "pale": "Maputla",
-    "partially_bleached": "Bahagyang pinaputi",
-    "recent_bleaching_mortality": "Kamakailang pagkamatay dahil sa pagpapaputi"
+    "partially_bleached": "Bahagyang namuti",
+    "recent_bleaching_mortality": "Kamakailang pagkamatay sa bleaching"
   },
   "buttons": {
     "add_row": "Magdagdag ng pagmamasid",
@@ -496,11 +496,11 @@
     "classifier_guesses_one": "Hula ng modelo",
     "classifier_guesses_other": "Mga hula ng modelo",
     "classifier_info": {
-      "button_label": "Tungkol sa modelo ng AI",
-      "created": "Nilikha {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
-      "description": "Sinanay sa mga photo quadrat na kinumpirma ng mga gumagamit ng MERMAID at sa mga bagong mapagkukunan ng CoralNet. Pinahusay na katumpakan sa pag-uuri ng matigas at malambot na coral kumpara sa beta.",
-      "learn_more": "Matuto nang higit pa",
-      "model_name": "Sirena AI V1"
+      "button_label": "Tungkol sa modelo ng pag-uuri ng larawan",
+      "created": "Inilabas noong {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
+      "description": "Sinanay gamit ang mga photo quadrat na kinumpirma ng mga user ng MERMAID at mga bagong source ng CoralNet. Mas tumpak ang pag-uuri ng matitigas at malalambot na korales kumpara sa beta version.",
+      "learn_more": "Matuto pa",
+      "model_name": "Modelo ng pag-uuri ng larawan V1"
     },
     "confidence": "Kumpiyansa",
     "confirmed_points": "Mga nakumpirmang puntos",
@@ -729,10 +729,10 @@
     "avg_soft_coral_cover": "Karaniwang % ng Takpan ng Malambot na Korales",
     "benthic_cover_heading": "Bentikong takip",
     "biomass_constants": "Mga Konstanta ng Biomass",
-    "bleaching": "Pagpapaputi",
-    "bleaching_info": "Ang mga talaan ng korales ay karaniwang nasa Normal (hindi pinaputi). Ang mga talaan na hindi korales ay nagpapakita ng NA.",
+    "bleaching": "Bleaching",
+    "bleaching_info": "Default na “Normal” (hindi bleached) ang mga obserbasyon sa coral. “N/A” ang ipinapakita para sa iba pang uri ng obserbasyon.",
     "bleaching_severity": "Kalubhaan ng pagpapaputi",
-    "bleaching_summary_heading": "Pagpapaputi",
+    "bleaching_summary_heading": "Bleaching",
     "colonies_bleached": "Mga Obserbasyon - Mga Kolonya na Pinaputi",
     "family": "Pamilya",
     "functional_group": "Grupong Pang-functional",
@@ -742,8 +742,8 @@
     "hard_coral": "Matigas na korales",
     "hard_coral_cover": "Percentage ng takip ng matigas na korales",
     "hard_coral_cover_info": "Takip ng matigas na korales bilang desimal na porsyento ng kabuuang lawak ng quadrat (hal. 33.3).",
-    "include_bleaching": "Isama ang mga obserbasyon sa pagpapaputi",
-    "include_bleaching_info": "Ang pag-on sa bleaching ay magdaragdag ng column na Bleaching sa iyong observations table, para maitala mo ang status ng bleaching ng bawat coral record, mula Normal hanggang Recent mortality dahil sa bleaching.<br /> <protocolLink>Basahin ang protokol</protocolLink><br /> <gcrmnLink>Buod ng GCRMN</gcrmnLink>",
+    "include_bleaching": "Isama ang mga obserbasyon sa bleaching",
+    "include_bleaching_info": "Kapag piniling isama ang mga obserbasyon sa bleaching, idaragdag ang column na “Bleaching” sa table na “Mga Obserbasyon”. Maaari mong itala ang status ng bleaching ng bawat obserbasyon sa coral, mula “Normal” hanggang “Kamakailang pagkamatay dahil sa bleaching”.<br /><protocolLink>Basahin ang protocol</protocolLink><br /><gcrmnLink>Buod ng GCRMN</gcrmnLink>",
     "interval": "Pagitan",
     "interval_size": "Laki ng Interval",
     "interval_size_info": "Distansya sa pagitan ng mga obserbasyon sa isang transect, sa metro. Maaaring kasama ang decimal (hal. 0.5).",
@@ -789,10 +789,10 @@
     "total_coral_genera": "Kabuuang bilang ng mga genera ng korales",
     "total_density_units": "Kabuuang densidad (ind/ha)",
     "trophic_group": "Grupong Tropiko",
-    "turn_off_bleaching_body_one": "Inaalis nito ang katayuan ng pagpapaputi mula sa {{count}} obserbasyon sa yunit na ito ng sampol.",
-    "turn_off_bleaching_body_other": "Inaalis nito ang katayuan ng pagpapaputi mula sa {{count}} mga obserbasyon sa yunit na ito ng sample.",
-    "turn_off_bleaching_confirm": "Alisin at patayin",
-    "turn_off_bleaching_title": "Patayin ang pagpapaputi?"
+    "turn_off_bleaching_body_one": "Aalisin nito ang status ng bleaching sa {{count}} obserbasyon sa sample unit na ito.",
+    "turn_off_bleaching_body_other": "Aalisin nito ang status ng bleaching sa {{count}} obserbasyon sa sample unit na ito.",
+    "turn_off_bleaching_confirm": "Alisin at i-off",
+    "turn_off_bleaching_title": "I-off ang bleaching?"
   },
   "offline": {
     "page_unavailable_offline": "Ang page na ito ay hindi available offline.",
@@ -952,7 +952,7 @@
     "unknown_project_access": "Ang admin ng <code>hindi kilalang pangalan ng proyekto</code> maaari kitang idagdag sa proyektong ito.",
     "user_confirm_delete": "Sigurado ka bang gusto mong tanggalin {{projectName}}?",
     "view_member_emails": "Tingnan ang email ng miyembro ng proyekto",
-    "warning_readonly_active_units": "Hindi mo maaaring isumite ang mga collect record na ito dahil read-only access lang ang mayroon ka sa proyektong ito. Mangyaring makipag-ugnayan sa project admin."
+    "warning_readonly_active_units": "Hindi mo maaaring isumite ang mga sample unit na ito dahil read-only lang ang access mo sa proyektong ito. Makipag-ugnayan sa project admin."
   },
   "propose_new_species": "Magmungkahi ng mga bagong species...",
   "protocol_titles": {
@@ -974,7 +974,7 @@
   "relative_depth": "Kamag-anak na Lalim",
   "relative_depth_info": "Kung ang survey ay 'malalim' o 'mababaw' na may kaugnayan sa iba pang mga transect na na-survey, anuman ang depth ng numerical sa metro.",
   "remove_as_observer": "Alisin bilang tagamasid",
-  "remove_observer_from_record": "Alisin ang tagamasid mula sa talaan",
+  "remove_observer_from_record": "Alisin ang observer sa sample unit",
   "remove_sort": "Alisin ang pag-uuri",
   "remove_user": "Alisin ang user",
   "remove_user_confirmation": "Sigurado ka bang gusto mong alisin <strong> {{userName}} </strong> bilang isang tagamasid?",
@@ -1004,7 +1004,7 @@
       "validation_ignore": "Hindi maaaring balewalain ang pagpapatunay na ito.",
       "validation_reset": "Hindi na maaaring i-reset ang pagpapatunay na ito.",
       "validation_unavailable": "Kasalukuyang hindi magagamit ang pagpapatunay para sa rekord na ito.",
-      "validation_unignore": "Hindi maaaring hindi balewalain ang pagpapatunay na ito."
+      "validation_unignore": "Hindi na mababawi ang pag-ignore sa validation na ito"
     },
     "last_edited_by": "Huling na-edit ni",
     "method": "Pamamaraan",
@@ -1035,10 +1035,10 @@
     "submitted_readonly": "Ang mga isinumiteng sample unit ay read-only.",
     "submitted_readonly_and_movable_by_admin": "Ang mga isinumiteng sample unit ay read-only at maaari lamang ilipat sa Pangongolekta ng isang admin.",
     "success": {
-      "record_deleted": "Nabura ang rekord.",
-      "record_saved": "Na-save ang rekord.",
-      "record_submitted": "Naisumite na ang rekord.",
-      "record_validated": "Matagumpay na na-validate ang rekord."
+      "record_deleted": "Nabura ang sample unit.",
+      "record_saved": "Na-save ang sample unit.",
+      "record_submitted": "Naisumite na ang sample unit.",
+      "record_validated": "Matagumpay na na-validate ang sample unit."
     },
     "transect_length_surveyed": "Sinuri ang haba ng transect",
     "transect_length_surveyed_info": "Haba ng transect para sa isang sample unit, sa metro. Maaaring kasama ang decimal (hal. 50.0)",
@@ -1207,7 +1207,7 @@
     "transfer_unsubmitted_units_from_other": "Paglilipat {{count}} mga hindi isinumiteng sample unit mula sa",
     "unsubmitted_sample_units": "Mga Hindi naisumiteng Sample na Yunit",
     "user": "Gumagamit",
-    "user_records_unavailable": "Kasalukuyang hindi available ang data ng record ng user.",
+    "user_records_unavailable": "Kasalukuyang hindi available ang data ng user.",
     "user_roles": "Mga Tungkulin ng Gumagamit",
     "users": "Mga gumagamit",
     "users_offline": "Mga gumagamit na naka-offline"
@@ -1215,8 +1215,8 @@
   "validation_messages": {
     "all_attributes_same_category": "Lahat ng benthic na katangian ay {{category}}",
     "all_equal": "Lahat ng obserbasyon ay pareho",
-    "bleaching_status_not_assessed": "Nakatakda ang katayuan ng pagpapaputi, ngunit ang mga obserbasyon sa pagpapaputi na kasama ay Hindi",
-    "bleaching_status_not_coral": "Ang katayuan ng pagpapaputi ay nalalapat lamang sa matigas na korales o malambot na korales",
+    "bleaching_status_not_assessed": "Nakatakda ang status ng bleaching, ngunit “Hindi” ang napili sa “Isama ang mga obserbasyon sa bleaching”",
+    "bleaching_status_not_coral": "Nalalapat lang ang status ng bleaching sa matigas o malambot na coral",
     "count_not_positive": "Ang bilang ay dapat na higit sa zero",
     "count_unusually_high": "Bilangin nang hindi pangkaraniwang mataas",
     "count_zero_or_greater": "Dapat sero o mas mataas ang bilang",
@@ -1240,7 +1240,7 @@
     "incorrect_observation_count": "Maling bilang ng mga obserbasyon; inaasahan {{expectedCount}}",
     "invalid_benthic_transect": "Isa o higit pang mga hindi wastong field: site, pamamahala, petsa ng sample, numero ng transect, lapad, lalim",
     "invalid_bleaching_observation": "Bawat isa {{obsType}} dapat ay isang positibong numero, at hindi blangko. Mga hindi wastong halaga: {{invalidValues}}",
-    "invalid_bleaching_status": "Hindi wastong katayuan ng pagpapaputi",
+    "invalid_bleaching_status": "Hindi valid ang status ng bleaching",
     "invalid_fishbelt_transect": "Isa o higit pang mga hindi wastong field: site, pamamahala, petsa ng sample, numero ng transect, lapad, lalim",
     "invalid_intervals": "Mga hindi wastong pagitan",
     "invalid_invert_belt_transect": "Isa o higit pang mga hindi wastong field: site, pamamahala, petsa ng sample, numero ng transect, lapad, lalim",
@@ -1259,15 +1259,15 @@
     "management_not_found": "Hindi magagamit ang Pamamahala ng Rehimen para sa pagpapatunay ng pagkakatulad.",
     "maximum_metres": "Dapat ay {{max}} m o mas mababa",
     "minimum_total_fish_count": "Ang kabuuang bilang ng isda ay mas mababa sa {{minimumFishCount}}",
-    "missing_bleaching_status_one": "{{count}} Ang obserbasyon ng korales ay walang katayuan sa pagpapaputi. Hindi ito kasama sa mga porsyento ng pagpapaputi.",
-    "missing_bleaching_status_other": "{{count}} Ang mga obserbasyon sa korales ay walang katayuan sa pagpapaputi. Hindi sila kasama sa mga porsyento ng pagpapaputi.",
+    "missing_bleaching_status_one": "Walang status ng bleaching ang {{count}} obserbasyon sa korales. Hindi ito kasama sa mga porsyento ng bleaching.",
+    "missing_bleaching_status_other": "Walang status ng bleaching ang {{count}} obserbasyon sa korales. Hindi kasama ang mga ito sa mga porsyento ng bleaching.",
     "missing_interval_numbers_one": "Nawawalang pagitan: {{intervals, list}}",
     "missing_interval_numbers_other": "Mga nawawalang pagitan: {{intervals, list}}",
     "missing_quadrats_one": "Nawawalang numero ng quadrat {{numbers, list}}",
     "missing_quadrats_other": "Mga nawawalang numero ng quadrat {{numbers, list}}",
     "no_region_match": "Korales o isda na hindi pa naoobserbahan sa rehiyon ng lugar",
     "not_part_of_fish_family_subset": "Ang isda ay hindi bahagi ng mga pamilya ng isda na tinukoy ng proyekto",
-    "not_unique_site": "Site: May nakitang mga katulad na tala",
+    "not_unique_site": "May natagpuang mga katulad na lokasyon",
     "obs_total_length_toolarge": "Kabuuang haba ng mga obserbasyon ({{totalLength}} cm) ay mas malaki kaysa sa haba ng transect ({{transectLength}} m) + 50%",
     "obs_total_length_toosmall": "Kabuuang haba ng mga obserbasyon ({{totalLength}} cm) ay mas mababa sa 50% ng haba ng transect ({{transectLength}} m)",
     "outside_of_range": "Labas sa saklaw ng {{min}} at {{max}}",
@@ -1287,7 +1287,7 @@
     "similar_date_sample_unit": "Ang ibang mga sample unit na may parehong sample event ay may ibang petsa ng sample (+/- 30 araw).",
     "similar_name": "May isa pang Rehimen sa Pamamahala na katulad nito.",
     "site_not_found_short": "Hindi natagpuan ang site",
-    "size_bin_required": "Kinakailangan ang size bin kapag ang isang obserbasyon ay may sukat",
+    "size_bin_required": "Kailangan ang kategorya ng laki para maisama ang laki ng isang obserbasyon",
     "size_larger_than_maximum_expected": "Mas malaki ang sukat kaysa sa inaasahan",
     "size_larger_than_maximum_observed": "Sukat na mas malaki kaysa sa pinakamataas na naobserbahan",
     "size_not_positive": "Dapat mas malaki sa zero ang laki",
@@ -1298,7 +1298,7 @@
     "unconfirmed_annotation": "Ang lahat ng mga puntos ay dapat kumpirmahin",
     "unknown_protocol": "Hindi kilalang pamamaraan",
     "value_not_set": "Hindi nakatakda ang halaga",
-    "zero_or_greater": "Dapat sero o mas mataas ang halaga"
+    "zero_or_greater": "Dapat buong numero ang value"
   },
   "validations": {
     "edited_revalidate": "Na-edit na. I-save at patunayan muli para masuri muli.",
