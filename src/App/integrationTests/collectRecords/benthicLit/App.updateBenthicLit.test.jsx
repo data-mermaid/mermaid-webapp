@@ -5,11 +5,39 @@ import React from 'react'
 import {
   screen,
   renderAuthenticatedOffline,
+  waitForElementToBeRemoved,
   within,
 } from '../../../../testUtilities/testingLibraryWithHelpers'
 import { getMockDexieInstancesAllSuccess } from '../../../../testUtilities/mockDexie'
 import { initiallyHydrateOfflineStorageWithMockData } from '../../../../testUtilities/initiallyHydrateOfflineStorageWithMockData'
 import App from '../../../App'
+
+const renderBenthicLitRecord = async () => {
+  const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
+
+  await initiallyHydrateOfflineStorageWithMockData(dexiePerUserDataInstance)
+
+  const { user } = renderAuthenticatedOffline(
+    <App dexieCurrentUserInstance={dexieCurrentUserInstance} />,
+    {
+      initialEntries: ['/projects/5/collecting/benthiclit/70'],
+      dexiePerUserDataInstance,
+      dexieCurrentUserInstance,
+    },
+  )
+
+  await screen.findByTestId('loading-indicator')
+  await waitForElementToBeRemoved(() => screen.queryByTestId('loading-indicator'))
+
+  return { user, dexiePerUserDataInstance }
+}
+
+const saveAndGetRecord = async ({ user, dexiePerUserDataInstance }) => {
+  await user.click(screen.getByTestId('save-button'))
+  await screen.findByTestId('saved-button')
+
+  return dexiePerUserDataInstance.collect_records.get('70')
+}
 
 describe('Offline', () => {
   test('Edit Benthic LIT save success shows toast message and proper record information', async () => {
@@ -106,7 +134,7 @@ describe('Offline', () => {
 
     expect(newObservation.attribute).toEqual('fcf25ee3-701b-4d15-9a17-71f40406db4c')
     expect(newObservation.growth_form).toEqual('cbff6080-6387-44e5-b7ad-35f35f3db3a7')
-    expect(newObservation.length).toEqual('43')
+    expect(newObservation.length).toEqual(43)
   })
 
   test('Edit Benthic LIT save failure shows toast message with new edits persisting', async () => {
@@ -136,5 +164,41 @@ describe('Offline', () => {
     expect(await screen.findByTestId('save-button'))
 
     expect(await screen.findByTestId('depth-input')).toHaveValue(45)
+  })
+
+  test('length keeps whole numbers', async () => {
+    const { user } = await renderBenthicLitRecord()
+
+    const lengthInput = screen.getAllByTestId('observation-length-input')[0]
+
+    await user.clear(lengthInput)
+    await user.type(lengthInput, '12.5')
+    await user.tab()
+
+    expect(lengthInput).toHaveDisplayValue('12')
+  })
+
+  test('lengths saved as text by older versions are saved back as numbers', async () => {
+    const { user, dexiePerUserDataInstance } = await renderBenthicLitRecord()
+
+    const depthInput = screen.getByTestId('depth-input')
+
+    await user.clear(depthInput)
+    await user.type(depthInput, '45')
+
+    const savedRecord = await saveAndGetRecord({ user, dexiePerUserDataInstance })
+
+    expect(savedRecord.data.obs_benthic_lits[1].length).toBe(2)
+  })
+
+  test('a new row saves an empty length as null', async () => {
+    const { user, dexiePerUserDataInstance } = await renderBenthicLitRecord()
+
+    await user.click(screen.getByTestId('add-observation-row'))
+
+    const savedRecord = await saveAndGetRecord({ user, dexiePerUserDataInstance })
+
+    expect(savedRecord.data.obs_benthic_lits).toHaveLength(4)
+    expect(savedRecord.data.obs_benthic_lits[3].length).toBeNull()
   })
 })
