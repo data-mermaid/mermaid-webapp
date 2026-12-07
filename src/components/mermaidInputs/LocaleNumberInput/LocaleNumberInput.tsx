@@ -19,6 +19,7 @@ export interface LocaleNumberInputProps {
   onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>
   autoFocus?: boolean
   decimalPlaces?: number
+  fixedDecimals?: boolean
   max?: number
   allowNegatives?: boolean
   disabled?: boolean
@@ -132,6 +133,7 @@ const LocaleNumberInput = ({
   onKeyDown,
   autoFocus = false,
   decimalPlaces,
+  fixedDecimals = false,
   max,
   allowNegatives = false,
   disabled = false,
@@ -170,6 +172,14 @@ const LocaleNumberInput = ({
   // Why the last keystroke or paste was refused, shown under the input until the next accepted
   // change or blur.
   const [refusalMessage, setRefusalMessage] = useState<string | null>(null)
+
+  const [isFocused, setIsFocused] = useState(false)
+  const applyFixedDecimals = fixedDecimals && !isFocused
+
+  const handleFocus = (event: React.FocusEvent<HTMLInputElement>) => {
+    setIsFocused(true)
+    onFocus?.(event)
+  }
 
   const isAllowed: NumberInputProps['isAllowed'] = ({ value: rawValue, floatValue }) => {
     // rawValue always uses "." as the separator, whatever the locale displays. The separator
@@ -210,6 +220,7 @@ const LocaleNumberInput = ({
   const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
     const committed = committedValue.current
     setRefusalMessage(null)
+    setIsFocused(false)
 
     // Leaving an intermediate string such as "1.", or digits that handleChange rounded away,
     // on screen would not match the stored number.
@@ -255,11 +266,13 @@ const LocaleNumberInput = ({
       value={displayValue}
       onChange={handleChange}
       onBlur={handleBlur}
-      onFocus={onFocus}
+      onFocus={handleFocus}
       onKeyDown={onKeyDown}
       // eslint-disable-next-line jsx-a11y/no-autofocus
       autoFocus={autoFocus}
       decimalSeparator={decimalSeparator}
+      decimalScale={applyFixedDecimals ? decimalPlaces : undefined}
+      fixedDecimalScale={applyFixedDecimals}
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore — thousandSeparator is a react-number-format prop forwarded via ...others
       thousandSeparator={thousandSeparator}
