@@ -198,9 +198,11 @@ const LocaleNumberInput = ({
       lastExternalValue.current = null
       onChange(null)
     } else if (typeof val === 'number') {
-      committedValue.current = val
-      lastExternalValue.current = val
-      onChange(val)
+      // Keydown runs before blur, so the parent must already hold the rounded value.
+      const committed = decimalPlaces === undefined ? val : roundToDecimalPlaces(val, decimalPlaces)
+      committedValue.current = committed
+      lastExternalValue.current = committed
+      onChange(committed)
     }
     // Intermediate strings like "1." are reflected in displayValue but not propagated up.
   }
@@ -209,8 +211,9 @@ const LocaleNumberInput = ({
     const committed = committedValue.current
     setRefusalMessage(null)
 
-    // Leaving an intermediate string such as "1." on screen would not match the stored number.
-    if (typeof displayValue === 'string') {
+    // Leaving an intermediate string such as "1.", or digits that handleChange rounded away,
+    // on screen would not match the stored number.
+    if (displayValue !== (committed ?? '')) {
       setDisplayValue(committed ?? '')
     }
 
