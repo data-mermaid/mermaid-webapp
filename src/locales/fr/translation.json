@@ -496,11 +496,11 @@
     "classifier_guesses_one": "Supposition du classificateur",
     "classifier_guesses_other": "Suppositions du classificateur",
     "classifier_info": {
-      "button_label": "À propos du modèle d'IA",
-      "created": "Créé {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
-      "description": "Entraîné sur des photoquadrats validés par les utilisateurs de MERMAID et sur de nouvelles sources CoralNet. Précision améliorée dans la classification des coraux durs et mous par rapport à la version bêta.",
-      "learn_more": "Apprendre encore plus",
-      "model_name": "IA SIRÈNE V1"
+      "button_label": "À propos du modèle de classification d’images",
+      "created": "Publié le {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
+      "description": "Entraîné à partir de quadrats photographiques validés par les utilisateurs de MERMAID et de nouvelles sources CoralNet. Précision accrue pour la classification des coraux durs et mous par rapport à la version bêta.",
+      "learn_more": "En savoir plus",
+      "model_name": "Modèle de classification d’images V1"
     },
     "confidence": "Confiance",
     "confirmed_points": "Points confirmés",

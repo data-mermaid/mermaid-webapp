@@ -496,11 +496,11 @@
     "classifier_guesses_one": "Model prediction",
     "classifier_guesses_other": "Model predictions",
     "classifier_info": {
-      "button_label": "About the AI model",
-      "created": "Created {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
+      "button_label": "About the image classification model",
+      "created": "Released {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
       "description": "Trained on photo quadrats confirmed by MERMAID users and on new CoralNet sources. Improved accuracy in classifying hard and soft coral compared with the beta.",
       "learn_more": "Learn more",
-      "model_name": "MERMAID AI V1"
+      "model_name": "Image classification model V1"
     },
     "confidence": "Confidence",
     "confirmed_points": "Confirmed points",

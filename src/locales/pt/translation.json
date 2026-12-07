@@ -496,11 +496,11 @@
     "classifier_guesses_one": "Previsão do modelo",
     "classifier_guesses_other": "Previsões do modelo",
     "classifier_info": {
-      "button_label": "Sobre o modelo de IA",
-      "created": "Criado {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
-      "description": "Treinado com base em fotoquadrados confirmados por usuários do MERMAID e em novas fontes do CoralNet. Precisão aprimorada na classificação de corais duros e moles em comparação com a versão beta.",
-      "learn_more": "Saber mais",
-      "model_name": "IA SEREIA V1"
+      "button_label": "Sobre o modelo de classificação de imagens",
+      "created": "Lançado em {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
+      "description": "Treinado com fotoquadrados confirmados por utilizadores do MERMAID e com novas fontes do CoralNet. Maior precisão na classificação de corais duros e moles em comparação com a versão beta.",
+      "learn_more": "Saiba mais",
+      "model_name": "Modelo de classificação de imagens V1"
     },
     "confidence": "Confiança",
     "confirmed_points": "Pontos confirmados",

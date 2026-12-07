@@ -496,11 +496,11 @@
     "classifier_guesses_one": "Hula ng modelo",
     "classifier_guesses_other": "Mga hula ng modelo",
     "classifier_info": {
-      "button_label": "Tungkol sa modelo ng AI",
-      "created": "Nilikha {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
-      "description": "Sinanay sa mga photo quadrat na kinumpirma ng mga gumagamit ng MERMAID at sa mga bagong mapagkukunan ng CoralNet. Pinahusay na katumpakan sa pag-uuri ng matigas at malambot na coral kumpara sa beta.",
-      "learn_more": "Matuto nang higit pa",
-      "model_name": "Sirena AI V1"
+      "button_label": "Tungkol sa modelo ng pag-uuri ng larawan",
+      "created": "Inilabas noong {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
+      "description": "Sinanay gamit ang mga photo quadrat na kinumpirma ng mga user ng MERMAID at mga bagong source ng CoralNet. Mas tumpak ang pag-uuri ng matitigas at malalambot na korales kumpara sa beta version.",
+      "learn_more": "Matuto pa",
+      "model_name": "Modelo ng pag-uuri ng larawan V1"
     },
     "confidence": "Kumpiyansa",
     "confirmed_points": "Mga nakumpirmang puntos",

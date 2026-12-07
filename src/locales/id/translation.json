@@ -492,11 +492,11 @@
     },
     "classifier_guesses_other": "Prediksi model",
     "classifier_info": {
-      "button_label": "Tentang model AI",
-      "created": "Dibuat {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
-      "description": "Dilatih menggunakan kuadrat foto yang telah dikonfirmasi oleh pengguna MERMAID serta sumber-sumber baru dari CoralNet. Akurasi dalam mengklasifikasikan karang keras dan karang lunak meningkat dibandingkan dengan versi beta.",
+      "button_label": "Tentang model klasifikasi gambar",
+      "created": "Dirilis pada {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
+      "description": "Dilatih menggunakan kuadrat foto yang dikonfirmasi oleh pengguna MERMAID dan sumber CoralNet baru. Akurasi klasifikasi karang keras dan karang lunak lebih baik dibandingkan versi beta.",
       "learn_more": "Pelajari lebih lanjut",
-      "model_name": "MERMAID AI V1"
+      "model_name": "Model klasifikasi gambar V1"
     },
     "confidence": "Keyakinan",
     "confirmed_points": "Poin yang dikonfirmasi",

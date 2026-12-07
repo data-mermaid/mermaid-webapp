@@ -496,11 +496,11 @@
     "classifier_guesses_one": "Conjetura del clasificador",
     "classifier_guesses_other": "Conjeturas del clasificador",
     "classifier_info": {
-      "button_label": "Acerca del modelo de IA",
-      "created": "Creado {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
-      "description": "Entrenado con cuadrículas fotográficas confirmadas por usuarios de MERMAID y con nuevas fuentes de CoralNet. Mayor precisión en la clasificación de corales duros y blandos en comparación con la versión beta.",
+      "button_label": "Acerca del modelo de clasificación de imágenes",
+      "created": "Lanzado el {{date, datetime(year: numeric; month: long; day: numeric; timeZone: UTC)}}",
+      "description": "Entrenado con cuadrantes fotográficos validados por usuarios de MERMAID y con nuevas fuentes de CoralNet. Mayor precisión en la clasificación de corales duros y blandos en comparación con la versión beta.",
       "learn_more": "Más información",
-      "model_name": "IA SIRENA V1"
+      "model_name": "Modelo de clasificación de imágenes V1"
     },
     "confidence": "Confianza",
     "confirmed_points": "Puntos confirmados",
