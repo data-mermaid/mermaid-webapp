@@ -372,3 +372,27 @@ test('Edit Site page - Enter saves a coordinate edited down to a trailing decima
     expect(savedSite.location.coordinates).toEqual([179.4206, -17])
   })
 })
+
+test('Edit Site page - Enter does not save a coordinate edited down to a lone minus sign', async () => {
+  const { user, dexiePerUserDataInstance } = await renderEditSite()
+
+  const latitudeInput = screen.getByTestId('latitude-input')
+
+  await waitFor(() => expect(latitudeInput).toHaveDisplayValue('-17.3774'))
+
+  await user.type(screen.getByTestId('notes-textarea'), ' edited')
+  await user.click(latitudeInput)
+  await user.keyboard('{End}' + '{Backspace}'.repeat(7))
+  expect(latitudeInput).toHaveDisplayValue('-')
+
+  await waitFor(() => expect(screen.getByTestId('save-button-site-form')).toBeDisabled())
+
+  // Submit as Enter does: see the trailing decimal separator test above.
+  fireEvent.submit(latitudeInput.form)
+  expect(latitudeInput).toHaveFocus()
+
+  await waitFor(() => expect(screen.getByTestId('latitude-validation')).not.toBeEmptyDOMElement())
+  const savedSite = await dexiePerUserDataInstance.project_sites.get('1')
+  expect(savedSite.notes).not.toMatch(/ edited$/)
+  expect(savedSite.location.coordinates).toEqual([179.4206, -17.3774])
+})

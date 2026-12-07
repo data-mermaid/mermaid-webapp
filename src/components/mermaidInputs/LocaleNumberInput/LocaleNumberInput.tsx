@@ -219,7 +219,9 @@ const LocaleNumberInput = ({
   const handleChange = (val: number | string) => {
     setRefusalMessage(null)
     setDisplayValue(val)
-    if (val === '') {
+    // A string with no digits, such as a lone "-", holds no number yet. Blur clears it, so clear
+    // the parent's value now too: Enter can submit a form before blur.
+    if (val === '' || (typeof val === 'string' && !/\d/.test(val))) {
       committedValue.current = null
       lastExternalValue.current = null
       onChange(null)
@@ -229,7 +231,7 @@ const LocaleNumberInput = ({
       // The raw value always uses "." as the separator, whatever the locale displays.
       const numericValue = typeof val === 'number' ? val : Number(val)
 
-      // Strings that are not yet a number, such as "-", stay on screen only.
+      // Any other string that is not a number stays on screen only.
       if (!Number.isFinite(numericValue)) {
         return
       }
