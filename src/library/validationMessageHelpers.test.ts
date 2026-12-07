@@ -13,6 +13,11 @@ const renderThroughRealEnglish = async () => {
   vi.spyOn(i18n, 't').mockImplementation(english.t.bind(english))
 }
 
+// Lokalise owns the English wording, so expected messages come from the en file's templates.
+// The tests then pin the plural form chosen and the list formatting, not the sentence.
+const fillTemplate = (template: string, value: string) => template.replace(/\{\{[^}]+\}\}/, value)
+const messages = en.validation_messages
+
 describe('getValidationMessage for required', () => {
   test('names the observation column the API validator name carries', () => {
     expect(getValidationMessage({ code: 'required', name: 'size_list_required_validator' })).toBe(
@@ -135,7 +140,7 @@ describe('getValidationMessage for observation counts and renamed messages', () 
     expect(tSpy).toHaveBeenCalledWith('validation_messages.decimal_places_exceeded', { count: 1 })
   })
 
-  test('missing quadrat numbers read "number" for one quadrat and list several with "and"', async () => {
+  test('missing quadrat numbers use the singular message for one quadrat and list several with "and"', async () => {
     await renderThroughRealEnglish()
 
     const getMessage = (numbers: number[]) =>
@@ -144,12 +149,12 @@ describe('getValidationMessage for observation counts and renamed messages', () 
         context: { missing_quadrat_numbers: numbers },
       })
 
-    expect(getMessage([2])).toBe('Missing quadrat number 2')
-    expect(getMessage([2, 4])).toBe('Missing quadrat numbers 2 and 4')
-    expect(getMessage([2, 4, 6])).toBe('Missing quadrat numbers 2, 4, and 6')
+    expect(getMessage([2])).toBe(fillTemplate(messages.missing_quadrats_one, '2'))
+    expect(getMessage([2, 4])).toBe(fillTemplate(messages.missing_quadrats_other, '2 and 4'))
+    expect(getMessage([2, 4, 6])).toBe(fillTemplate(messages.missing_quadrats_other, '2, 4, and 6'))
   })
 
-  test('missing intervals read "interval" for one interval and list several with "and"', async () => {
+  test('missing intervals use the singular message for one interval and list several with "and"', async () => {
     await renderThroughRealEnglish()
 
     const getMessage = (intervals: number[]) =>
@@ -158,12 +163,16 @@ describe('getValidationMessage for observation counts and renamed messages', () 
         context: { missing_intervals: intervals },
       })
 
-    expect(getMessage([25])).toBe('Missing interval: 25')
-    expect(getMessage([25, 25.25])).toBe('Missing intervals: 25 and 25.25')
-    expect(getMessage([9, 10, 11])).toBe('Missing intervals: 9, 10, and 11')
+    expect(getMessage([25])).toBe(fillTemplate(messages.missing_interval_numbers_one, '25'))
+    expect(getMessage([25, 25.25])).toBe(
+      fillTemplate(messages.missing_interval_numbers_other, '25 and 25.25'),
+    )
+    expect(getMessage([9, 10, 11])).toBe(
+      fillTemplate(messages.missing_interval_numbers_other, '9, 10, and 11'),
+    )
   })
 
-  test('invalid number of points reads "quadrat" for one quadrat and lists several with "and"', async () => {
+  test('invalid number of points uses the singular message for one quadrat and lists several with "and"', async () => {
     await renderThroughRealEnglish()
 
     const getMessage = (quadratNumbers: number[]) =>
@@ -173,13 +182,13 @@ describe('getValidationMessage for observation counts and renamed messages', () 
       })
 
     expect(getMessage([2])).toBe(
-      'Total number of points entered for quadrat: 2 does not match defined number of points per quadrat',
+      fillTemplate(messages.invalid_number_of_points_in_quadrats_one, '2'),
     )
     expect(getMessage([2, 3])).toBe(
-      'Total number of points entered for quadrats: 2 and 3 does not match defined number of points per quadrat',
+      fillTemplate(messages.invalid_number_of_points_in_quadrats_other, '2 and 3'),
     )
     expect(getMessage([2, 3, 5])).toBe(
-      'Total number of points entered for quadrats: 2, 3, and 5 does not match defined number of points per quadrat',
+      fillTemplate(messages.invalid_number_of_points_in_quadrats_other, '2, 3, and 5'),
     )
   })
 
@@ -273,18 +282,14 @@ test('every validation message key the helper uses exists in the English transla
 })
 
 describe('getValidationMessage for bleaching on Benthic PIT and LIT', () => {
-  test('coral rows with no status are counted, with "observation" for one', async () => {
+  test('coral rows with no status are counted, with the singular message for one', async () => {
     await renderThroughRealEnglish()
 
     const getMessage = (count: number) =>
       getValidationMessage({ code: 'missing_bleaching_status', context: { count } })
 
-    expect(getMessage(1)).toBe(
-      '1 coral observation has no bleaching status. It is left out of the bleaching percentages.',
-    )
-    expect(getMessage(3)).toBe(
-      '3 coral observations have no bleaching status. They are left out of the bleaching percentages.',
-    )
+    expect(getMessage(1)).toBe(fillTemplate(messages.missing_bleaching_status_one, '1'))
+    expect(getMessage(3)).toBe(fillTemplate(messages.missing_bleaching_status_other, '3'))
   })
 })
 
