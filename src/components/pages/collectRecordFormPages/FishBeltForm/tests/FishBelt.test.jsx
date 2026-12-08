@@ -126,12 +126,12 @@ test('FishBelt component in EDIT mode - form inputs are initialized with the cor
   expect(screen.getByTestId('management-select')).toHaveDisplayValue(
     'Management Regimes C [Management Regimes 3]',
   )
-  expect(screen.getByTestId('depth-input')).toHaveValue(10)
+  expect(screen.getByTestId('depth-input')).toHaveValue('10')
   expect(screen.getByTestId('sample-date-input')).toHaveValue('2021-03-02')
   expect(screen.getByTestId('sample-time-input')).toHaveValue('11:55')
-  expect(screen.getByTestId('transect-number-input')).toHaveValue(2)
+  expect(screen.getByTestId('transect-number-input')).toHaveValue('2')
   expect(screen.getByTestId('label-input')).toHaveValue('FB-2')
-  expect(screen.getByTestId('len-surveyed-input')).toHaveValue(6)
+  expect(screen.getByTestId('len-surveyed-input')).toHaveValue('6')
   expect(screen.getByTestId('width-select')).toHaveDisplayValue('2m')
   expect(screen.getByTestId('size-bin-select')).toHaveDisplayValue('5')
   expect(screen.getByTestId('reef-slope-select')).toHaveDisplayValue('flat')
