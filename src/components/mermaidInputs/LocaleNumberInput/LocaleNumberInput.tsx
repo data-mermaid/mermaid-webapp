@@ -95,7 +95,9 @@ function getLocaleFormatParts(locale: string): {
   decimalSeparator: string
   thousandSeparator: string
 } {
-  const parts = new Intl.NumberFormat(locale).formatToParts(1111.1)
+  // Some locales, such as es-ES and it-IT, do not group a 4-digit number: 1111.1 is "1111,1".
+  // Every locale groups a 7-digit one, so the group separator is always found.
+  const parts = new Intl.NumberFormat(locale).formatToParts(1000000.1)
   const decimal = parts.find((p) => p.type === 'decimal')?.value ?? '.'
   const group = parts.find((p) => p.type === 'group')?.value ?? ','
   return { decimalSeparator: decimal, thousandSeparator: group }
