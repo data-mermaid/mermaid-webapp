@@ -9268,7 +9268,7 @@ __metadata:
     vite-plugin-i18next-loader: "npm:^4.1.0"
     vite-plugin-pwa: "npm:^1.3.0"
     vitest: "npm:^5.1.1"
-    web-vitals: "npm:^0.2.4"
+    web-vitals: "npm:^6.2.3"
     yup: "npm:^1.7.1"
   languageName: unknown
   linkType: soft
@@ -12688,10 +12688,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"web-vitals@npm:^0.2.4":
-  version: 0.2.4
-  resolution: "web-vitals@npm:0.2.4"
-  checksum: 10c0/811a510dddf4d570aab62b568d08d23dec78eb8bf8f50dc86e88b8333bfcaeeeee4377da9b2668203b1e23586c98f14797b372f4bf5b600200aba4dd21588930
+"web-vitals@npm:^6.2.3":
+  version: 6.2.3
+  resolution: "web-vitals@npm:6.2.3"
+  checksum: 10c0/d7db74ab8503f069db0f697b1b1318670062616a1b46464abde98dc599ffbf71c0080f39bfe739ed122da12f6980fe882d471e86a78fedad61a4bfa1abffa32c
   languageName: node
   linkType: hard
 
