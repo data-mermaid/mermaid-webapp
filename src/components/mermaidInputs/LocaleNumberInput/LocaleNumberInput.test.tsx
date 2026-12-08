@@ -80,6 +80,29 @@ describe('LocaleNumberInput', () => {
     }
   })
 
+  // react-number-format throws on render when the thousands and decimal separators match
+  it.each(['es-ES', 'it-IT', 'pl-PL', 'pt-PT'])(
+    'renders and accepts typing in %s, which does not group 4-digit numbers',
+    async (locale) => {
+      const originalLanguage = navigator.language
+      Object.defineProperty(navigator, 'language', { value: locale, configurable: true })
+      try {
+        const onChangeSpy = vi.fn()
+        const { user } = renderUnauthenticatedOffline(
+          <ControlledInput onChangeSpy={onChangeSpy} decimalPlaces={2} />,
+        )
+        const input = screen.getByRole('textbox')
+        await user.type(input, '1,5')
+        expect(onChangeSpy).toHaveBeenLastCalledWith(1.5)
+      } finally {
+        Object.defineProperty(navigator, 'language', {
+          value: originalLanguage,
+          configurable: true,
+        })
+      }
+    },
+  )
+
   it('rounds to decimalPlaces on blur', () => {
     // Typed values are rounded as they change, so start from a value the parent supplied.
     const onChangeSpy = vi.fn()
