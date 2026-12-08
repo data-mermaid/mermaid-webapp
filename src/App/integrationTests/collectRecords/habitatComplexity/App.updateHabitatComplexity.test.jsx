@@ -40,13 +40,13 @@ describe('Offline', () => {
     expect(screen.getByTestId('management-select')).toHaveDisplayValue(
       'Management Regimes C [Management Regimes 3]',
     )
-    expect(screen.getByTestId('depth-input')).toHaveValue(45)
+    expect(screen.getByTestId('depth-input')).toHaveValue('45')
     expect(screen.getByTestId('sample-date-input')).toHaveValue('2020-04-19')
     expect(screen.getByTestId('sample-time-input')).toHaveValue('11:55')
-    expect(screen.getByTestId('transect-number-input')).toHaveValue(5)
+    expect(screen.getByTestId('transect-number-input')).toHaveValue('5')
     expect(screen.getByTestId('label-input')).toHaveValue('FB-1')
-    expect(screen.getByTestId('len-surveyed-input')).toHaveValue(10)
-    expect(screen.getByTestId('interval-size-input')).toHaveValue(2)
+    expect(screen.getByTestId('len-surveyed-input')).toHaveValue('10')
+    expect(screen.getByTestId('interval-size-input')).toHaveValue('2')
     expect(screen.getByTestId('reef-slope-select')).toHaveDisplayValue('flat')
     expect(screen.getByTestId('visibility-select')).toHaveDisplayValue('<1m - bad')
     expect(screen.getByTestId('current-select')).toHaveDisplayValue('moderate')
@@ -131,6 +131,6 @@ describe('Offline', () => {
 
     expect(await screen.findByTestId('save-button')).toBeInTheDocument()
 
-    expect(await screen.findByTestId('depth-input')).toHaveValue(45)
+    expect(await screen.findByTestId('depth-input')).toHaveValue('45')
   })
 })
