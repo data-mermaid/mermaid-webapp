@@ -64,6 +64,30 @@ describe('LocaleNumberInput', () => {
     }
   })
 
+  // These locales do not group a 4-digit number, so reading the separators from one gave the
+  // same character for both, and the input failed to render.
+  it.each(['es-ES', 'it-IT', 'pl-PL', 'pt-PT'])(
+    'renders and accepts typing in %s, which does not group 4-digit numbers',
+    async (locale) => {
+      const originalLanguage = navigator.language
+      Object.defineProperty(navigator, 'language', { value: locale, configurable: true })
+      try {
+        const onChangeSpy = vi.fn()
+        const { user } = renderUnauthenticatedOffline(
+          <ControlledInput onChangeSpy={onChangeSpy} decimalPlaces={2} />,
+        )
+        const input = screen.getByRole('textbox')
+        await user.type(input, '1,5')
+        expect(onChangeSpy).toHaveBeenLastCalledWith(1.5)
+      } finally {
+        Object.defineProperty(navigator, 'language', {
+          value: originalLanguage,
+          configurable: true,
+        })
+      }
+    },
+  )
+
   it('rounds to decimalPlaces on blur', async () => {
     const onChangeSpy = vi.fn()
     const { user } = renderUnauthenticatedOffline(
