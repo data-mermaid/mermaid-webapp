@@ -143,6 +143,29 @@ describe('Benthic photo quadrat transect number inputs', () => {
     expect(transect.depth).toBeNull()
   })
 
+  test('a quadrat number start and quadrat size saved empty reopen empty', async () => {
+    await renderBpqRecord({
+      updateTransect: (transect) => ({
+        ...transect,
+        quadrat_number_start: null,
+        quadrat_size: null,
+      }),
+    })
+
+    expect(screen.getByTestId('quadrat-number-start-input')).toHaveDisplayValue('')
+    expect(screen.getByTestId('quadrat-size-input')).toHaveDisplayValue('')
+  })
+
+  test('a record without a quadrat number start or quadrat size opens with 1 in each', async () => {
+    await renderBpqRecord({
+      updateTransect: ({ quadrat_number_start: _start, quadrat_size: _size, ...transect }) =>
+        transect,
+    })
+
+    expect(screen.getByTestId('quadrat-number-start-input')).toHaveDisplayValue('1')
+    expect(screen.getByTestId('quadrat-size-input')).toHaveDisplayValue('1')
+  })
+
   test('moving through every number field of a record saved as text leaves it saved', async () => {
     const { user } = await renderBpqRecord({
       updateTransect: (transect) => ({
