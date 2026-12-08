@@ -30,9 +30,9 @@ const renderFishBeltRecord = async ({
 
   await initiallyHydrateOfflineStorageWithMockData(dexiePerUserDataInstance)
 
-  const collectRecord = await dexiePerUserDataInstance.collect_records.get(recordId)
+  const collectRecord = await dexiePerUserDataInstance.table('collect_records').get(recordId)
 
-  await dexiePerUserDataInstance.collect_records.put({
+  await dexiePerUserDataInstance.table('collect_records').put({
     ...collectRecord,
     data: {
       ...collectRecord.data,
@@ -59,7 +59,7 @@ const saveAndGetTransect = async ({ user, dexiePerUserDataInstance }) => {
   await user.click(screen.getByTestId('save-button'))
   await screen.findByTestId('saved-button')
 
-  const savedRecord = await dexiePerUserDataInstance.collect_records.get(RECORD_ID)
+  const savedRecord = await dexiePerUserDataInstance.table('collect_records').get(RECORD_ID)
 
   return savedRecord.data.fishbelt_transect
 }
