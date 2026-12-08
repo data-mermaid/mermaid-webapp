@@ -8,6 +8,7 @@ import getValidationPropertiesForInput, {
   type RowValidations,
 } from '../getValidationPropertiesForInput'
 import InputWithLabelAndValidation from '../../../mermaidInputs/InputWithLabelAndValidation'
+import LocaleNumberInputWithLabelAndValidation from '../../../mermaidInputs/LocaleNumberInputWithLabelAndValidation/LocaleNumberInputWithLabelAndValidation'
 import TextareaWithLabelAndValidation from '../../../mermaidInputs/TextareaWithLabelAndValidation'
 import InputSelectWithLabelAndValidation from '../../../mermaidInputs/InputSelectWithLabelAndValidation'
 import { HelperTextLink } from '../../../generic/links'
@@ -227,21 +228,19 @@ const BeltInvertTransectInputs = ({
     <>
       <InputWrapper>
         <H2>{t('transect')}</H2>
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('transect_number')}
           required={true}
           id="number"
           testId="transect-number"
-          type="number"
+          decimalPlaces={0}
+          withThousandSeparator={false}
           validationPath={TRANSECT_NUMBER_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
           {...transectNumberValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.number as string | number}
-          onChange={(event: React.ChangeEvent<HTMLElement>) =>
-            handleInputChange(event, TRANSECT_NUMBER_VALIDATION_PATH)
-          }
           helperText={t('transect_number_info')}
         />
         <InputWithLabelAndValidation
@@ -276,40 +275,34 @@ const BeltInvertTransectInputs = ({
           }
           helperText={t('sample_units.sample_time_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('sample_units.depth')}
           required={true}
           id="depth"
           unit="m"
           testId="depth"
-          type="number"
+          decimalPlaces={1}
           validationPath={DEPTH_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
           {...depthValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.depth as string | number}
-          onChange={(event: React.ChangeEvent<HTMLElement>) =>
-            handleInputChange(event, DEPTH_VALIDATION_PATH)
-          }
           helperText={t('sample_units.depth_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('sample_units.transect_length_surveyed')}
           required={true}
           id="len_surveyed"
           testId="len-surveyed"
-          type="number"
           unit="m"
+          decimalPlaces={1}
           validationPath={LENGTH_SURVEYED_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
           {...lengthSurveyedValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.len_surveyed as string | number}
-          onChange={(event: React.ChangeEvent<HTMLElement>) =>
-            handleInputChange(event, LENGTH_SURVEYED_VALIDATION_PATH)
-          }
           helperText={t('sample_units.transect_length_surveyed_info')}
         />
         <InputSelectWithLabelAndValidation
