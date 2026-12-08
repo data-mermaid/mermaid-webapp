@@ -101,11 +101,11 @@ describe('Offline', () => {
     expect(screen.getByDisplayValue('Site C'))
     // Management select
     expect(screen.getByDisplayValue('Management Regimes C [Management Regimes 3]'))
-    expect(screen.getByTestId('depth-input')).toHaveValue(45)
+    expect(screen.getByTestId('depth-input')).toHaveValue('45')
     expect(screen.getByTestId('sample-date-input')).toHaveValue('2020-04-19')
     expect(screen.getByTestId('sample-time-input')).toHaveValue('11:55')
     expect(screen.getByTestId('label-input')).toHaveValue('FB-1')
-    expect(screen.getByTestId('quadrat-size-input')).toHaveValue(10)
+    expect(screen.getByTestId('quadrat-size-input')).toHaveValue('10')
     // Visibility select on <1m - bad
     expect(screen.getByDisplayValue('<1m - bad'))
     // Current select on moderate
@@ -272,7 +272,7 @@ describe('Offline', () => {
 
     expect(await screen.findByTestId('save-button'))
 
-    expect(await screen.findByTestId('depth-input')).toHaveValue(45)
+    expect(await screen.findByTestId('depth-input')).toHaveValue('45')
   })
 
   test('colony counts keep whole numbers', async () => {

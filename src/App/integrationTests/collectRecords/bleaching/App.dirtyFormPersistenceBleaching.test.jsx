@@ -32,7 +32,7 @@ test('Unsaved NEW bleaching form edits clear when the user navigates away and ba
   // enter a depth
   await user.type(await within(form).findByTestId('depth-input'), '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
 
   // nav away (confirm the unsaved changes prompt)
   vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
@@ -65,7 +65,7 @@ test('Unsaved EDIT bleaching form edits clear when the user navigates away and b
   const form = await screen.findByRole('form')
 
   // initial unedited depth value
-  expect(within(form).getByTestId('depth-input')).toHaveValue(20)
+  expect(within(form).getByTestId('depth-input')).toHaveValue('20')
 
   // enter a depth
   const depthInput = await within(form).findByTestId('depth-input')
@@ -73,7 +73,7 @@ test('Unsaved EDIT bleaching form edits clear when the user navigates away and b
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
 
   // nav away (confirm the unsaved changes prompt)
   vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
@@ -90,7 +90,7 @@ test('Unsaved EDIT bleaching form edits clear when the user navigates away and b
   const formAfterNav = await screen.findByRole('form')
 
   // initial unedited depth value
-  await waitFor(() => expect(within(formAfterNav).getByTestId('depth-input')).toHaveValue(20))
+  await waitFor(() => expect(within(formAfterNav).getByTestId('depth-input')).toHaveValue('20'))
 })
 test('Unsaved NEW bleaching form edits persist through change in online/offline status', async () => {
   const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
@@ -114,12 +114,12 @@ test('Unsaved NEW bleaching form edits persist through change in online/offline 
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(screen.getByTestId('save-button')).toBeEnabled()
 
   await user.click(screen.getByTestId('offline-toggle-switch-label'))
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(await screen.findByTestId('save-button')).toBeEnabled()
 })
 
@@ -138,7 +138,7 @@ test('Unsaved EDIT bleaching form edits persist through change in online/offline
   const form = await screen.findByRole('form')
 
   // initial unedited depth value
-  expect(within(form).getByTestId('depth-input')).toHaveValue(20)
+  expect(within(form).getByTestId('depth-input')).toHaveValue('20')
 
   // enter a depth
   const depthInput = await within(form).findByTestId('depth-input')
@@ -146,11 +146,11 @@ test('Unsaved EDIT bleaching form edits persist through change in online/offline
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(screen.getByTestId('save-button')).toBeEnabled()
 
   await user.click(screen.getByTestId('offline-toggle-switch-label'))
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(await screen.findByTestId('save-button')).toBeEnabled()
 })
