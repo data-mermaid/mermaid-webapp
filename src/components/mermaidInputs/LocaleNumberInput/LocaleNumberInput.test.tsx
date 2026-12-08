@@ -64,8 +64,7 @@ describe('LocaleNumberInput', () => {
     }
   })
 
-  // These locales do not group a 4-digit number, so reading the separators from one gave the
-  // same character for both, and the input failed to render.
+  // react-number-format throws on render when the thousands and decimal separators match
   it.each(['es-ES', 'it-IT', 'pl-PL', 'pt-PT'])(
     'renders and accepts typing in %s, which does not group 4-digit numbers',
     async (locale) => {
