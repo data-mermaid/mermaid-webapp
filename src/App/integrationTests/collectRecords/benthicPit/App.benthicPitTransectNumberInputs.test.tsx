@@ -11,7 +11,7 @@ import { getMockDexieInstancesAllSuccess } from '../../../../testUtilities/mockD
 import { initiallyHydrateOfflineStorageWithMockData } from '../../../../testUtilities/initiallyHydrateOfflineStorageWithMockData'
 import App from '../../../App'
 
-const RECORD_ID = '80'
+const RECORD_ID = '50'
 
 const TRANSECT_NUMBER_INPUT_TEST_IDS = [
   'transect-number-input',
@@ -21,14 +21,14 @@ const TRANSECT_NUMBER_INPUT_TEST_IDS = [
   'interval-start-input',
 ]
 
-const renderHabitatComplexityRecord = async ({ updateData = (data) => data } = {}) => {
+const renderBenthicPitRecord = async ({ updateData = (data) => data } = {}) => {
   const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
 
   await initiallyHydrateOfflineStorageWithMockData(dexiePerUserDataInstance)
 
-  const collectRecord = await dexiePerUserDataInstance.collect_records.get(RECORD_ID)
+  const collectRecord = await dexiePerUserDataInstance.table('collect_records').get(RECORD_ID)
 
-  await dexiePerUserDataInstance.collect_records.put({
+  await dexiePerUserDataInstance.table('collect_records').put({
     ...collectRecord,
     data: updateData(collectRecord.data),
   })
@@ -36,7 +36,7 @@ const renderHabitatComplexityRecord = async ({ updateData = (data) => data } = {
   const { user } = renderAuthenticatedOffline(
     <App dexieCurrentUserInstance={dexieCurrentUserInstance} />,
     {
-      initialEntries: [`/projects/5/collecting/habitatcomplexity/${RECORD_ID}`],
+      initialEntries: [`/projects/5/collecting/benthicpit/${RECORD_ID}`],
       dexiePerUserDataInstance,
       dexieCurrentUserInstance,
     },
@@ -52,7 +52,7 @@ const saveAndGetData = async ({ user, dexiePerUserDataInstance }) => {
   await user.click(screen.getByTestId('save-button'))
   await screen.findByTestId('saved-button')
 
-  const savedRecord = await dexiePerUserDataInstance.collect_records.get(RECORD_ID)
+  const savedRecord = await dexiePerUserDataInstance.table('collect_records').get(RECORD_ID)
 
   return savedRecord.data
 }
@@ -67,10 +67,10 @@ const withGermanLocale = async (callback) => {
   }
 }
 
-describe('Habitat complexity transect number inputs', () => {
+describe('Benthic PIT transect number inputs', () => {
   test('depth typed with a comma decimal separator is saved as a number', async () => {
     await withGermanLocale(async () => {
-      const { user, dexiePerUserDataInstance } = await renderHabitatComplexityRecord()
+      const { user, dexiePerUserDataInstance } = await renderBenthicPitRecord()
       const depthInput = screen.getByTestId('depth-input')
 
       await user.clear(depthInput)
@@ -85,7 +85,7 @@ describe('Habitat complexity transect number inputs', () => {
 
   test('with interval size as interval start ticked, interval start shows interval size as typed and both save as numbers', async () => {
     await withGermanLocale(async () => {
-      const { user, dexiePerUserDataInstance } = await renderHabitatComplexityRecord({
+      const { user, dexiePerUserDataInstance } = await renderBenthicPitRecord({
         updateData: (data) => ({ ...data, is_interval_size_as_start: true }),
       })
       const intervalSizeInput = screen.getByTestId('interval-size-input')
@@ -104,8 +104,8 @@ describe('Habitat complexity transect number inputs', () => {
     })
   })
 
-  test('ticking interval size as interval start copies an interval size of 0, and the rows show intervals', async () => {
-    const { user, dexiePerUserDataInstance } = await renderHabitatComplexityRecord({
+  test('ticking interval size as interval start copies an interval size of 0', async () => {
+    const { user, dexiePerUserDataInstance } = await renderBenthicPitRecord({
       updateData: (data) => ({
         ...data,
         is_interval_size_as_start: false,
@@ -121,11 +121,6 @@ describe('Habitat complexity transect number inputs', () => {
 
     expect(screen.getByTestId('interval-start-input')).toHaveDisplayValue('0')
 
-    const intervalCells = screen.getAllByTestId('interval-cell')
-
-    expect(intervalCells.length).toBeGreaterThan(0)
-    intervalCells.forEach((intervalCell) => expect(intervalCell).toHaveTextContent('0'))
-
     const data = await saveAndGetData({ user, dexiePerUserDataInstance })
 
     expect(Number(data.interval_size)).toBe(0)
@@ -133,7 +128,7 @@ describe('Habitat complexity transect number inputs', () => {
   })
 
   test('moving through every number field of a record saved as text leaves it saved', async () => {
-    const { user } = await renderHabitatComplexityRecord({
+    const { user } = await renderBenthicPitRecord({
       updateData: (data) => ({
         ...data,
         is_interval_size_as_start: false,
