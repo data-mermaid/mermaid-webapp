@@ -14,11 +14,16 @@ vi.mock('@sentry/react', () => ({
 }))
 vi.mock('react-toastify', () => ({ toast: { error: vi.fn() }, Slide: {} }))
 vi.mock('react-router', () => ({ useNavigate: () => vi.fn() }))
+const onlineStatus = { isAppOnline: true }
+
 vi.mock('../library/onlineStatusContext', () => ({
-  useOnlineStatus: () => ({ isAppOnline: true }),
+  useOnlineStatus: () => ({ isAppOnline: onlineStatus.isAppOnline }),
 }))
 
 beforeEach(() => {
+  vi.clearAllMocks()
+  onlineStatus.isAppOnline = true
+
   // Matches the cookie name the hook builds, even when VITE_AUTH0_CLIENT_ID is unset
   const auth0CookieName = `auth0.${import.meta.env.VITE_AUTH0_CLIENT_ID}.is.authenticated=true`
 
@@ -58,19 +63,38 @@ test('A token lock timeout is retried and the user is authenticated without an e
   expect(toast.error).not.toHaveBeenCalled()
 })
 
-test('A token lock timeout that also fails on retry is reported as a warning', async () => {
+test('A token lock timeout that also fails on retry is reported as a warning without a toast', async () => {
   const alwaysTimesOut = vi.fn().mockRejectedValue(lockTimeoutError)
 
   const { result } = renderAuthenticatedHook(alwaysTimesOut)
 
   await waitFor(() =>
-    expect(Sentry.captureMessage).toHaveBeenCalledWith('Auth0 token lock timed out twice', {
-      level: 'warning',
-    }),
+    expect(Sentry.captureException).toHaveBeenCalledWith(lockTimeoutError, { level: 'warning' }),
   )
-  expect(toast.error).toHaveBeenCalled()
-  expect(Sentry.captureException).not.toHaveBeenCalled()
+  for (const [, captureContext] of Sentry.captureException.mock.calls) {
+    expect(captureContext).toEqual({ level: 'warning' })
+  }
+  expect(toast.error).not.toHaveBeenCalled()
   expect(result.current.isMermaidAuthenticated).toBe(false)
+})
+
+test('Coming back online while authenticated requests a token once, not once per effect', async () => {
+  onlineStatus.isAppOnline = false
+  const getAccessTokenSilently = vi.fn().mockResolvedValue('token')
+
+  const { rerender } = renderAuthenticatedHook(getAccessTokenSilently)
+
+  // Let any request started while offline settle so only the reconnect is counted
+  await waitFor(() => expect(getAccessTokenSilently).toHaveBeenCalled())
+  await Promise.resolve()
+  getAccessTokenSilently.mockClear()
+
+  onlineStatus.isAppOnline = true
+  rerender()
+
+  await waitFor(() => expect(getAccessTokenSilently).toHaveBeenCalled())
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  expect(getAccessTokenSilently).toHaveBeenCalledTimes(1)
 })
 
 test('Other token errors are still reported as exceptions', async () => {

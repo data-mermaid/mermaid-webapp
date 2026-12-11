@@ -1,5 +1,5 @@
 import { useAuth0 } from '@auth0/auth0-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'react-toastify'
@@ -67,10 +67,11 @@ const useAuthentication = ({
       }
 
       if (isTokenLockTimeoutError(error)) {
-        // Only reached once a retry has also timed out. Reported as a warning so it can still be
-        // watched (a rising rate may mean slow Auth0 responses) without counting as a failed refresh.
-        Sentry.captureMessage('Auth0 token lock timed out twice', { level: 'warning' })
-        toast.error(...getToastArguments(authenticationFailedText))
+        // Only reached once a retry has also timed out. This is transient (typically a stalled
+        // request on a flaky reconnect) and the next token request usually succeeds, so no toast
+        // is shown. Reported as a warning so a rising rate (slow Auth0 responses) can still be
+        // watched without counting as a failed refresh.
+        Sentry.captureException(error, { level: 'warning' })
 
         return
       }
@@ -112,17 +113,40 @@ const useAuthentication = ({
     user: auth0User,
   } = useAuth0()
 
-  const getAccessTokenRetryingLockTimeout = useCallback(async () => {
-    try {
-      return await getAuth0AccessTokenSilently()
-    } catch (error) {
-      if (!isTokenLockTimeoutError(error)) {
-        throw error
-      }
+  const inFlightTokenRequestRef = useRef<Promise<string> | null>(null)
 
-      // The call holding the lock has usually finished by now, so one retry is enough.
-      return getAuth0AccessTokenSilently()
+  const getAccessTokenRetryingLockTimeout = useCallback(() => {
+    // The silent authentication and initialization effects both run when isAppOnline turns
+    // true. Sharing one in-flight request stops them contending for the auth0-spa-js token lock,
+    // which is what makes the second call time out on a slow reconnect.
+    if (inFlightTokenRequestRef.current) {
+      return inFlightTokenRequestRef.current
     }
+
+    const request = (async () => {
+      try {
+        return await getAuth0AccessTokenSilently()
+      } catch (error) {
+        if (!isTokenLockTimeoutError(error)) {
+          throw error
+        }
+
+        // The call holding the lock has usually finished by now, so one retry is enough.
+        return getAuth0AccessTokenSilently()
+      }
+    })()
+
+    inFlightTokenRequestRef.current = request
+
+    const clearInFlightRequest = () => {
+      if (inFlightTokenRequestRef.current === request) {
+        inFlightTokenRequestRef.current = null
+      }
+    }
+
+    request.then(clearInFlightRequest, clearInFlightRequest)
+
+    return request
   }, [getAuth0AccessTokenSilently])
 
   const _sentryUserContext = useEffect(() => {
