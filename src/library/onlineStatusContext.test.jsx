@@ -172,3 +172,40 @@ test('A failed health check and the browser going offline are reported', async (
 
   expect(getReportedReasons()).toContain('browser_offline')
 })
+
+// reportOfflineSwitch reports each reason once per page load, so this test runs after the ones
+// that expect a browser_offline report. The retry count and online status don't depend on that.
+test('A failed health check right after the browser reconnects is retried and the app stays online', async () => {
+  useFakeTimersThatStillTick()
+  let healthCheckCount = 0
+  mockMermaidApiAllSuccessful.use(
+    http.get(`${apiBaseUrl}/health/`, () => {
+      healthCheckCount += 1
+
+      // The first check after reconnecting fails while the network is still coming back
+      return healthCheckCount === 2 ? HttpResponse.error() : HttpResponse.json({}, { status: 200 })
+    }),
+  )
+
+  const onlineStatus = mountProviderAndCaptureStatus()
+
+  await waitFor(() => expect(healthCheckCount).toBe(1))
+  await waitFor(() => expect(onlineStatus.isAppOnline).toBe(true))
+
+  act(() => {
+    window.dispatchEvent(new Event('offline'))
+  })
+  await waitFor(() => expect(onlineStatus.isAppOnline).toBe(false))
+  // Going offline is reported on its own; only reports after reconnecting matter here
+  Sentry.captureMessage.mockClear()
+
+  act(() => {
+    window.dispatchEvent(new Event('online'))
+  })
+  await waitFor(() => expect(healthCheckCount).toBe(2))
+  await act(() => vi.advanceTimersByTimeAsync(5000))
+  await waitFor(() => expect(healthCheckCount).toBe(3))
+
+  await waitFor(() => expect(onlineStatus.isAppOnline).toBe(true))
+  expect(Sentry.captureMessage).not.toHaveBeenCalled()
+})
