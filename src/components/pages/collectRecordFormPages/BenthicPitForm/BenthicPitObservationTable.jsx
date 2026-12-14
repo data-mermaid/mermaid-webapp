@@ -24,6 +24,7 @@ import { IconClose, IconPlus } from '../../../icons'
 import { inputOptionsPropTypes } from '../../../../library/miscPropTypes'
 import { InputWrapper, RequiredIndicator, Select } from '../../../generic/form'
 import { HelperTextLink } from '../../../generic/links'
+import { links } from '../../../../link_constants'
 import { Tr, Td, Th } from '../../../generic/Table/table'
 import getObservationValidationInfo, {
   getCellMarkProps,
@@ -421,7 +422,22 @@ const BenthicPitObservationsTable = ({
                     <Th $align="right" id="bleaching-label">
                       <LabelWithTooltip
                         label={t('observations.bleaching')}
-                        tooltipText={t('observations.bleaching_info')}
+                        tooltipText={
+                          <Trans
+                            i18nKey="observations.bleaching_column_info"
+                            components={{
+                              br: <br />,
+                              docsLink: (
+                                <HelperTextLink
+                                  href={links.bleachingStatusDocs}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  color="#fff"
+                                />
+                              ),
+                            }}
+                          />
+                        }
                         groupRef={tooltipGroupRef}
                       />
                     </Th>

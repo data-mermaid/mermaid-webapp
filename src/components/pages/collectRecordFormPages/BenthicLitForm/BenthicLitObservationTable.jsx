@@ -34,6 +34,7 @@ import ObservationValidationInfo from '../ObservationValidationInfo'
 import ObservationAutocomplete from '../../../ObservationAutocomplete/ObservationAutocomplete'
 import LabelWithTooltip from '../../../ColumnHeaderToolTip/LabelWithTooltip'
 import { HelperTextLink } from '../../../generic/links'
+import { links } from '../../../../link_constants'
 import ObservationsHeadingValidations from '../ObservationsHeadingValidations'
 import BleachingStatusCell from '../BleachingStatusCell'
 import {
@@ -403,7 +404,22 @@ const BenthicLitObservationsTable = ({
                     <Th $align="right" id="bleaching-label">
                       <LabelWithTooltip
                         label={t('observations.bleaching')}
-                        tooltipText={t('observations.bleaching_info')}
+                        tooltipText={
+                          <Trans
+                            i18nKey="observations.bleaching_column_info"
+                            components={{
+                              br: <br />,
+                              docsLink: (
+                                <HelperTextLink
+                                  href={links.bleachingStatusDocs}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  color="#fff"
+                                />
+                              ),
+                            }}
+                          />
+                        }
                         groupRef={tooltipGroupRef}
                       />
                     </Th>
