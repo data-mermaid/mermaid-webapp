@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import React, { ComponentPropsWithRef, ReactNode, useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
-import PropTypes from 'prop-types'
 import { styled } from 'styled-components'
 import { useTranslation } from 'react-i18next'
 import { getProjectIdFromLocation } from '../../../library/getProjectIdFromLocation'
@@ -12,12 +11,15 @@ import {
   LabelContainer,
   RequiredIndicator,
 } from '../../generic/form'
-import { inputOptionsPropTypes } from '../../../library/miscPropTypes'
-import InputValidationInfo from '../InputValidationInfo/InputValidationInfo'
-import mermaidInputsPropTypes from '../mermaidInputsPropTypes'
+import InputValidationInfo, {
+  DuplicateWarningResolver,
+  FieldValidationIgnoreHandler,
+} from '../InputValidationInfo/InputValidationInfo'
 import { IconButton } from '../../generic/buttons'
 import { ViewLink } from '../../generic/links'
 import { IconInfo, IconSites, IconMgmt } from '../../icons'
+import type { InputOption } from '../../../App/mermaidData/mermaidDataTypes'
+import type { InputValidationProperties } from '../../pages/collectRecordFormPages/getValidationPropertiesForInput'
 
 // Inside the label so it follows the last word when a long label wraps. Without the base
 // indicator's leading space, it reads "Label*" like the text inputs beside it.
@@ -26,6 +28,27 @@ const LabelRequiredIndicator = styled(RequiredIndicator)`
     content: '*';
   }
 `
+
+interface OwnProps extends InputValidationProperties {
+  displayViewLink?: boolean
+  helperText?: ReactNode
+  id: string
+  ignoreNonObservationFieldValidations?: FieldValidationIgnoreHandler
+  isEmptyOptionShown?: boolean
+  label: string
+  options: InputOption[]
+  required: boolean
+  showHelperText?: boolean
+  testId?: string
+  unignoreNonObservationFieldValidations?: FieldValidationIgnoreHandler
+  updateValueAndResetValidationForDuplicateWarning?: DuplicateWarningResolver
+  validationPath?: string
+  value?: string
+}
+
+// Any other prop, including a ref, goes to the select element.
+type InputNoRowSelectWithLabelAndValidationProps = OwnProps &
+  Omit<ComponentPropsWithRef<'select'>, keyof OwnProps>
 
 const InputNoRowSelectWithLabelAndValidation = ({
   label,
@@ -45,8 +68,8 @@ const InputNoRowSelectWithLabelAndValidation = ({
   isEmptyOptionShown = true,
   testId = undefined,
   ...restOfProps
-}) => {
-  const [internalShowHelperText, setInternalShowHelperText] = useState()
+}: InputNoRowSelectWithLabelAndValidationProps) => {
+  const [internalShowHelperText, setInternalShowHelperText] = useState<boolean>()
   const { t } = useTranslation()
 
   useEffect(() => {
@@ -63,7 +86,7 @@ const InputNoRowSelectWithLabelAndValidation = ({
     </option>
   ))
 
-  const handleInfoIconClick = (event) => {
+  const handleInfoIconClick = (event: React.MouseEvent) => {
     setInternalShowHelperText(!internalShowHelperText)
 
     event.stopPropagation()
@@ -81,7 +104,7 @@ const InputNoRowSelectWithLabelAndValidation = ({
           {required ? <LabelRequiredIndicator /> : null}
         </label>
         {helperText ? (
-          <IconButton type="button" onClick={(event) => handleInfoIconClick(event, label)}>
+          <IconButton type="button" onClick={handleInfoIconClick}>
             <IconInfo aria-label="info" />
           </IconButton>
         ) : null}
@@ -102,7 +125,7 @@ const InputNoRowSelectWithLabelAndValidation = ({
           </Select>
 
           {displayViewLink ? (
-            <ViewLink disabled={!value} href={linkToSiteOrMR}>
+            <ViewLink aria-disabled={!value} href={linkToSiteOrMR}>
               <IconContainer>{label === 'Site' ? <IconSites /> : <IconMgmt />}</IconContainer>
               {t('buttons.view')}
             </ViewLink>
@@ -125,25 +148,6 @@ const InputNoRowSelectWithLabelAndValidation = ({
       />
     </>
   )
-}
-
-InputNoRowSelectWithLabelAndValidation.propTypes = {
-  displayViewLink: PropTypes.bool,
-  helperText: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
-  id: PropTypes.string.isRequired,
-  isEmptyOptionShown: PropTypes.bool,
-  required: PropTypes.bool.isRequired,
-  ignoreNonObservationFieldValidations: PropTypes.func,
-  label: PropTypes.string.isRequired,
-  options: inputOptionsPropTypes.isRequired,
-  unignoreNonObservationFieldValidations: PropTypes.func,
-  validationPath: PropTypes.string,
-  testId: PropTypes.string,
-  value: PropTypes.string,
-  validationMessages: mermaidInputsPropTypes.validationMessagesPropType,
-  validationType: PropTypes.string,
-  updateValueAndResetValidationForDuplicateWarning: PropTypes.func,
-  showHelperText: PropTypes.bool,
 }
 
 export default InputNoRowSelectWithLabelAndValidation
