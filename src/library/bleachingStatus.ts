@@ -154,14 +154,13 @@ export const clearBleachingStatuses = <T extends ObservationWithBleachingStatus>
       : { ...observation, bleaching_status: null },
   )
 
-const BLEACHED_STATUSES = BLEACHING_STATUSES.filter(({ id }) => id !== BLEACHING_STATUS_NORMAL)
-
 /**
- * Each bleached status's share of one coral type's observations that have a status, so Not
- * recorded is left out. PIT counts observations; LIT weights them by length, as % cover does.
- * Null when no observation of the type has a status, since there is nothing to take a share of.
+ * Each status's share of one coral type's observations that have a status, so the five total 100%
+ * before rounding and Not recorded is left out. PIT counts observations; LIT weights them by
+ * length, as % cover does. Null when no observation of the type has a status, since there is
+ * nothing to take a share of.
  */
-export const getBleachedStatusPercents = (
+export const getBleachingStatusPercents = (
   observations: ObservationWithBleachingStatus[],
   coralAttributeIds: Set<string>,
   recordType: 'pit' | 'lit',
@@ -181,7 +180,7 @@ export const getBleachedStatusPercents = (
 
   const totalWeight = sumWeights(observationsWithStatus)
 
-  return BLEACHED_STATUSES.map(({ id, translationKey }) => {
+  return BLEACHING_STATUSES.map(({ id, translationKey }) => {
     const statusWeight = sumWeights(
       observationsWithStatus.filter(
         ({ bleaching_status: bleachingStatus }) => bleachingStatus === id,

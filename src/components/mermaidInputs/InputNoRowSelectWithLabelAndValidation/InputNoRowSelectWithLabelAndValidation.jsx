@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import PropTypes from 'prop-types'
+import { styled } from 'styled-components'
 import { useTranslation } from 'react-i18next'
 import { getProjectIdFromLocation } from '../../../library/getProjectIdFromLocation'
 import {
@@ -17,6 +18,14 @@ import mermaidInputsPropTypes from '../mermaidInputsPropTypes'
 import { IconButton } from '../../generic/buttons'
 import { ViewLink } from '../../generic/links'
 import { IconInfo, IconSites, IconMgmt } from '../../icons'
+
+// Inside the label so it follows the last word when a long label wraps. Without the base
+// indicator's leading space, it reads "Label*" like the text inputs beside it.
+const LabelRequiredIndicator = styled(RequiredIndicator)`
+  &::after {
+    content: '*';
+  }
+`
 
 const InputNoRowSelectWithLabelAndValidation = ({
   label,
@@ -69,8 +78,8 @@ const InputNoRowSelectWithLabelAndValidation = ({
       <LabelContainer>
         <label id={`aria-label${id}`} htmlFor={id}>
           {label}
+          {required ? <LabelRequiredIndicator /> : null}
         </label>
-        <span>{required ? <RequiredIndicator /> : null}</span>
         {helperText ? (
           <IconButton type="button" onClick={(event) => handleInfoIconClick(event, label)}>
             <IconInfo aria-label="info" />

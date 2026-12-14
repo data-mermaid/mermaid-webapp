@@ -4,7 +4,7 @@ import {
   countBleachedStatuses,
   fillBleachingStatuses,
   getBleachingStatusAfterAttributeChange,
-  getBleachedStatusPercents,
+  getBleachingStatusPercents,
   getCoralAttributeIdsByType,
   parseBleachingStatusValue,
 } from './bleachingStatus'
@@ -104,10 +104,10 @@ describe('countBleachedStatuses', () => {
   })
 })
 
-describe('getBleachedStatusPercents', () => {
+describe('getBleachingStatusPercents', () => {
   const hardCoral = new Set(['acropora'])
   const getPercents = (observations, recordType: 'pit' | 'lit') =>
-    getBleachedStatusPercents(observations, hardCoral, recordType).map(({ percent }) => percent)
+    getBleachingStatusPercents(observations, hardCoral, recordType).map(({ percent }) => percent)
 
   it.each([
     [
@@ -121,7 +121,7 @@ describe('getBleachedStatusPercents', () => {
         { attribute: 'acropora', bleaching_status: null },
         { attribute: 'soft-coral', bleaching_status: 3 },
       ],
-      ['50.0', '0.0', '0.0', '25.0'],
+      ['25.0', '50.0', '0.0', '0.0', '25.0'],
     ],
     [
       'LIT weights observations by length',
@@ -130,7 +130,7 @@ describe('getBleachedStatusPercents', () => {
         { attribute: 'acropora', bleaching_status: BLEACHING_STATUS_NORMAL, length: 30 },
         { attribute: 'acropora', bleaching_status: 2, length: 10 },
       ],
-      ['0.0', '25.0', '0.0', '0.0'],
+      ['75.0', '0.0', '25.0', '0.0', '0.0'],
     ],
   ] as const)('%s', (_, recordType, observations, expectedPercents) => {
     expect(getPercents(observations, recordType)).toEqual(expectedPercents)
