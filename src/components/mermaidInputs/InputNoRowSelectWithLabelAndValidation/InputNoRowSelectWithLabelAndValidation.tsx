@@ -125,7 +125,7 @@ const InputNoRowSelectWithLabelAndValidation = ({
           </Select>
 
           {displayViewLink ? (
-            <ViewLink aria-disabled={!value} href={linkToSiteOrMR}>
+            <ViewLink aria-disabled={!value} href={value ? linkToSiteOrMR : undefined}>
               <IconContainer>{label === 'Site' ? <IconSites /> : <IconMgmt />}</IconContainer>
               {t('buttons.view')}
             </ViewLink>
