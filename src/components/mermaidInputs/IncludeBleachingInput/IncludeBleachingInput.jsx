@@ -15,6 +15,7 @@ import getValidationPropertiesForInput from '../../pages/collectRecordFormPages/
 import InputSelectWithLabelAndValidation from '../InputSelectWithLabelAndValidation'
 import mermaidInputsPropTypes from '../mermaidInputsPropTypes'
 import TurnOffBleachingModal from './TurnOffBleachingModal'
+import { useBleachingWalkthrough } from './useBleachingWalkthrough'
 
 const INCLUDE_BLEACHING_VALIDATION_PATH = 'data.include_bleaching'
 
@@ -33,6 +34,9 @@ const IncludeBleachingInput = ({
   const [isTurnOffModalOpen, setIsTurnOffModalOpen] = useState(false)
   const selectRef = useRef(null)
   const bleachedStatusCount = countBleachedStatuses(observationsState)
+  const { handleIncludeBleachingSwitch, endWalkthrough } = useBleachingWalkthrough(
+    formik.values.include_bleaching,
+  )
 
   const validationProperties = getValidationPropertiesForInput(
     validationsApiData?.include_bleaching,
@@ -50,6 +54,7 @@ const IncludeBleachingInput = ({
         : { type: 'clearBleachingStatuses' },
     )
     markBleachingValidationsStale()
+    handleIncludeBleachingSwitch(newValue)
   }
 
   // Formik stays at Yes until the diver confirms, so the select doesn't move behind the modal.
@@ -57,6 +62,9 @@ const IncludeBleachingInput = ({
     const newValue = event.target.value
 
     if (newValue === INCLUDE_BLEACHING_NO && bleachedStatusCount > 0) {
+      // driver.js blocks clicks outside its popover, so the walkthrough must close before the
+      // turn-off confirmation can be used.
+      endWalkthrough()
       setIsTurnOffModalOpen(true)
 
       return
