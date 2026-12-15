@@ -411,7 +411,7 @@ const BenthicLitObservationsTable = ({
                               br: <br />,
                               docsLink: (
                                 <HelperTextLink
-                                  href={links.bleachingStatusDocs}
+                                  href={links.bleachingPitLitDocs}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   color="#fff"
