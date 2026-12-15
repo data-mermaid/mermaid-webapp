@@ -730,7 +730,7 @@
     "benthic_cover_heading": "Benthic cover",
     "biomass_constants": "Biomass constants",
     "bleaching": "Bleaching",
-    "bleaching_column_info": "Normal: usual colour. Pale: lighter than usual, still coloured. Partially bleached: 80% or less of the colony has lost its colour. Fully bleached: more than about 80% of the colony has lost its colour, still alive. Recently dead (bleaching): recently dead from bleaching, bare white skeleton. Judge the whole colony at the point or along the intercept. Coral records default to Normal (not bleached). Records that are not coral show NA.<br /><docsLink>How to choose a status</docsLink>",
+    "bleaching_column_info": "Normal: usual colour. Pale: lighter than usual, still coloured. Partially bleached: 80% or less of the colony has lost its colour. Fully bleached: more than about 80% of the colony has lost its colour, still alive. Recently dead (bleaching): recently dead from bleaching, bare white skeleton. Judge the whole colony at the point or along the intercept. Coral records default to Normal (not bleached). Records that are not coral show N/A.<br /><docsLink>How to choose a status</docsLink>",
     "bleaching_severity": "Bleaching severity",
     "bleaching_summary_heading": "Bleaching",
     "colonies_bleached": "Observations - colonies bleached",
