@@ -125,7 +125,12 @@ const InputNoRowSelectWithLabelAndValidation = ({
           </Select>
 
           {displayViewLink ? (
-            <ViewLink aria-disabled={!value} href={value ? linkToSiteOrMR : undefined}>
+            // Without an href the anchor is no longer a link to assistive tech, so it needs the role.
+            <ViewLink
+              role={value ? undefined : 'link'}
+              aria-disabled={!value}
+              href={value ? linkToSiteOrMR : undefined}
+            >
               <IconContainer>{label === 'Site' ? <IconSites /> : <IconMgmt />}</IconContainer>
               {t('buttons.view')}
             </ViewLink>
