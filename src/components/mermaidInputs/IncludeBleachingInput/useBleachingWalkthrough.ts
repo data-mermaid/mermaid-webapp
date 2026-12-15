@@ -22,7 +22,7 @@ const COLUMN_SELECTOR = '#bleaching-label'
 
 type Phase = 'off' | 'fieldStep' | 'hiddenUntilYes' | 'columnStep'
 
-const getSeenKey = (currentUser: CurrentUser) => `bleachingWalkthroughSeen:${currentUser.id}`
+const getSeenKey = (currentUser: CurrentUser) => `bleaching-walkthrough-seen:${currentUser.id}`
 
 /** True for an account from before the bleaching release that hasn't seen the walkthrough. */
 export const getIsEligibleForBleachingWalkthrough = (currentUser: CurrentUser) =>

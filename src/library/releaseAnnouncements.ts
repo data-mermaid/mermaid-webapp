@@ -91,7 +91,7 @@ const RELEASE_ANNOUNCEMENTS = [BLEACHING_PIT_LIT_ANNOUNCEMENT]
 export const getIsAccountFromBeforeRelease = (currentUser: CurrentUser, releasedOn: string) =>
   !!currentUser.created_on && new Date(currentUser.created_on) < new Date(`${releasedOn}T00:00:00Z`)
 
-const getSeenKey = (currentUser: CurrentUser) => `releaseAnnouncementsSeen:${currentUser.id}`
+const getSeenKey = (currentUser: CurrentUser) => `release-announcements-seen:${currentUser.id}`
 
 const getSeenAnnouncementIds = (currentUser: CurrentUser): string[] =>
   JSON.parse(localStorage.getItem(getSeenKey(currentUser)) ?? '[]')
