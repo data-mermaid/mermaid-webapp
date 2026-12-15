@@ -6,7 +6,7 @@ import { sortArrayByObjectKey } from '../library/arrays/sortArrayByObjectKey'
 import { ObservationsSummaryStats, Td, Th, Tr } from './generic/Table/table'
 import { ButtonThatLooksLikeLink } from './generic/buttons'
 import { IconDown, IconUp } from './icons'
-import { CoralAttributeIdsByType, getBleachedStatusPercents } from '../library/bleachingStatus'
+import { CoralAttributeIdsByType, getBleachingStatusPercents } from '../library/bleachingStatus'
 import { useTranslation } from 'react-i18next'
 import { InputOption } from '../App/mermaidData/mermaidDataTypes'
 
@@ -57,7 +57,7 @@ const StatusTh = styled(Th)`
   font-weight: 400;
 `
 
-interface BleachedStatusPercent {
+interface BleachingStatusPercent {
   id: number
   translationKey: string
   percent: string
@@ -67,7 +67,7 @@ interface BleachingCoralTypeRowsProps {
   isOpen: boolean
   label: string
   onToggle: () => void
-  statusPercents: BleachedStatusPercent[]
+  statusPercents: BleachingStatusPercent[]
 }
 
 const BleachingCoralTypeRows = ({
@@ -188,7 +188,7 @@ const BenthicPitLitObservationSummaryStats = ({
 
   const getCoralTypePercents = (coralAttributeIds: Set<string>) =>
     includeBleaching && coralAttributeIdsByType
-      ? getBleachedStatusPercents(observations, coralAttributeIds, recordType)
+      ? getBleachingStatusPercents(observations, coralAttributeIds, recordType)
       : null
   const hardCoralPercents = getCoralTypePercents(coralAttributeIdsByType?.hardCoral)
   const softCoralPercents = getCoralTypePercents(coralAttributeIdsByType?.softCoral)

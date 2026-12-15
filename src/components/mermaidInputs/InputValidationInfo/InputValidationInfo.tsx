@@ -1,10 +1,8 @@
-import React from 'react'
+import React, { ReactNode } from 'react'
 import { styled } from 'styled-components'
-import PropTypes from 'prop-types'
 import { useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import theme from '../../../theme'
-import mermaidInputsPropTypes from '../mermaidInputsPropTypes'
 import ValidationMessage, { EditedNote } from '../../generic/ValidationMessage/ValidationMessage'
 import ValidationMessageGroup from '../../generic/ValidationMessage/ValidationMessageGroup'
 import { fieldDisclosureKey } from '../../generic/ValidationMessage/ValidationDisclosure'
@@ -12,6 +10,7 @@ import { getValidationMessage } from '../../../library/validationMessageHelpers'
 import ResolveDuplicateSiteButtonAndModal from '../../ResolveDuplicateSiteButtonAndModal/ResolveDuplicateSiteButtonAndModal'
 import ResolveDuplicateMRButtonAndModal from '../../ResolveDuplicateMRButtonAndModal/ResolveDuplicateMRButtonAndModal'
 import InputIgnoreValidationWarningCheckboxWithLabel from '../InputIgnoreValidationWarningCheckboxWithLabel'
+import type { InputValidationProperties } from '../../pages/collectRecordFormPages/getValidationPropertiesForInput'
 
 const ValidationWrapper = styled('div').attrs({
   className: 'validationWrapper', // Used to override styles in GFCR forms
@@ -30,11 +29,37 @@ const MessageList = styled.div`
   min-width: 0;
 `
 
-const SHOWN_STATUSES = ['error', 'warning', 'ignore']
+const SHOWN_STATUSES = ['error', 'warning', 'ignore'] as const
+
+type ShownStatus = (typeof SHOWN_STATUSES)[number]
+
+type FieldValidationMessage = NonNullable<InputValidationProperties['validationMessages']>[number]
+
+type ShownMessage = FieldValidationMessage & { status: ShownStatus }
+
+const isShownStatus = (status: string | undefined): status is ShownStatus =>
+  (SHOWN_STATUSES as readonly string[]).includes(status)
 
 const RESOLVE_MODALS = {
   not_unique_site: ResolveDuplicateSiteButtonAndModal,
   similar_name: ResolveDuplicateMRButtonAndModal,
+}
+
+export type FieldValidationIgnoreHandler = (args: {
+  validationPath: string
+  validationId: string
+}) => void
+
+export type DuplicateWarningResolver = (value: string, options: unknown[]) => void
+
+interface InputValidationInfoProps extends InputValidationProperties {
+  additionalText?: ReactNode
+  currentSelectValue?: string
+  ignoreNonObservationFieldValidations?: FieldValidationIgnoreHandler
+  testId?: string
+  unignoreNonObservationFieldValidations?: FieldValidationIgnoreHandler
+  updateValueAndResetValidationForDuplicateWarning?: DuplicateWarningResolver
+  validationPath?: string
 }
 
 const InputValidationInfo = ({
@@ -47,19 +72,19 @@ const InputValidationInfo = ({
   updateValueAndResetValidationForDuplicateWarning = () => {},
   additionalText = null,
   testId = undefined,
-}) => {
+}: InputValidationInfoProps) => {
   const { projectId } = useParams()
   const { t } = useTranslation()
   // Collect record messages carry their own status. Other forms (management regimes, GFCR) pass
   // messages without one, which take the field's type.
   const messages = validationMessages
     .map((message) => ({ ...message, status: message.status ?? validationType }))
-    .filter(({ status }) => SHOWN_STATUSES.includes(status))
+    .filter((message): message is ShownMessage => isShownStatus(message.status))
   const isEdited = messages.some(({ isStale }) => isStale)
 
   // Each warning has its own control: a Resolve button for a duplicate site or management
   // regime, otherwise an Ignore box. Once ignored, a duplicate gets the box too, to untick.
-  const getAction = (message) => {
+  const getAction = (message: ShownMessage) => {
     if (message.status === 'error') {
       return null
     }
@@ -86,7 +111,9 @@ const InputValidationInfo = ({
 
     return (
       <InputIgnoreValidationWarningCheckboxWithLabel
-        onChange={(event) => (event.target.checked ? ignore() : unignore())}
+        onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+          event.target.checked ? ignore() : unignore()
+        }
         checked={isIgnored}
       />
     )
@@ -123,18 +150,6 @@ const InputValidationInfo = ({
       ) : null}
     </ValidationWrapper>
   )
-}
-
-InputValidationInfo.propTypes = {
-  ignoreNonObservationFieldValidations: PropTypes.func,
-  unignoreNonObservationFieldValidations: PropTypes.func,
-  validationPath: PropTypes.string,
-  validationType: PropTypes.string,
-  validationMessages: mermaidInputsPropTypes.validationMessagesPropType,
-  currentSelectValue: PropTypes.string,
-  updateValueAndResetValidationForDuplicateWarning: PropTypes.func,
-  additionalText: PropTypes.node,
-  testId: PropTypes.string,
 }
 
 export default InputValidationInfo
