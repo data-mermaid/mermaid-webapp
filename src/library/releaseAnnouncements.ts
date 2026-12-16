@@ -96,7 +96,7 @@ const getSeenKey = (currentUser: CurrentUser) => `release-announcements-seen:${c
 const getSeenAnnouncementIds = (currentUser: CurrentUser): string[] =>
   JSON.parse(localStorage.getItem(getSeenKey(currentUser)) ?? '[]')
 
-/** Records that this person has closed the announcement, so it never shows to them again. */
+/** Marks the announcement seen for this user in this browser. */
 export const markAnnouncementSeen = (currentUser: CurrentUser, announcementId: string) =>
   localStorage.setItem(
     getSeenKey(currentUser),
@@ -104,8 +104,8 @@ export const markAnnouncementSeen = (currentUser: CurrentUser, announcementId: s
   )
 
 /**
- * Returns the newest release announcement for this person, or undefined if they've seen it. Older
- * unseen ones never pop up.
+ * Returns the newest announcement this user qualifies for, unless they've closed it in this
+ * browser. Older ones never show, so a returning user gets one pop-up, not a queue.
  */
 export const getReleaseAnnouncementToShow = (
   currentUser: CurrentUser,

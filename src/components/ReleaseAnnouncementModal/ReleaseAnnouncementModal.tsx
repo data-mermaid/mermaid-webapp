@@ -42,8 +42,8 @@ const StepImage = styled('figure')`
 `
 
 /**
- * Shows the newest release announcement this person hasn't seen, once, on the page it is mounted
- * on. Waits while the app is offline.
+ * Shows the announcement from `getReleaseAnnouncementToShow` once per mount. Online only, because
+ * it links to the docs.
  */
 const ReleaseAnnouncementModal = () => {
   const { t } = useTranslation()
