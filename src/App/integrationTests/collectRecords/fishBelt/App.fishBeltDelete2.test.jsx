@@ -45,6 +45,6 @@ describe('Offline', () => {
 
     expect(screen.queryByTestId('delete-record-prompt')).not.toBeInTheDocument()
 
-    await waitFor(async () => expect(screen.getByTestId('depth-input')).toHaveValue(45))
+    await waitFor(async () => expect(screen.getByTestId('depth-input')).toHaveValue('45'))
   })
 })
