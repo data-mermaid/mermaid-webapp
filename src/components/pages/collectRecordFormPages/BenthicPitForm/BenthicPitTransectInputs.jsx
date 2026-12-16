@@ -9,10 +9,12 @@ import {
 } from '../../../../App/mermaidData/mermaidDataProptypes'
 import { formikPropType } from '../../../../library/formik/formikPropType'
 import { getOptions } from '../../../../library/getOptions'
+import { parseApiNumber } from '../../../../library/numbers/parseApiNumber'
 import { H2 } from '../../../generic/text'
 import { InputWrapper } from '../../../generic/form'
 import getValidationPropertiesForInput from '../getValidationPropertiesForInput'
 import InputWithLabelAndValidation from '../../../mermaidInputs/InputWithLabelAndValidation'
+import LocaleNumberInputWithLabelAndValidation from '../../../mermaidInputs/LocaleNumberInputWithLabelAndValidation/LocaleNumberInputWithLabelAndValidation'
 import TextareaWithLabelAndValidation from '../../../mermaidInputs/TextareaWithLabelAndValidation'
 import InputSelectWithLabelAndValidation from '../../../mermaidInputs/InputSelectWithLabelAndValidation'
 import IntervalCheckbox from '../../../mermaidInputs/IntervalCheckbox'
@@ -118,24 +120,10 @@ const BenthicPitTransectInputs = ({
     areValidationsShowing,
   )
 
-  const handleTransectNumberChange = (event) => {
-    formik.handleChange(event)
-    markFieldValidationsStale({
-      validationPath: TRANSECT_NUMBER_VALIDATION_PATH,
-    })
-  }
-
   const handleLabelChange = (event) => {
     formik.handleChange(event)
     markFieldValidationsStale({
       validationPath: LABEL_VALIDATION_PATH,
-    })
-  }
-
-  const handleLengthSurveyedChange = (event) => {
-    formik.handleChange(event)
-    markFieldValidationsStale({
-      validationPath: LENGHT_SURVEYED_VALIDATION_PATH,
     })
   }
 
@@ -184,16 +172,9 @@ const BenthicPitTransectInputs = ({
     })
   }
 
-  const handleDepthChange = (event) => {
-    formik.handleChange(event)
-    markFieldValidationsStale({
-      validationPath: DEPTH_VALIDATION_PATH,
-    })
-  }
-
-  const handleIntervalSizeChange = (event) => {
-    const newIntervalSizeValue = event.target.value
-
+  // Takes the number from the shared input, so interval start gets a number too. Copying the typed
+  // text let Chrome show it with a different decimal separator from interval size (Trello 241).
+  const handleIntervalSizeChange = (newIntervalSizeValue) => {
     const newValues = {
       ...formik.values,
       interval_size: newIntervalSizeValue,
@@ -209,13 +190,6 @@ const BenthicPitTransectInputs = ({
     })
   }
 
-  const handleIntervalStartChange = (event) => {
-    formik.handleChange(event)
-    markFieldValidationsStale({
-      validationPath: INTERVAL_START_VALIDATION_PATH,
-    })
-  }
-
   const handleSyncIntervalChange = (checked) => {
     const currentIntervalSizeValue = formik.values.interval_size
 
@@ -224,7 +198,8 @@ const BenthicPitTransectInputs = ({
       is_interval_size_as_start: checked,
     }
 
-    if (checked && currentIntervalSizeValue) {
+    // Interval size is now stored as a number, so 0 is a value to copy, as the text '0' was.
+    if (checked && parseApiNumber(currentIntervalSizeValue) !== null) {
       newValues.interval_start = currentIntervalSizeValue
     }
 
@@ -238,19 +213,19 @@ const BenthicPitTransectInputs = ({
     <>
       <InputWrapper>
         <H2>{t('transect')}</H2>
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('transect_number')}
           required={true}
           id="number"
           testId="transect-number"
-          type="number"
+          decimalPlaces={0}
+          withThousandSeparator={false}
           validationPath={TRANSECT_NUMBER_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
           {...transectNumberValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.number}
-          onChange={handleTransectNumberChange}
           helperText={t('transect_number_info')}
         />
         <InputWithLabelAndValidation
@@ -281,67 +256,64 @@ const BenthicPitTransectInputs = ({
           onChange={handleSampleTimeChange}
           helperText={t('sample_units.sample_time_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('sample_units.depth')}
           required={true}
           id="depth"
+          testId="depth"
+          decimalPlaces={1}
           validationPath={DEPTH_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
-          testId="depth"
-          type="number"
           {...depthValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.depth}
-          onChange={handleDepthChange}
           unit="m"
           helperText={t('sample_units.depth_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('sample_units.transect_length_surveyed')}
           required={true}
           id="len_surveyed"
           testId="len-surveyed"
-          type="number"
+          decimalPlaces={1}
           validationPath={LENGHT_SURVEYED_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
           {...lengthSurveyedValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.len_surveyed}
-          onChange={handleLengthSurveyedChange}
           unit="m"
           helperText={t('sample_units.transect_length_surveyed_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('observations.interval_size')}
           required={true}
           id="interval_size"
+          testId="interval-size"
+          decimalPlaces={2}
           validationPath={INTERVAL_SIZE_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
-          testId="interval-size"
-          type="number"
           {...intervalSizeValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.interval_size}
           onChange={handleIntervalSizeChange}
           unit="m"
           helperText={t('observations.interval_size_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('observations.interval_start')}
           required={true}
           id="interval_start"
+          testId="interval-start"
+          decimalPlaces={2}
           validationPath={INTERVAL_START_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
-          testId="interval-start"
-          type="number"
           {...intervalStartValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.interval_start}
-          onChange={handleIntervalStartChange}
           unit="m"
           helperText={t('observations.interval_start_info')}
           renderItemAboveInput={

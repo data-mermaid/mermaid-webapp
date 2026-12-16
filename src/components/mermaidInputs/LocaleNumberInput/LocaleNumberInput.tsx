@@ -75,7 +75,7 @@ const UnitInputWrapper = styled.div`
       outline-offset: -3px;
     }
     &:disabled {
-      background: transparent;
+      background: ${theme.color.disabledInputBackground};
       cursor: not-allowed;
       color: ${theme.color.disabledTextDark};
     }

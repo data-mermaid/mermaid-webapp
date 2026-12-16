@@ -6,6 +6,7 @@ import {
   renderUnauthenticatedOffline,
 } from '../../../testUtilities/testingLibraryWithHelpers'
 import LocaleNumberInput from './LocaleNumberInput'
+import theme from '../../../theme'
 
 interface ControlledInputProps {
   initialValue?: number | null
@@ -16,6 +17,7 @@ interface ControlledInputProps {
   allowNegatives?: boolean
   disabled?: boolean
   withThousandSeparator?: boolean
+  unit?: string
   'data-testid'?: string
 }
 
@@ -350,5 +352,12 @@ describe('LocaleNumberInput', () => {
   it('puts the test id on the input element', () => {
     renderUnauthenticatedOffline(<ControlledInput data-testid="depth-input" />)
     expect(screen.getByTestId('depth-input')).toBe(screen.getByRole('textbox'))
+  })
+
+  it('shows a disabled input with a unit on the disabled background', () => {
+    renderUnauthenticatedOffline(<ControlledInput initialValue={1} unit="m" disabled />)
+    expect(screen.getByRole('textbox')).toHaveStyle({
+      backgroundColor: theme.color.disabledInputBackground,
+    })
   })
 })
