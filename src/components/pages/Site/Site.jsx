@@ -50,7 +50,7 @@ import InputSelectWithLabelAndValidation from '../../mermaidInputs/InputSelectWi
 import { DeleteRecordButtonCautionWrapper } from '../collectRecordFormPages/CollectingFormPage.Styles'
 import { IconSwap } from '../../icons'
 import { InputButton } from '../../generic/buttons'
-import { enforceNumberInput } from '../../../library/enforceNumberInput'
+import LocaleNumberInput from '../../mermaidInputs/LocaleNumberInput/LocaleNumberInput'
 
 const ReadOnlySiteContent = ({
   site,
@@ -170,9 +170,17 @@ const SiteForm = ({
           required
           label={t('sites.latitude')}
           id="latitude"
-          type="number"
-          {...formik.getFieldProps('latitude')}
-          onKeyDown={(event) => enforceNumberInput(event)}
+          renderInput={(inputProps) => (
+            <LocaleNumberInput
+              {...inputProps}
+              name="latitude"
+              value={formik.values.latitude ?? null}
+              onChange={(value) => formik.setFieldValue('latitude', value)}
+              onBlur={formik.handleBlur}
+              decimalPlaces={6}
+              allowNegatives
+            />
+          )}
           validationType={formik.errors.latitude && formik.touched.latitude ? 'error' : null}
           validationMessages={formik.errors.latitude}
           testId="latitude"
@@ -190,8 +198,6 @@ const SiteForm = ({
               }}
             />
           }
-          $shouldShowSteps={true}
-          step="0.000001"
           renderItemWithinInput={
             <SwapButton
               isDisabled={!formik.values.latitude && !formik.values.longitude}
@@ -204,9 +210,17 @@ const SiteForm = ({
           required
           label={t('sites.longitude')}
           id="longitude"
-          type="number"
-          {...formik.getFieldProps('longitude')}
-          onKeyDown={(event) => enforceNumberInput(event)}
+          renderInput={(inputProps) => (
+            <LocaleNumberInput
+              {...inputProps}
+              name="longitude"
+              value={formik.values.longitude ?? null}
+              onChange={(value) => formik.setFieldValue('longitude', value)}
+              onBlur={formik.handleBlur}
+              decimalPlaces={6}
+              allowNegatives
+            />
+          )}
           validationType={formik.errors.longitude && formik.touched.longitude ? 'error' : null}
           validationMessages={formik.errors.longitude}
           testId="longitude"
@@ -224,8 +238,6 @@ const SiteForm = ({
               }}
             />
           }
-          $shouldShowSteps={true}
-          step="0.000001"
           renderItemWithinInput={
             <SwapButton
               isDisabled={!formik.values.latitude && !formik.values.longitude}

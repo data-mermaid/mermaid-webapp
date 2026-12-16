@@ -32,7 +32,7 @@ const saveSite = async (user) => {
 
   await user.selectOptions(countryAutocompleteList, canadaOption)
   await user.type(screen.getByTestId('latitude-input'), '54')
-  await waitFor(() => expect(screen.getByTestId('latitude-input')).toHaveValue(54))
+  await waitFor(() => expect(screen.getByTestId('latitude-input')).toHaveValue('54'))
   await user.type(screen.getByTestId('longitude-input'), '45')
   await user.selectOptions(
     screen.getByTestId('exposure-select'),
