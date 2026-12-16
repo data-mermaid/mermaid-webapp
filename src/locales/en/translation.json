@@ -62,6 +62,14 @@
     "partially_bleached": "Partially bleached",
     "recent_bleaching_mortality": "Recent bleaching mortality"
   },
+  "bleaching_walkthrough": {
+    "column_text": "Record the bleaching status of each coral observation here: Normal, Pale, Partially bleached, Fully bleached or Recently dead (bleaching). If you couldn't assess a coral, mark it Not recorded. Select the info icon here any time to see how to choose a status.",
+    "column_title": "Bleaching column",
+    "field_text": "Set this to Yes to add a Bleaching column to your observations table, where you record each coral's status from Normal to Recently dead (bleaching).",
+    "field_title": "Record bleaching observations here",
+    "got_it": "Got it",
+    "skip": "Skip"
+  },
   "buttons": {
     "add_row": "Add observation",
     "add_user": "Add user",
@@ -973,6 +981,23 @@
   "reference": "Reference",
   "relative_depth": "Relative depth",
   "relative_depth_info": "Whether the survey is 'deep' or 'shallow' relative to other transects surveyed, regardless of numerical depth in meters",
+  "release_announcements": {
+    "bleaching": {
+      "column_image_alt": "The observations table with a Bleaching column. The coral rows read Normal, Pale or Partially bleached, and the Rubble row reads N/A.",
+      "explore_image_alt": "The Explore Bleaching Severity card, with a coral type dropdown above a bar chart of the five bleaching statuses, from Normal to Recently dead (bleaching).",
+      "explore_image_caption": "Example with demo data.",
+      "explore_text": "Submitted bleaching data appears in Explore on the Bleaching Severity card, for Hard coral, Soft coral or Total coral.",
+      "explore_title": "See it in Explore",
+      "field_image_alt": "The Include bleaching observations field on a Benthic PIT sample unit, set to Yes.",
+      "guide_label": "Learn about bleaching observations",
+      "record_text": "Benthic PIT and LIT sample units now have an Include bleaching observations field. Set it to Yes to record bleaching observations alongside your benthic PIT and LIT data.",
+      "record_title": "Bleaching now in benthic PIT and LIT surveys",
+      "summary_image_alt": "The summary's Bleaching section with Hard coral open: % Normal 50.0, % Pale 25.0, % Partially bleached 25.0, % Fully bleached 0.0 and % Recently dead (bleaching) 0.0. Soft coral is closed below it.",
+      "summary_text": "The summary now has a Bleaching section with Hard coral and Soft coral rows. Open a row to see % Normal, % Pale, % Partially bleached, % Fully bleached and % Recently dead (bleaching).",
+      "summary_title": "Bleaching in the summary"
+    },
+    "step_indicator": "Step {{current}} of {{total}}"
+  },
   "remove_as_observer": "Remove as observer",
   "remove_observer_from_record": "Remove observer from sample unit",
   "remove_sort": "Remove sort",

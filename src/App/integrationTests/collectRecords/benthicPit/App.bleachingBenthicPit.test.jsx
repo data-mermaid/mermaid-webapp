@@ -199,6 +199,57 @@ describe('Benthic PIT bleaching', () => {
     expect(bleachingSelects[4]).toHaveDisplayValue('bleaching_status.normal')
   })
 
+  test('an account from before the bleaching release is walked from the field to the Bleaching column, once', async () => {
+    const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
+
+    await initiallyHydrateOfflineStorageWithMockData(dexiePerUserDataInstance)
+
+    const storedUser = await dexieCurrentUserInstance.currentUser.toCollection().first()
+
+    await dexieCurrentUserInstance.currentUser.put({
+      ...storedUser,
+      user: { ...storedUser.user, created_on: '2026-01-01T00:00:00Z' },
+    })
+
+    const renderOptions = {
+      initialEntries: ['/projects/5/collecting/benthicpit/50'],
+      dexiePerUserDataInstance,
+      dexieCurrentUserInstance,
+    }
+    const { user, render } = renderAuthenticatedOffline(
+      <App dexieCurrentUserInstance={dexieCurrentUserInstance} />,
+      renderOptions,
+    )
+
+    expect(
+      await screen.findByText('bleaching_walkthrough.field_title', {}, { timeout: 3000 }),
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'bleaching_walkthrough.got_it' }))
+    expect(screen.queryByText('bleaching_walkthrough.field_title')).not.toBeInTheDocument()
+
+    await user.selectOptions(screen.getByTestId('include-bleaching-select'), 'true')
+
+    expect(await screen.findByText('bleaching_walkthrough.column_title')).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'release_announcements.bleaching.guide_label' }),
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'buttons.done' }))
+    expect(screen.queryByText('bleaching_walkthrough.column_title')).not.toBeInTheDocument()
+
+    render.unmount()
+    renderAuthenticatedOffline(
+      <App dexieCurrentUserInstance={dexieCurrentUserInstance} />,
+      renderOptions,
+    )
+    expect(await screen.findByTestId('include-bleaching-select')).toBeInTheDocument()
+    // The walkthrough starts half a second after the record opens, so wait past that.
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+
+    expect(screen.queryByText('bleaching_walkthrough.field_title')).not.toBeInTheDocument()
+  })
+
   test('a record saved with bleaching reopens at Yes with its statuses, including on a coral attribute another user proposed', async () => {
     const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
 

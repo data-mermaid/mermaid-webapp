@@ -354,6 +354,7 @@ export interface CurrentUser {
   last_name: string
   full_name: string
   email: string
+  optional_features?: { label: string; enabled?: boolean }[]
 }
 
 interface FishSizeBin {

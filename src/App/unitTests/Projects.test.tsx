@@ -453,3 +453,72 @@ describe('Projects dashboard', () => {
     expect(screen.queryByTestId('demo-project-callout')).not.toBeInTheDocument()
   })
 })
+
+describe('Bleaching release announcement', () => {
+  const userFromBeforeTheRelease = {
+    id: 'fake-id',
+    first_name: 'FakeFirstName',
+    last_name: 'FakeLastName',
+    full_name: 'FakeFirstName FakeLastName',
+    created_on: '2026-01-01T00:00:00Z',
+    projects: [{ id: 'fake-project-id', name: 'FakeProjectName', role: 90 }],
+    collect_state: {},
+    optional_features: [{ label: 'pitlit_bleaching', enabled: true }],
+  }
+
+  test('opens online for an account from before the release, steps through, and stays closed afterwards', async () => {
+    const { dexiePerUserDataInstance } = getMockDexieInstancesAllSuccess()
+
+    await initiallyHydrateOfflineStorageWithMockData(dexiePerUserDataInstance)
+
+    const renderOptions = {
+      dexiePerUserDataInstance,
+      isSyncInProgressOverride: true,
+      currentUserOverride: userFromBeforeTheRelease,
+    }
+    const { user, render } = renderAuthenticatedOnline(<Projects />, renderOptions)
+
+    const announcement = await screen.findByTestId('release-announcement')
+
+    expect(
+      within(announcement).getByText('release_announcements.bleaching.record_title'),
+    ).toBeInTheDocument()
+
+    await user.click(within(announcement).getByRole('button', { name: 'buttons.next_page' }))
+    await user.click(within(announcement).getByRole('button', { name: 'buttons.next_page' }))
+
+    expect(
+      within(announcement).getByText('release_announcements.bleaching.explore_title'),
+    ).toBeInTheDocument()
+    expect(
+      within(announcement).getByRole('link', {
+        name: 'release_announcements.bleaching.guide_label',
+      }),
+    ).toBeInTheDocument()
+
+    await user.click(within(announcement).getByRole('button', { name: 'buttons.close' }))
+
+    expect(screen.queryByTestId('release-announcement')).not.toBeInTheDocument()
+
+    render.unmount()
+    renderAuthenticatedOnline(<Projects />, renderOptions)
+
+    expect(await screen.findAllByTestId('project-card')).not.toHaveLength(0)
+    expect(screen.queryByTestId('release-announcement')).not.toBeInTheDocument()
+  })
+
+  test('does not open offline', async () => {
+    const { dexiePerUserDataInstance } = getMockDexieInstancesAllSuccess()
+
+    await initiallyHydrateOfflineStorageWithMockData(dexiePerUserDataInstance)
+
+    renderAuthenticatedOffline(<Projects />, {
+      dexiePerUserDataInstance,
+      isSyncInProgressOverride: true,
+      currentUserOverride: userFromBeforeTheRelease,
+    })
+
+    expect(await screen.findAllByTestId('project-card')).not.toHaveLength(0)
+    expect(screen.queryByTestId('release-announcement')).not.toBeInTheDocument()
+  })
+})
