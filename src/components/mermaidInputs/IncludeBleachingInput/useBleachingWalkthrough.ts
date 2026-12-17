@@ -11,7 +11,6 @@ import {
   getIsAccountFromBeforeRelease,
 } from '../../../library/releaseAnnouncements'
 import { links } from '../../../link_constants'
-import theme from '../../../theme'
 
 // Gives a saved record's values time to replace the form's defaults, so the field step reads the
 // record's own Include bleaching value.
@@ -28,11 +27,6 @@ const getSeenKey = (currentUser: CurrentUser) => `bleaching-walkthrough-seen:${c
 export const getIsEligibleForBleachingWalkthrough = (currentUser: CurrentUser) =>
   getIsAccountFromBeforeRelease(currentUser, BLEACHING_PIT_LIT_ANNOUNCEMENT.releasedOn) &&
   localStorage.getItem(getSeenKey(currentUser)) !== 'true'
-
-const setRing = (element: HTMLElement, isOn: boolean) => {
-  element.style.outline = isOn ? `3px solid ${theme.color.callout}` : ''
-  element.style.outlineOffset = isOn ? '-3px' : ''
-}
 
 /**
  * Walks someone through recording bleaching the first time they open a Benthic PIT or LIT
@@ -131,7 +125,6 @@ export const useBleachingWalkthrough = (includeBleaching: string) => {
         },
       })
 
-      setRing(element, true)
       tour.highlight({
         element,
         popover: {
@@ -154,7 +147,6 @@ export const useBleachingWalkthrough = (includeBleaching: string) => {
 
       return () => {
         isTornDownByEffect = true
-        setRing(element, false)
         tour.destroy()
       }
     },
