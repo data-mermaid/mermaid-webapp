@@ -1,4 +1,5 @@
 import { dateFormat } from '../../../library/strings/dateFormat'
+import { toIncludeBleachingFormValue } from '../../../library/bleachingStatus'
 
 const getCollectRecordDataInitialValues = (collectRecord) => {
   const collectRecordData = collectRecord?.data
@@ -43,9 +44,16 @@ const getTransectInitialValues = (collectRecord, sampleUnit) => {
 const getBenthicPhotoQuadratAdditionalValues = (collectRecord) => {
   const benthicPhotoQuadratData = collectRecord?.data?.quadrat_transect
 
+  // Default to 1 only when the field is missing. A cleared field is saved as null and stays empty.
   return {
-    quadrat_number_start: benthicPhotoQuadratData?.quadrat_number_start ?? 1,
-    quadrat_size: benthicPhotoQuadratData?.quadrat_size ?? 1,
+    quadrat_number_start:
+      benthicPhotoQuadratData?.quadrat_number_start === undefined
+        ? 1
+        : benthicPhotoQuadratData.quadrat_number_start,
+    quadrat_size:
+      benthicPhotoQuadratData?.quadrat_size === undefined
+        ? 1
+        : benthicPhotoQuadratData.quadrat_size,
     num_quadrats: benthicPhotoQuadratData?.num_quadrats ?? '',
     num_points_per_quadrat: benthicPhotoQuadratData?.num_points_per_quadrat ?? '',
   }
@@ -56,6 +64,13 @@ const getBenthicPitAdditionalValues = (collectRecord) => {
     interval_start: collectRecord?.data?.interval_start ?? '',
     interval_size: collectRecord?.data?.interval_size ?? '',
     is_interval_size_as_start: collectRecord?.data?.is_interval_size_as_start ?? true,
+  }
+}
+
+// Benthic PIT and LIT. A record with no include_bleaching opens as No.
+const getIncludeBleachingInitialValues = (collectRecord) => {
+  return {
+    include_bleaching: toIncludeBleachingFormValue(collectRecord?.data?.include_bleaching),
   }
 }
 
@@ -92,6 +107,7 @@ export {
   getBleachingQuadratCollection,
   getCollectRecordDataInitialValues,
   getHabitatComplexityAdditionalValues,
+  getIncludeBleachingInitialValues,
   getSampleInfoInitialValues,
   getTransectInitialValues,
 }

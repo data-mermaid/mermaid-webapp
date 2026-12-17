@@ -270,7 +270,13 @@ export const renderUnauthenticatedOnline = (
 
 export const renderAuthenticatedOffline = (
   ui,
-  { renderOptions, initialEntries, dexiePerUserDataInstance, isSyncInProgressOverride } = {},
+  {
+    renderOptions,
+    initialEntries,
+    dexiePerUserDataInstance,
+    isSyncInProgressOverride,
+    currentUserOverride,
+  } = {},
 ) => {
   const { dexiePerUserDataInstance: defaultDexieUserDataDatabaseInstance } =
     getMockDexieInstancesAllSuccess()
@@ -283,7 +289,10 @@ export const renderAuthenticatedOffline = (
 
   const wrapper = ({ children }) => {
     return (
-      <AuthenticatedProviders isSyncInProgressOverride={isSyncInProgressOverride}>
+      <AuthenticatedProviders
+        isSyncInProgressOverride={isSyncInProgressOverride}
+        currentUserOverride={currentUserOverride}
+      >
         <DatabaseSwitchboardInstanceProvider
           value={getMockOfflineDatabaseSwitchboardInstance({
             dexiePerUserDataInstance,

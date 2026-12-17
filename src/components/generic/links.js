@@ -48,7 +48,7 @@ export const ViewLink = styled.a`
   text-align: inherit;
   cursor: pointer;
 
-  &[disabled] {
+  &[aria-disabled='true'] {
     color: ${theme.color.secondaryDisabledText};
     background-color: ${theme.color.secondaryDisabledColor};
     cursor: not-allowed;

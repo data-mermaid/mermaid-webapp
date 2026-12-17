@@ -25,6 +25,7 @@ test('getCurrentUserProfile online returns data from the API', async () => {
     first_name: 'W-FakeFirstNameOnline',
     last_name: 'W-FakeLastNameOnline',
     full_name: 'W-FakeFirstNameOnline W-FakeLastNameOnline',
+    optional_features: [{ label: 'pitlit_bleaching', enabled: true }],
   })
 })
 test('getCurrentUserProfile online returns error message upon API error', async () => {
@@ -67,6 +68,7 @@ test('getCurrentUserProfile offline returns data from local storage', async () =
     last_name: 'FakeLastNameOffline',
     full_name: 'FakeFirstNameOffline FakeLastNameOffline',
     projects: [{ id: 'fake-project-id', name: 'FakeProjectName', role: 90 }],
+    optional_features: [{ label: 'pitlit_bleaching', enabled: true }],
   })
 })
 test('getCurrentUserProfile offline returns error message upon dexie error', async () => {

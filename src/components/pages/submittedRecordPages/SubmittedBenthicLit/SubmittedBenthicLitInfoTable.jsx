@@ -9,6 +9,7 @@ import {
 } from '../../../../App/mermaidData/mermaidDataProptypes'
 import { Table } from '../../../generic/Table/table'
 import TableRowItem from '../../../generic/Table/TableRowItem/TableRowItem'
+import GatedFeature from '../../../generic/GatedFeature'
 
 const SubmittedBenthicLitInfoTable = ({
   choices,
@@ -32,6 +33,8 @@ const SubmittedBenthicLitInfoTable = ({
     tide,
     notes,
   } = submittedRecord.benthic_transect
+
+  const { include_bleaching } = submittedRecord
 
   const { visibilities, currents, relativedepths, reefslopes, tides } = choices
 
@@ -59,6 +62,12 @@ const SubmittedBenthicLitInfoTable = ({
           title={`${t('sample_units.transect_length_surveyed')} (${t('measurements.meter_short')})`}
           value={len_surveyed}
         />
+        <GatedFeature featureFlag="pitlit_bleaching">
+          <TableRowItem
+            title={t('observations.include_bleaching')}
+            value={include_bleaching ? t('yes') : t('no')}
+          />
+        </GatedFeature>
         <TableRowItem title={t('reef_slope')} options={reefslopes.data} value={reef_slope} />
         <TableRowItem title={t('visibility')} options={visibilities.data} value={visibility} />
         <TableRowItem title={t('current')} options={currents.data} value={current} />

@@ -11,6 +11,7 @@ const mockMermaidApiAllSuccessful = setupServer(
       first_name: 'W-FakeFirstNameOnline', // W is to differentiate online user icon initials from offline initials
       last_name: 'W-FakeLastNameOnline', // W is to differentiate online user icon initials from offline initials
       full_name: 'W-FakeFirstNameOnline W-FakeLastNameOnline',
+      optional_features: [{ label: 'pitlit_bleaching', enabled: true }],
     })
   }),
   http.get(`${apiBaseUrl}/health/`, () => {
