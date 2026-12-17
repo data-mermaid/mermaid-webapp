@@ -29,8 +29,7 @@ const LabelRequiredIndicator = styled(RequiredIndicator)`
   }
 `
 
-// Block rather than flex, so the info icon follows the last word of a label that wraps instead of
-// sitting at the far edge of the label's box.
+// Block, not flex, so the info icon follows the last word of a wrapped label.
 const InlineLabelContainer = styled(LabelContainer)`
   display: block;
 `

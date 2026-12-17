@@ -7,8 +7,8 @@ import { getBleachingStatusOptions } from '../../../../library/bleachingStatus'
 import { Select } from '../../../generic/form'
 import { Td } from '../../../generic/Table/table'
 
-// A select is as wide as its longest option, so the one-option N/A select is narrower than a status
-// select. Sizing both to the longest status keeps the column width steady as coral rows come and go.
+// A select sizes to its longest option, so the one-option N/A select needs this minimum to match a
+// status select.
 const StatusSelect = styled(Select)`
   min-width: calc(${(props) => props.$longestLabelLength}ch + 2rem);
 `
