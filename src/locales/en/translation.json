@@ -60,7 +60,7 @@
     "not_recorded": "Not recorded",
     "pale": "Pale",
     "partially_bleached": "Partially bleached",
-    "recent_bleaching_mortality": "Recent bleaching mortality"
+    "recent_bleaching_mortality": "Recently dead (bleaching)"
   },
   "bleaching_walkthrough": {
     "column_text": "Record the bleaching status of each coral observation here: Normal, Pale, Partially bleached, Fully bleached or Recently dead (bleaching). If you couldn't assess a coral, mark it Not recorded. Select the info icon here any time to see how to choose a status.",
@@ -739,6 +739,7 @@
     "biomass_constants": "Biomass constants",
     "bleaching": "Bleaching",
     "bleaching_column_info": "Normal: usual colour. Pale: lighter than usual, still coloured. Partially bleached: 80% or less of the colony has lost its colour. Fully bleached: more than about 80% of the colony has lost its colour, still alive. Recently dead (bleaching): recently dead from bleaching, bare white skeleton. Judge the whole colony at the point or along the intercept. Coral records default to Normal (not bleached). Records that are not coral show N/A.<br /><docsLink>How to choose a status</docsLink>",
+    "bleaching_info": "Coral observations default to \"Normal\" (not bleached). Other types of observations show \"N/A\".",
     "bleaching_severity": "Bleaching severity",
     "bleaching_summary_heading": "Bleaching",
     "colonies_bleached": "Observations - colonies bleached",
@@ -751,7 +752,7 @@
     "hard_coral_cover": "Hard coral % cover",
     "hard_coral_cover_info": "Hard coral cover as decimal percentage of quadrat total area (e.g. 33.3).",
     "include_bleaching": "Include bleaching observations",
-    "include_bleaching_info": "Choosing to include bleaching observations adds a “Bleaching” column to the \"Observations\" table. You can record the bleaching status of each coral observation, from “Normal” to “Recent bleaching mortality”.<br /><protocolLink>Read the protocol</protocolLink><br /><gcrmnLink>GCRMN summary</gcrmnLink>",
+    "include_bleaching_info": "Choosing to include bleaching observations adds a “Bleaching” column to the \"Observations\" table. You can record the bleaching status of each coral observation, from “Normal” to “Recently dead (bleaching)”.<br /><protocolLink>Read the protocol</protocolLink><br /><gcrmnLink>GCRMN summary</gcrmnLink>",
     "interval": "Interval",
     "interval_size": "Interval size",
     "interval_size_info": "Distance between observations on a transect, in meters. May include decimal (e.g. 0.5).",
