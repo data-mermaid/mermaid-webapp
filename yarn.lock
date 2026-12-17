@@ -8107,15 +8107,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next@npm:^26.5.3":
-  version: 26.5.3
-  resolution: "i18next@npm:26.5.3"
+"i18next@npm:^27.2.9":
+  version: 27.2.9
+  resolution: "i18next@npm:27.2.9"
   peerDependencies:
     typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/85b8f7b45b9eb5a90e396f5a8270f45d4cb0a1add3da21253a3211ed892ffdc0d1c32dbb50124199db3ef279133c19edfeaeaf3278ce8326c447d65d5f33e05c
+  checksum: 10c0/cfc18ce50ceebb9d55444facdc725ca71449e03426ff1bbf60ac148aaed42c330401201c041eeaa155d5eecd08e50279b5c28eb2d498826a6326d4ea89c88ee4
   languageName: node
   linkType: hard
 
@@ -9240,7 +9240,7 @@ __metadata:
     formik: "npm:^2.4.9"
     globals: "npm:^17.14.0"
     husky: "npm:^9.1.7"
-    i18next: "npm:^26.5.3"
+    i18next: "npm:^27.2.9"
     i18next-intervalplural-postprocessor: "npm:^3.0.0"
     i18next-resources-to-backend: "npm:^1.3.0"
     jsdom: "npm:^30.1.3"
