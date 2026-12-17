@@ -62,6 +62,14 @@
     "partially_bleached": "Memutih sebagian",
     "recent_bleaching_mortality": "Mortalitas akibat pemutihan terbaru"
   },
+  "bleaching_walkthrough": {
+    "column_text": "Catat status pemutihan setiap karang yang diamati di sini: Normal, Pucat, Terpapar pemutihan sebagian, Terpapar pemutihan sepenuhnya, atau Baru saja mati (akibat pemutihan). Jika Anda tidak dapat menilai kondisi suatu karang, tandai sebagai \"Tidak tercatat\". Pilih ikon info di sini kapan saja untuk melihat cara memilih status.",
+    "column_title": "Kolom pemutihan",
+    "field_text": "Atur opsi ini ke \"Ya\" untuk menambahkan kolom \"Pemutihan\" ke tabel pengamatan Anda, tempat Anda mencatat status setiap karang mulai dari \"Normal\" hingga \"Baru saja mati (pemutihan)\".",
+    "field_title": "Catat pengamatan pemutihan terumbu karang di sini",
+    "got_it": "Oke, paham",
+    "skip": "Lewati"
+  },
   "buttons": {
     "add_row": "Tambah pengamatan",
     "add_user": "Tambahkan pengguna",
@@ -723,6 +731,7 @@
     "benthic_cover_heading": "Tutupan bentik",
     "biomass_constants": "Konstanta Biomassa",
     "bleaching": "Pemutihan",
+    "bleaching_column_info": "Normal: warna biasa. Pucat: lebih terang dari biasanya, masih berwarna. Terpucat sebagian: 80% atau kurang dari koloni telah kehilangan warnanya. Terpucat sepenuhnya: lebih dari sekitar 80% koloni telah kehilangan warnanya, masih hidup. Baru saja mati (pemutihan): baru saja mati akibat pemutihan, hanya tersisa kerangka putih. Nilai seluruh koloni pada titik atau sepanjang garis potong. Catatan karang secara default ditetapkan sebagai Normal (tidak memutih). Catatan yang bukan karang akan ditampilkan sebagai N/A.<br /><docsLink>Cara memilih status</docsLink>",
     "bleaching_info": "Pengamatan karang secara default ditetapkan sebagai “Normal” (tidak memutih). Jenis pengamatan lainnya menampilkan “N/A”.",
     "bleaching_severity": "Tingkat keparahan pemutihan",
     "bleaching_summary_heading": "Pemutihan",
@@ -957,6 +966,23 @@
   "reference": "Referensi",
   "relative_depth": "Kedalaman relatif",
   "relative_depth_info": "Menunjukkan apakah survei tergolong 'dalam' atau 'dangkal' dibandingkan transek lain, terlepas dari kedalaman dalam meter.",
+  "release_announcements": {
+    "bleaching": {
+      "column_image_alt": "Tabel pengamatan yang dilengkapi kolom “Pemutihan”. Baris-baris yang menunjukkan kondisi karang bertuliskan “Normal”, “Pucat”, atau “Sebagian memutih”, sedangkan baris “Puing” bertuliskan “N/A”.",
+      "explore_image_alt": "Kartu “Jelajahi Tingkat Keparahan Pemutihan”, yang menampilkan menu tarik-turun jenis karang di atas diagram batang yang menampilkan lima status pemutihan, mulai dari “Normal” hingga “Baru saja mati (pemutihan)”.",
+      "explore_image_caption": "Contoh dengan data demo.",
+      "explore_text": "Data pemutihan yang dikirimkan ditampilkan di Explore pada kartu Tingkat Keparahan Pemutihan, untuk karang keras, karang lunak, atau total karang.",
+      "explore_title": "Lihat di bagian Jelajahi",
+      "field_image_alt": "Centang kotak \"Sertakan pengamatan pemutihan\" pada unit sampel PIT bentik, atur ke \"Ya\".",
+      "guide_label": "Pelajari tentang pengamatan pemutihan",
+      "record_text": "Unit sampel PIT dan LIT bentik kini dilengkapi dengan kolom “Sertakan pengamatan pemutihan”. Atur kolom tersebut ke “Ya” untuk mencatat pengamatan pemutihan bersamaan dengan data PIT dan LIT bentik Anda.",
+      "record_title": "Proses pemutihan kini sedang berlangsung dalam survei PIT dan LIT bentik",
+      "summary_image_alt": "Bagian \"Pemutihan\" dalam ringkasan tersebut, dengan kolom \"Karang keras\" terbuka: % Normal 50,0, % Pucat 25,0, % Terpapar pemutihan sebagian 25,0, % Terpapar pemutihan sepenuhnya 0,0, dan % Baru saja mati (akibat pemutihan) 0,0. Kolom \"Karang lunak\" ditampilkan di bawahnya dalam keadaan tertutup.",
+      "summary_text": "Ringkasan tersebut kini memiliki bagian “Pemutihan” yang berisi baris “Karang Keras” dan “Karang Lunak”. Buka salah satu baris untuk melihat persentase “Normal”, “Pucat”, “Terkena pemutihan sebagian”, “Terkena pemutihan sepenuhnya”, dan “Baru saja mati (akibat pemutihan)”.",
+      "summary_title": "Pemutihan dalam ringkasan"
+    },
+    "step_indicator": "Langkah ke- {{current}} dari {{total}}"
+  },
   "remove_as_observer": "Hapus sebagai pengamat",
   "remove_observer_from_record": "Menghapus pengamat dari unit sampel",
   "remove_sort": "Hapus pengurutan",
