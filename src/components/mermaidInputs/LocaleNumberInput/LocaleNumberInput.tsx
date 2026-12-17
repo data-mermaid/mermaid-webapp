@@ -82,9 +82,8 @@ const UnitInputWrapper = styled.div`
   }
 `
 
-// UnitInputWrapper is width: 100%, which only fills the row if its parent does too.
-const FieldWrapper = styled.div<{ $hasUnit: boolean }>`
-  ${({ $hasUnit }) => $hasUnit && 'width: 100%;'}
+const FieldWrapper = styled.div`
+  width: 100%;
 `
 
 const UnitLabel = styled.span`
@@ -324,7 +323,7 @@ const LocaleNumberInput = ({
   )
 
   return (
-    <FieldWrapper $hasUnit={Boolean(unit)}>
+    <FieldWrapper>
       {unit ? (
         <UnitInputWrapper>
           {alignUnitsLeft && <UnitLabel>{unit}</UnitLabel>}
