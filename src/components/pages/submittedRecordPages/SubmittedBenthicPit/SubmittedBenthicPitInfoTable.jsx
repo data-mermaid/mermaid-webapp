@@ -9,6 +9,7 @@ import {
 } from '../../../../App/mermaidData/mermaidDataProptypes'
 import { Table } from '../../../generic/Table/table'
 import TableRowItem from '../../../generic/Table/TableRowItem/TableRowItem'
+import GatedFeature from '../../../generic/GatedFeature'
 
 const SubmittedBenthicPitInfoTable = ({
   choices,
@@ -69,10 +70,12 @@ const SubmittedBenthicPitInfoTable = ({
           title={`${t('observations.interval_start')} (${t('measurements.meter_short')})`}
           value={interval_start}
         />
-        <TableRowItem
-          title={t('observations.include_bleaching')}
-          value={include_bleaching ? t('yes') : t('no')}
-        />
+        <GatedFeature featureFlag="pitlit_bleaching">
+          <TableRowItem
+            title={t('observations.include_bleaching')}
+            value={include_bleaching ? t('yes') : t('no')}
+          />
+        </GatedFeature>
         <TableRowItem title={t('reef_slope')} options={reefslopes.data} value={reef_slope} />
         <TableRowItem title={t('visibility')} options={visibilities.data} value={visibility} />
         <TableRowItem title={t('current')} options={currents.data} value={current} />

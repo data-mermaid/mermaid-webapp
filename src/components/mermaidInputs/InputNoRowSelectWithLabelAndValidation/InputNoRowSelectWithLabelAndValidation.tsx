@@ -29,6 +29,11 @@ const LabelRequiredIndicator = styled(RequiredIndicator)`
   }
 `
 
+// Block, not flex, so the info icon follows the last word of a wrapped label.
+const InlineLabelContainer = styled(LabelContainer)`
+  display: block;
+`
+
 interface OwnProps extends InputValidationProperties {
   displayViewLink?: boolean
   helperText?: ReactNode
@@ -98,7 +103,7 @@ const InputNoRowSelectWithLabelAndValidation = ({
 
   return (
     <>
-      <LabelContainer>
+      <InlineLabelContainer>
         <label id={`aria-label${id}`} htmlFor={id}>
           {label}
           {required ? <LabelRequiredIndicator /> : null}
@@ -108,7 +113,7 @@ const InputNoRowSelectWithLabelAndValidation = ({
             <IconInfo aria-label="info" />
           </IconButton>
         ) : null}
-      </LabelContainer>
+      </InlineLabelContainer>
 
       <div>
         <InputContainer>

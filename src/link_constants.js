@@ -16,8 +16,8 @@ export const links = {
   allenCoralAtlas: 'https://allencoralatlas.org/atlas',
   bleachingProtocol: 'https://doi.org/10.25923/8xsj-qs43',
   bleachingGcrmnSummary: 'https://gcrmn.net/2026/05/28/bleaching-sop/',
-  // Placeholder until the "Collecting bleaching data on Benthic PIT and LIT" page is published.
-  bleachingPitLitDocs: 'https://datamermaid.org/documentation',
+  bleachingPitLitDocs:
+    'https://datamermaid.org/documentation/collecting-bleaching-data-in-benthic-pit-lit',
   gfcrToolkitPdf: `https://public.datamermaid.org/GFCR-Monitoring-and-Evaluation-Toolkit.pdf?nocache=${Date.now()}`,
   twoXChallengeCriteria: 'https://www.2xchallenge.org/2xcriteria',
   latLongDecimalDegrees: 'https://www.latlong.net/degrees-minutes-seconds-to-decimal-degrees',

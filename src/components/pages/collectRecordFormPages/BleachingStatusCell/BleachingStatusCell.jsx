@@ -1,34 +1,49 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import { useTranslation } from 'react-i18next'
+import { styled } from 'styled-components'
 
 import { getBleachingStatusOptions } from '../../../../library/bleachingStatus'
 import { Select } from '../../../generic/form'
 import { Td } from '../../../generic/Table/table'
 
+// A select sizes to its longest option, so the one-option N/A select needs this minimum to match a
+// status select.
+const StatusSelect = styled(Select)`
+  min-width: calc(${(props) => props.$longestLabelLength}ch + 2rem);
+`
+
 const BleachingStatusCell = ({ bleachingStatus, cellMarkProps, isCoral, onChange, onKeyDown }) => {
   const { t } = useTranslation()
+  const statusOptions = getBleachingStatusOptions(t)
+  const longestLabelLength = Math.max(...statusOptions.map(({ label }) => label.length))
 
   return (
     <Td {...cellMarkProps} $align="right">
       {isCoral ? (
-        <Select
+        <StatusSelect
+          $longestLabelLength={longestLabelLength}
           aria-labelledby="bleaching-label"
           data-testid="bleaching-status-select"
           value={bleachingStatus ?? ''}
           onChange={onChange}
           onKeyDown={onKeyDown}
         >
-          {getBleachingStatusOptions(t).map(({ value, label }) => (
+          {statusOptions.map(({ value, label }) => (
             <option key={value} value={value}>
               {label}
             </option>
           ))}
-        </Select>
+        </StatusSelect>
       ) : (
-        <Select aria-labelledby="bleaching-label" data-testid="bleaching-status-select" disabled>
+        <StatusSelect
+          $longestLabelLength={longestLabelLength}
+          aria-labelledby="bleaching-label"
+          data-testid="bleaching-status-select"
+          disabled
+        >
           <option>{t('bleaching_status.na')}</option>
-        </Select>
+        </StatusSelect>
       )}
     </Td>
   )
