@@ -60,14 +60,14 @@
     "not_recorded": "Tidak dicatat",
     "pale": "Pucat",
     "partially_bleached": "Memutih sebagian",
-    "recent_bleaching_mortality": "Mortalitas akibat pemutihan terbaru"
+    "recent_bleaching_mortality": "Baru mati (pemutihan)"
   },
   "bleaching_walkthrough": {
-    "column_text": "Catat status pemutihan setiap karang yang diamati di sini: Normal, Pucat, Terpapar pemutihan sebagian, Terpapar pemutihan sepenuhnya, atau Baru saja mati (akibat pemutihan). Jika Anda tidak dapat menilai kondisi suatu karang, tandai sebagai \"Tidak tercatat\". Pilih ikon info di sini kapan saja untuk melihat cara memilih status.",
+    "column_text": "Catat status pemutihan setiap pengamatan karang di sini: “Normal”, “Pucat”, “Memutih sebagian”, “Memutih sepenuhnya”, atau “Baru mati (pemutihan)”. Jika Anda tidak dapat menilai karang, pilih “Tidak dicatat”. Pilih ikon informasi kapan saja untuk melihat cara memilih status.",
     "column_title": "Kolom pemutihan",
-    "field_text": "Atur opsi ini ke \"Ya\" untuk menambahkan kolom \"Pemutihan\" ke tabel pengamatan Anda, tempat Anda mencatat status setiap karang mulai dari \"Normal\" hingga \"Baru saja mati (pemutihan)\".",
-    "field_title": "Catat pengamatan pemutihan terumbu karang di sini",
-    "got_it": "Oke, paham",
+    "field_text": "Atur ke “Ya” untuk menambahkan kolom “Pemutihan” ke tabel “Pengamatan”, tempat Anda mencatat status pemutihan setiap karang, dari “Normal” hingga “Baru mati (pemutihan)”.",
+    "field_title": "Catat pengamatan pemutihan di sini",
+    "got_it": "Mengerti",
     "skip": "Lewati"
   },
   "buttons": {
@@ -745,7 +745,7 @@
     "hard_coral_cover": "Tutupan % karang keras",
     "hard_coral_cover_info": "Tutupan karang keras sebagai persentase desimal dari luas total kuadrat (misalnya 33,3).",
     "include_bleaching": "Sertakan pengamatan terkait pemutihan",
-    "include_bleaching_info": "Memilih untuk menyertakan pengamatan pemutihan akan menambahkan kolom “Pemutihan” ke tabel “Pengamatan”. Anda dapat mencatat status pemutihan setiap pengamatan karang, dari “Normal” hingga “Mortalitas pemutihan terkini”.<br /><protocolLink>Baca protokol</protocolLink><br /><gcrmnLink>Ringkasan GCRMN</gcrmnLink>",
+    "include_bleaching_info": "Memilih untuk menyertakan pengamatan pemutihan akan menambahkan kolom “Pemutihan” ke tabel “Pengamatan”. Anda dapat mencatat status pemutihan setiap pengamatan karang, dari “Normal” hingga “Baru mati (pemutihan)”.<protocolLink>Baca protokol</protocolLink><br /><gcrmnLink>Ringkasan GCRMN</gcrmnLink><br />",
     "interval": "Interval",
     "interval_size": "Ukuran Interval",
     "interval_size_info": "Jarak antar pengamatan dalam transek, dalam meter. Dapat menggunakan angka desimal (contoh: 0,5).",
@@ -972,16 +972,16 @@
       "explore_image_alt": " Bagan Jelajahi Tingkat Keparahan Pemutihan, dengan menu tarik-turun jenis karang di atas batang untuk lima status pemutihan, dari Normal hingga Baru mati (pemutihan).",
       "explore_image_caption": "Contoh dengan data demo.",
       "explore_text": "Data pemutihan yang dikirim muncul di Explore pada bagan Tingkat Keparahan Pemutihan, untuk Karang keras, Karang lunak, atau Total karang.",
-      "explore_title": "Lihat di bagian Jelajahi",
-      "field_image_alt": "Centang kotak \"Sertakan pengamatan pemutihan\" pada unit sampel PIT bentik, atur ke \"Ya\".",
+      "explore_title": "Lihat di Explore",
+      "field_image_alt": "Kolom “Sertakan pengamatan pemutihan” pada unit sampel bentik PIT, disetel ke “Ya”.",
       "guide_label": "Pelajari tentang pemutihan dalam metode bentik",
-      "record_text": "Unit sampel PIT dan LIT bentik kini dilengkapi dengan kolom “Sertakan pengamatan pemutihan”. Atur kolom tersebut ke “Ya” untuk mencatat pengamatan pemutihan bersamaan dengan data PIT dan LIT bentik Anda.",
-      "record_title": "Proses pemutihan kini sedang berlangsung dalam survei PIT dan LIT bentik",
-      "summary_image_alt": "Bagian \"Pemutihan\" dalam ringkasan tersebut, dengan kolom \"Karang keras\" terbuka: % Normal 50,0, % Pucat 25,0, % Terpapar pemutihan sebagian 25,0, % Terpapar pemutihan sepenuhnya 0,0, dan % Baru saja mati (akibat pemutihan) 0,0. Kolom \"Karang lunak\" ditampilkan di bawahnya dalam keadaan tertutup.",
-      "summary_text": "Ringkasan tersebut kini memiliki bagian “Pemutihan” yang berisi baris “Karang Keras” dan “Karang Lunak”. Buka salah satu baris untuk melihat persentase “Normal”, “Pucat”, “Terkena pemutihan sebagian”, “Terkena pemutihan sepenuhnya”, dan “Baru saja mati (akibat pemutihan)”.",
-      "summary_title": "Pemutihan dalam ringkasan"
+      "record_text": "Unit sampel bentik PIT dan LIT kini memiliki kolom “Sertakan pengamatan pemutihan”. Pilih “Ya” untuk mencatat pemutihan bersama pengamatan karang Anda.",
+      "record_title": "Pemutihan kini tersedia dalam survei bentik PIT dan LIT",
+      "summary_image_alt": "Ringkasan pemutihan dengan “Karang keras” diperluas: % Normal 50,0, % Pucat 25,0, % Memutih sebagian 25,0, % Memutih sepenuhnya 0,0, dan % Baru mati (pemutihan) 0,0. “Karang lunak” disembunyikan di bawahnya.",
+      "summary_text": "Ringkasan kini memiliki bagian “Pemutihan” yang dibagi menjadi “Karang keras” dan “Karang lunak”. Buka salah satunya untuk melihat % Normal, % Pucat, % Memutih sebagian, % Memutih sepenuhnya, dan % Baru mati (pemutihan).",
+      "summary_title": "Ringkasan pemutihan"
     },
-    "step_indicator": "Langkah ke- {{current}} dari {{total}}"
+    "step_indicator": "Langkah {{current}} dari {{total}}"
   },
   "remove_as_observer": "Hapus sebagai pengamat",
   "remove_observer_from_record": "Menghapus pengamat dari unit sampel",
