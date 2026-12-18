@@ -60,15 +60,15 @@
     "not_recorded": "Não registrado",
     "pale": "Pálido",
     "partially_bleached": "Parcialmente branqueado",
-    "recent_bleaching_mortality": "Mortalidade recente por branqueamento"
+    "recent_bleaching_mortality": "Morto recentemente (branqueamento)"
   },
   "bleaching_walkthrough": {
-    "column_text": "Registre aqui o estado de branqueamento de cada coral observado: Normal, Pálido, Parcialmente branqueado, Totalmente branqueado ou Morto recentemente (em processo de branqueamento). Se não foi possível avaliar um coral, marque-o como Não registrado. Selecione o ícone de informações aqui a qualquer momento para ver como escolher um estado.",
+    "column_text": "Registe aqui o estado de branqueamento de cada observação de coral: “Normal”, “Pálido”, “Parcialmente branqueado”, “Totalmente branqueado” ou “Morto recentemente (branqueamento)”. Se não tiver conseguido avaliar um coral, selecione “Não registado”. Selecione o ícone de informação a qualquer momento para saber como escolher um estado.",
     "column_title": "Coluna de branqueamento",
-    "field_text": "Defina esta opção como \"Sim\" para adicionar uma coluna \"Branqueamento\" à sua tabela de observações, onde você registra o status de cada coral, desde \"Normal\" até \"Recentemente morto (branqueamento)\".",
+    "field_text": "Defina como “Sim” para adicionar uma coluna “Branqueamento” à tabela “Observações”, onde pode registar o estado de branqueamento de cada coral, desde “Normal” até “Morto recentemente (branqueamento)”.",
     "field_title": "Registre aqui as observações de branqueamento.",
     "got_it": "Entendi",
-    "skip": "Pular"
+    "skip": "Ignorar"
   },
   "buttons": {
     "add_row": "Adicionar observação",
@@ -752,7 +752,7 @@
     "hard_coral_cover": "Percentagem de cobertura de corais duros",
     "hard_coral_cover_info": "Cobertura de corais duros expressa como percentagem decimal da área total do quadrado (por exemplo, 33,3).",
     "include_bleaching": "Incluir observações de branqueamento",
-    "include_bleaching_info": "Optar por incluir observações de branqueamento adiciona uma coluna «Branqueamento» à tabela «Observações». Pode registar o estado de branqueamento de cada observação de coral, desde «Normal» até «Mortalidade recente por branqueamento».<br /><protocolLink>Ler o protocolo</protocolLink><br /><gcrmnLink>Resumo do GCRMN</gcrmnLink>",
+    "include_bleaching_info": "Optar por incluir observações de branqueamento adiciona uma coluna “Branqueamento” à tabela “Observações”. Pode registar o estado de branqueamento de cada observação de coral, desde “Normal” até “Morto recentemente (branqueamento)”.<br /><protocolLink>Ler o protocolo</protocolLink><br /><gcrmnLink>Resumo do GCRMN</gcrmnLink>",
     "interval": "Intervalo",
     "interval_size": "Dimensão do intervalo",
     "interval_size_info": "Distância entre observações num transecto, em metros. Pode incluir decimais (por exemplo, 0,5).",
@@ -984,20 +984,20 @@
   "relative_depth_info": "Quer a prospecção seja «profunda» ou «superficial» em relação a outros transectos prospetados, independentemente da profundidade numérica em metros",
   "release_announcements": {
     "bleaching": {
-      "column_image_alt": "Tabela de observações com uma coluna de Branqueamento. As linhas de coral indicam Normal, Pálido ou Parcialmente branqueado, e a linha de Entulho indica N/A.",
+      "column_image_alt": "A tabela “Observações” com uma coluna “Branqueamento”. As observações de corais apresentam “Normal”, “Pálido” ou “Parcialmente branqueado”, e a linha “Rubble” apresenta “N/A”.",
       "explore_image_alt": " O gráfico Explorar a gravidade do branqueamento, com um menu suspenso de tipo de coral acima das barras para os cinco estados de branqueamento, de Normal a Recentemente morto (branqueamento).",
       "explore_image_caption": "Exemplo com dados de demonstração.",
       "explore_text": "Os dados de branqueamento submetidos aparecem em Explorar, no gráfico de Gravidade do Branqueamento, para coral duro, coral mole ou coral total.",
-      "explore_title": "Veja em Explorar",
-      "field_image_alt": "O campo \"Incluir observações de branqueamento\" em uma unidade de amostra PIT bentônica deve ser definido como \"Sim\".",
+      "explore_title": "Ver no Explore",
+      "field_image_alt": "O campo \"Incluir observações de branqueamento\" em uma unidade de amostragem bentônica PIT definido como \"Sim\".",
       "guide_label": "Saiba mais sobre branqueamento em métodos bentónicos",
-      "record_text": "As unidades de amostragem bentônica PIT e LIT agora possuem um campo \"Incluir observações de branqueamento\". Defina-o como \"Sim\" para registrar as observações de branqueamento juntamente com seus dados bentônicos PIT e LIT.",
-      "record_title": "O branqueamento agora é observado em levantamentos bentônicos PIT e LIT.",
-      "summary_image_alt": "A seção de branqueamento do resumo, com corais duros, está aberta: % Normal 50,0, % Pálido 25,0, % Parcialmente branqueado 25,0, % Totalmente branqueado 0,0 e % Morto recentemente (branqueamento) 0,0. Os corais moles estão fechados abaixo.",
-      "summary_text": "O resumo agora possui uma seção de Branqueamento com linhas para corais duros e corais moles. Abra uma linha para ver a porcentagem de corais normais, pálidos, parcialmente branqueados, totalmente branqueados e recentemente mortos (branqueamento).",
-      "summary_title": "Branqueamento no resumo"
+      "record_text": "As unidades de amostragem bentónicas PIT e LIT incluem agora o campo “Incluir observações de branqueamento”. Selecione “Sim” para registar o branqueamento juntamente com as observações de corais.",
+      "record_title": "Branqueamento agora disponível nos levantamentos bentónicos PIT e LIT",
+      "summary_image_alt": "Resumo do branqueamento com “Corais duros” expandido: % Normal 50,0, % Pálido 25,0, % Parcialmente branqueado 25,0, % Totalmente branqueado 0,0 e % Morto recentemente (branqueamento) 0,0. “Corais moles” está oculto abaixo.",
+      "summary_text": "O resumo inclui agora uma secção “Branqueamento” dividida em “Corais duros” e “Corais moles”. Abra uma das opções para ver % Normal, % Pálido, % Parcialmente branqueado, % Totalmente branqueado e % Morto recentemente (branqueamento).",
+      "summary_title": "Resumo do branqueamento"
     },
-    "step_indicator": "Etapa {{current}} de {{total}}"
+    "step_indicator": "Passo {{current}} de {{total}}"
   },
   "remove_as_observer": "Remover como observador",
   "remove_observer_from_record": "Remover o observador da unidade de amostragem",

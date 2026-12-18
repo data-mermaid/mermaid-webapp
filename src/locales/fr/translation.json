@@ -60,15 +60,15 @@
     "not_recorded": "Non enregistré",
     "pale": "Pâle",
     "partially_bleached": "Partiellement blanchi",
-    "recent_bleaching_mortality": "Mortalité récente due au blanchissement"
+    "recent_bleaching_mortality": "Récemment mort (blachissement)"
   },
   "bleaching_walkthrough": {
-    "column_text": "Notez ici le statut de blanchissement de chaque corail observé : normal, pâle, partiellement blanchi, totalement blanchi ou récemment mort (blanchiment). Si vous n’avez pas pu évaluer un corail, indiquez « Non enregistré ». Cliquez sur l’icône d’information à tout moment pour savoir comment choisir un statut.",
-    "column_title": "Colonne de blanchiment",
-    "field_text": "Cochez cette case sur Oui pour ajouter une colonne Blanchiment à votre tableau d'observations, où vous enregistrez l'état de chaque corail, de Normal à Récemment mort (blanchiment).",
-    "field_title": "Consignez ici les observations de blanchissement.",
-    "got_it": "J'ai compris",
-    "skip": "Sauter"
+    "column_text": "Enregistrez ici l’état de blanchissement de chaque observation de corail : “Normal”, “Pâle”, “Partiellement blanchi”, “Entièrement blanchi” ou “Mort récemment (blanchissement)”. Si vous n’avez pas pu évaluer un corail, sélectionnez “Non renseigné”. Sélectionnez l’icône d’information à tout moment pour savoir comment choisir un état.",
+    "column_title": "Colonne de blanchissement",
+    "field_text": "Définissez ce champ sur “Oui” pour ajouter une colonne “Blanchissement” au tableau “Observations”, où vous pourrez enregistrer l’état de blanchissement de chaque corail, de “Normal” à “Mort récemment (blanchissement)”.",
+    "field_title": "Enregistrez ici les observations de blanchissement.",
+    "got_it": "Compris",
+    "skip": "Ignorer"
   },
   "buttons": {
     "add_row": "Ajouter une ligne",
@@ -752,7 +752,7 @@
     "hard_coral_cover": "Pourcentage de couverture des coraux durs",
     "hard_coral_cover_info": "couverture de corail dur en pourcentage décimal de la surface totale du quadrat (ex. 33,3).",
     "include_bleaching": "Inclure les observations de blanchissement",
-    "include_bleaching_info": "Choisir d’inclure les observations de blanchissement ajoute une colonne « Blanchissement » au tableau « Observations ». Vous pouvez enregistrer l’état de blanchissement de chaque observation de corail, de « Normal » à « Mortalité récente due au blanchissement ».<br /><protocolLink>Lire le protocole</protocolLink><br /><gcrmnLink>Résumé du GCRMN</gcrmnLink>",
+    "include_bleaching_info": "Inclure les observations de blanchissement ajoute une colonne “Blanchissement” au tableau “Observations”. Vous pouvez enregistrer l’état de blanchissement de chaque observation de corail, de “Normal” à “Récemment mort (blanchissement)”.<br /><protocolLink>Lire le protocole</protocolLink><br /><gcrmnLink>Résumé du GCRMN</gcrmnLink>",
     "interval": "Intervalle",
     "interval_size": "Taille de l'intervalle",
     "interval_size_info": "Distance entre les points d'observation sur un transect, en mètres. Peut inclure une décimale (ex. 0,5).",
@@ -984,18 +984,18 @@
   "relative_depth_info": "Indique si l'étude est « profonde » ou « peu profonde » par rapport aux autres transects étudiés, indépendamment de la profondeur numérique en mètres.",
   "release_announcements": {
     "bleaching": {
-      "column_image_alt": "Tableau d'observations avec une colonne Blanchiment. Les lignes relatives aux coraux indiquent Normal, Pâle ou Partiellement blanchi, et la ligne relative aux débris indique N/A.",
+      "column_image_alt": "Le tableau “Observations” avec une colonne “Blanchissement”. Les observations de coraux indiquent “Normal”, “Pâle” ou “Partiellement blanchi”, et la ligne “Rubble” indique “N/A”.",
       "explore_image_alt": " Le graphique « Explorer la gravité du blanchissement », avec un menu déroulant de types de corail au-dessus des barres représentant les cinq états de blanchissement, de « Normal » à « Récemment mort (blanchissement) ».",
       "explore_image_caption": "Exemple avec des données de démonstration.",
       "explore_text": "Les données de blanchissement soumises apparaissent dans Explorer sur le graphique Gravité du blanchissement, pour le corail dur, le corail mou ou le corail total.",
-      "explore_title": "Voir dans Explorer",
-      "field_image_alt": "Le champ « Inclure les observations de blanchiment » sur une unité d'échantillon Benthic PIT doit être défini sur Oui.",
+      "explore_title": "Voir dans Explore",
+      "field_image_alt": "Le champ « Inclure les observations de blanchissement » sur une unité d'échantillonage Benthic PIT, défini sur Oui.",
       "guide_label": "En savoir plus sur le blanchiment dans les méthodes benthiques",
-      "record_text": "Les unités d'échantillonnage benthiques PIT et LIT comportent désormais un champ « Inclure les observations de blanchissement ». Activez ce champ pour enregistrer les observations de blanchissement avec vos données benthiques PIT et LIT.",
-      "record_title": "Le blanchiment est actuellement étudié dans les relevés benthiques PIT et LIT",
-      "summary_image_alt": "Dans la section Blanchiment du résumé, les coraux durs sont affichés : % Normal 50,0, % Pâles 25,0, % Partiellement blanchis 25,0, % Entièrement blanchis 0,0 et % Récemment morts (blanchiment) 0,0. Les coraux mous sont affichés en dessous.",
-      "summary_text": "Le résumé comporte désormais une section Blanchiment avec des lignes dédiées aux coraux durs et aux coraux mous. Ouvrez une ligne pour afficher les pourcentages suivants : Normal, Pâle, Partiellement blanchi, Totalement blanchi et Récemment mort (blanchiment).",
-      "summary_title": "Blanchiment dans le résumé"
+      "record_text": "Les unités d’échantillonnage benthiques PIT et LIT comportent désormais un champ “Inclure les observations de blanchissement”. Définissez-le sur “Oui” pour enregistrer le blanchissement avec vos observations de coraux.",
+      "record_title": "Le suivi du blanchissement arrive dans les relevés benthiques PIT et LIT",
+      "summary_image_alt": "Résumé du blanchissement avec “Coraux durs” ouvert : % Normal 50,0, % Pâle 25,0, % Partiellement blanchi 25,0, % Entièrement blanchi 0,0 et % Mort récemment (blanchissement) 0,0. “Coraux mous” est masqué en dessous.",
+      "summary_text": "Le résumé comporte désormais une section “Blanchissement” divisée en “Coraux durs” et “Coraux mous”. Ouvrez l’une des deux pour afficher % Normal, % Pâle, % Partiellement blanchi, % Entièrement blanchi et % Mort récemment (blanchissement).",
+      "summary_title": "Résumé du blanchissement"
     },
     "step_indicator": "Étape {{current}} de {{total}}"
   },

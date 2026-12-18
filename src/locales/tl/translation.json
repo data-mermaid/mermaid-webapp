@@ -60,14 +60,14 @@
     "not_recorded": "Hindi naitala",
     "pale": "Maputla",
     "partially_bleached": "Bahagyang namuti",
-    "recent_bleaching_mortality": "Kamakailang pagkamatay sa bleaching"
+    "recent_bleaching_mortality": "Kamakailang namatay (bleaching)"
   },
   "bleaching_walkthrough": {
-    "column_text": "Itala ang katayuan ng pagpapaputi ng bawat obserbasyon ng korales dito: Normal, Maputla, Bahagyang napaputi, Ganap na napaputi o Kamakailang patay (pagpapaputi). Kung hindi mo masuri ang isang korales, markahan ito ng Hindi naitalang. Piliin ang icon ng impormasyon dito anumang oras upang makita kung paano pumili ng katayuan.",
+    "column_text": "Itala dito ang status ng bleaching ng bawat obserbasyon sa coral: “Normal”, “Maputla”, “Bahagyang bleached”, “Ganap na bleached”, o “Kamakailang namatay (bleaching)”. Kung hindi mo nasuri ang isang coral, piliin ang “Hindi naitala”. Piliin ang info icon anumang oras para makita kung paano pumili ng status.",
     "column_title": "Kolum ng pagpapaputi",
-    "field_text": "Itakda ito sa Oo upang magdagdag ng kolum na Pagpapaputi sa iyong talahanayan ng mga obserbasyon, kung saan mo itinatala ang katayuan ng bawat korales mula Normal hanggang Kamakailang patay (pagpapaputi).",
-    "field_title": "Itala ang mga obserbasyon sa pagpapaputi dito",
-    "got_it": "Nakuha ko",
+    "field_text": "Itakda ito sa “Oo” para magdagdag ng column na “Bleaching” sa table na “Mga Obserbasyon”, kung saan maaari mong itala ang status ng bleaching ng bawat coral, mula “Normal” hanggang “Kamakailang namatay (bleaching)”.",
+    "field_title": "Itala dito ang mga obserbasyon sa bleaching",
+    "got_it": "Naintindihan ko",
     "skip": "Laktawan"
   },
   "buttons": {
@@ -752,7 +752,7 @@
     "hard_coral_cover": "Percentage ng takip ng matigas na korales",
     "hard_coral_cover_info": "Takip ng matigas na korales bilang desimal na porsyento ng kabuuang lawak ng quadrat (hal. 33.3).",
     "include_bleaching": "Isama ang mga obserbasyon sa bleaching",
-    "include_bleaching_info": "Kapag piniling isama ang mga obserbasyon sa bleaching, idaragdag ang column na “Bleaching” sa table na “Mga Obserbasyon”. Maaari mong itala ang status ng bleaching ng bawat obserbasyon sa coral, mula “Normal” hanggang “Kamakailang pagkamatay dahil sa bleaching”.<br /><protocolLink>Basahin ang protocol</protocolLink><br /><gcrmnLink>Buod ng GCRMN</gcrmnLink>",
+    "include_bleaching_info": "Kapag piniling isama ang mga obserbasyon sa bleaching, idaragdag ang column na “Bleaching” sa table na “Mga Obserbasyon”. Maaari mong itala ang status ng bleaching ng bawat obserbasyon sa coral, mula “Normal” hanggang “Kamakailang namatay (bleaching)”.<br /><protocolLink>Basahin ang protocol</protocolLink><br /><gcrmnLink>Buod ng GCRMN</gcrmnLink>",
     "interval": "Pagitan",
     "interval_size": "Laki ng Interval",
     "interval_size_info": "Distansya sa pagitan ng mga obserbasyon sa isang transect, sa metro. Maaaring kasama ang decimal (hal. 0.5).",
@@ -984,20 +984,20 @@
   "relative_depth_info": "Kung ang survey ay 'malalim' o 'mababaw' na may kaugnayan sa iba pang mga transect na na-survey, anuman ang depth ng numerical sa metro.",
   "release_announcements": {
     "bleaching": {
-      "column_image_alt": "Ang talahanayan ng mga obserbasyon na may kolum na Pagpapaputi. Ang mga hanay ng korales ay mababasa bilang Normal, Maputla o Bahagyang napaputi, at ang hanay ng mga Durog na Guho ay mababasa bilang N/A.",
+      "column_image_alt": "Ang table na “Mga Obserbasyon” na may column na “Bleaching”. Nakalagay sa mga obserbasyon sa coral ang “Normal”, “Maputla”, o “Bahagyang bleached”, at “N/A” naman sa row na “Rubble”.",
       "explore_image_alt": " Ang Explore Bleaching Severity chart, na may dropdown ng uri ng coral sa itaas ng mga bar para sa limang status ng bleaching, mula Normal hanggang Kamakailang namatay (bleaching).",
-      "explore_image_caption": "Halimbawa gamit ang datos ng demo.",
+      "explore_image_caption": "Halimbawa gamit ang demo data.",
       "explore_text": "Ang naisumiteng datos ng pagpapaputi ay lumalabas sa Explore, sa tsart na Tindi ng Pagpapaputi, para sa Matigas na korales, Malambot na korales o Kabuuang korales.",
-      "explore_title": "Tingnan ito sa Explore",
-      "field_image_alt": "Ang field na Isama ang mga obserbasyon sa pagpapaputi sa isang Benthic PIT sample unit, ay nakatakda sa Oo.",
+      "explore_title": "Tingnan sa Explore",
+      "field_image_alt": "Ang field na “Isama ang mga obserbasyon sa bleaching” sa isang Benthic PIT sample unit, na nakatakda sa “Oo”.",
       "guide_label": "Alamin ang tungkol sa pagpapaputi sa mga benthikong pamamaraan",
-      "record_text": "Ang mga benthic PIT at LIT sample unit ay mayroon na ngayong field na \"Include bleaching observations\". Itakda ito sa Oo upang itala ang mga obserbasyon ng pagpapaputi kasama ng iyong benthic PIT at LIT data.",
-      "record_title": "Pagpapaputi ngayon sa mga survey ng benthic PIT at LIT",
-      "summary_image_alt": "Ang seksyon ng Pagpapaputi ng buod na may Matigas na korales na nakabukas: % Normal 50.0, % Maputla 25.0, % Bahagyang napaputi 25.0, % Ganap na napaputi 0.0 at % Kamakailang patay (pagpapaputi) 0.0. Ang malambot na korales ay nakasara sa ilalim nito.",
-      "summary_text": "Ang buod ngayon ay mayroon nang seksyon ng Pagpapaputi na may mga hanay ng Matigas na korales at Malambot na korales. Buksan ang isang hanay upang makita ang % Normal, % Maputla, % Bahagyang napaputi, % Ganap na napaputi at % Kamakailang patay (pagpapaputi).",
-      "summary_title": "Pagpapaputi sa buod"
+      "record_text": "May field na “Isama ang mga obserbasyon sa bleaching” na ngayon ang mga benthic PIT at LIT sample unit. Piliin ang “Oo” para maitala ang bleaching kasama ng iyong mga obserbasyon sa coral.",
+      "record_title": "Available na ang bleaching sa mga benthic PIT at LIT survey",
+      "summary_image_alt": "Bleaching summary na naka-expand ang “Matigas na coral”: % Normal 50.0, % Maputla 25.0, % Bahagyang bleached 25.0, % Ganap na bleached 0.0, at % Kamakailang namatay (bleaching) 0.0. Nakatago sa ibaba ang “Malambot na coral”.",
+      "summary_text": "May seksyong “Bleaching” na ngayon ang summary, na nahahati sa “Matigas na coral” at “Malambot na coral”. Buksan ang isa para makita ang % Normal, % Maputla, % Bahagyang bleached, % Ganap na bleached, at % Kamakailang namatay (bleaching).",
+      "summary_title": "Buod ng bleaching"
     },
-    "step_indicator": "Hakbang {{current}} ng {{total}}"
+    "step_indicator": "Hakbang {{current}} sa {{total}}"
   },
   "remove_as_observer": "Alisin bilang tagamasid",
   "remove_observer_from_record": "Alisin ang observer sa sample unit",
