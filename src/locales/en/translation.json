@@ -985,9 +985,9 @@
   "release_announcements": {
     "bleaching": {
       "column_image_alt": "The Observations table with a Bleaching column. The coral observations read Normal, Pale or Partially bleached, and the Rubble row reads N/A.",
-      "explore_image_alt": " The Explore Bleaching Severity chart, with a coral type dropdown above bars for the five bleaching statuses, from Normal to Recently dead (bleaching).",
+      "explore_image_alt": "The Explore Bleaching severity chart, with a coral type dropdown above bars for the five bleaching statuses, from Normal to Recently dead (bleaching).",
       "explore_image_caption": "Example with demo data.",
-      "explore_text": "Submitted bleaching data appears in Explore on the Bleaching Severity chart, for Hard coral, Soft coral or Total coral.",
+      "explore_text": "Submitted bleaching data appears in Explore on the Bleaching severity chart, for Hard coral, Soft coral or Total coral.",
       "explore_title": "See it in Explore",
       "field_image_alt": "The Include bleaching observations field in a Benthic PIT sample unit, set to Yes.",
       "guide_label": "Learn about bleaching in benthic methods",

@@ -985,7 +985,7 @@
   "release_announcements": {
     "bleaching": {
       "column_image_alt": "Le tableau “Observations” avec une colonne “Blanchissement”. Les observations de coraux indiquent “Normal”, “Pâle” ou “Partiellement blanchi”, et la ligne “Rubble” indique “N/A”.",
-      "explore_image_alt": " Le graphique « Explorer la gravité du blanchissement », avec un menu déroulant de types de corail au-dessus des barres représentant les cinq états de blanchissement, de « Normal » à « Récemment mort (blanchissement) ».",
+      "explore_image_alt": "Le graphique « Explorer la gravité du blanchissement », avec un menu déroulant de types de corail au-dessus des barres représentant les cinq états de blanchissement, de « Normal » à « Récemment mort (blanchissement) ».",
       "explore_image_caption": "Exemple avec des données de démonstration.",
       "explore_text": "Les données de blanchissement soumises apparaissent dans Explorer sur le graphique Gravité du blanchissement, pour le corail dur, le corail mou ou le corail total.",
       "explore_title": "Voir dans Explore",
