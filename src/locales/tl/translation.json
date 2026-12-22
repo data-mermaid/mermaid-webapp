@@ -985,7 +985,7 @@
   "release_announcements": {
     "bleaching": {
       "column_image_alt": "Ang table na “Mga Obserbasyon” na may column na “Bleaching”. Nakalagay sa mga obserbasyon sa coral ang “Normal”, “Maputla”, o “Bahagyang bleached”, at “N/A” naman sa row na “Rubble”.",
-      "explore_image_alt": " Ang Explore Bleaching Severity chart, na may dropdown ng uri ng coral sa itaas ng mga bar para sa limang status ng bleaching, mula Normal hanggang Kamakailang namatay (bleaching).",
+      "explore_image_alt": "Ang Explore Bleaching Severity chart, na may dropdown ng uri ng coral sa itaas ng mga bar para sa limang status ng bleaching, mula Normal hanggang Kamakailang namatay (bleaching).",
       "explore_image_caption": "Halimbawa gamit ang demo data.",
       "explore_text": "Ang naisumiteng datos ng pagpapaputi ay lumalabas sa Explore, sa tsart na Tindi ng Pagpapaputi, para sa Matigas na korales, Malambot na korales o Kabuuang korales.",
       "explore_title": "Tingnan sa Explore",

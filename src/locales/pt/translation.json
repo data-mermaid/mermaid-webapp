@@ -985,7 +985,7 @@
   "release_announcements": {
     "bleaching": {
       "column_image_alt": "A tabela “Observações” com uma coluna “Branqueamento”. As observações de corais apresentam “Normal”, “Pálido” ou “Parcialmente branqueado”, e a linha “Rubble” apresenta “N/A”.",
-      "explore_image_alt": " O gráfico Explorar a gravidade do branqueamento, com um menu suspenso de tipo de coral acima das barras para os cinco estados de branqueamento, de Normal a Recentemente morto (branqueamento).",
+      "explore_image_alt": "O gráfico Explorar a gravidade do branqueamento, com um menu suspenso de tipo de coral acima das barras para os cinco estados de branqueamento, de Normal a Recentemente morto (branqueamento).",
       "explore_image_caption": "Exemplo com dados de demonstração.",
       "explore_text": "Os dados de branqueamento submetidos aparecem em Explorar, no gráfico de Gravidade do Branqueamento, para coral duro, coral mole ou coral total.",
       "explore_title": "Ver no Explore",

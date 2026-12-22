@@ -969,7 +969,7 @@
   "release_announcements": {
     "bleaching": {
       "column_image_alt": "Tabel pengamatan yang dilengkapi kolom “Pemutihan”. Baris-baris yang menunjukkan kondisi karang bertuliskan “Normal”, “Pucat”, atau “Sebagian memutih”, sedangkan baris “Puing” bertuliskan “N/A”.",
-      "explore_image_alt": " Bagan Jelajahi Tingkat Keparahan Pemutihan, dengan menu tarik-turun jenis karang di atas batang untuk lima status pemutihan, dari Normal hingga Baru mati (pemutihan).",
+      "explore_image_alt": "Bagan Jelajahi Tingkat Keparahan Pemutihan, dengan menu tarik-turun jenis karang di atas batang untuk lima status pemutihan, dari Normal hingga Baru mati (pemutihan).",
       "explore_image_caption": "Contoh dengan data demo.",
       "explore_text": "Data pemutihan yang dikirim muncul di Explore pada bagan Tingkat Keparahan Pemutihan, untuk Karang keras, Karang lunak, atau Total karang.",
       "explore_title": "Lihat di Explore",
