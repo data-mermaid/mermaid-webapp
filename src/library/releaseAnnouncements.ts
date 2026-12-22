@@ -1,4 +1,5 @@
 import type { CurrentUser } from '../App/mermaidData/mermaidDataTypes'
+import type { TranslationKey } from '../types/TranslationKey'
 import { links } from '../link_constants'
 import { getCurrentUserOptionalFeature } from './getCurrentUserOptionalFeature'
 import bleachingFieldImage from '../assets/release-announcements/bleaching-field.png'
@@ -11,13 +12,13 @@ interface AnnouncementImage {
   // Half the file's pixel width: screenshots are taken at 2x so they stay sharp on high-density
   // screens.
   width: number
-  altKey: string
-  captionKey?: string
+  altKey: TranslationKey
+  captionKey?: TranslationKey
 }
 
 interface AnnouncementStep {
-  titleKey: string
-  textKey: string
+  titleKey: TranslationKey
+  textKey: TranslationKey
   images: AnnouncementImage[]
 }
 
@@ -28,7 +29,7 @@ export interface ReleaseAnnouncement {
   releasedOn: string
   featureFlag: string
   guideUrl: string
-  guideLabelKey: string
+  guideLabelKey: TranslationKey
   steps: AnnouncementStep[]
 }
 

@@ -4,6 +4,7 @@ import { Trans } from 'react-i18next'
 import i18n from '../../i18n'
 import { HelperTextLink } from '../components/generic/links'
 import type { Validation, ValidationContext } from '../types/validation'
+import type { TranslationKey } from '../types/TranslationKey'
 
 type Context = ValidationContext | null | undefined
 
@@ -138,7 +139,7 @@ const getDepthMessage = (context: Context) =>
 // say which cell is empty. The API names the column only in the validator name, e.g.
 // `size_list_required_validator`. One full sentence per column, not a "{{column}} required"
 // template, so translators can reorder the words.
-const REQUIRED_MESSAGE_KEYS_BY_OBSERVATION_COLUMN: Record<string, string> = {
+const REQUIRED_MESSAGE_KEYS_BY_OBSERVATION_COLUMN: Record<string, TranslationKey> = {
   attribute: 'validation_messages.required_benthic_attribute',
   count: 'validation_messages.required_count',
   fish_attribute: 'validation_messages.required_fish_name',
