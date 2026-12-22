@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next'
 import theme from '../../theme'
 import { useCurrentUser } from '../../App/CurrentUserContext'
 import { getCurrentUserOptionalFeature } from '../../library/getCurrentUserOptionalFeature'
+import type { TranslationKey } from '../../types/TranslationKey'
 
 interface MethodsFilterDropDownProps {
   handleMethodsColumnFilterChange: (value: string[]) => void
@@ -50,7 +51,7 @@ const MenuItemStyle = {
   },
 }
 
-const methodKeys = [
+const methodKeys: TranslationKey[] = [
   'protocol_titles.fishbelt',
   'protocol_titles.benthicpit',
   'protocol_titles.benthiclit',

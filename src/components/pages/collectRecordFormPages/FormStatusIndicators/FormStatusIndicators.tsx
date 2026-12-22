@@ -3,12 +3,13 @@ import { styled } from 'styled-components'
 import { useTranslation } from 'react-i18next'
 import theme from '../../../../theme'
 import { VALIDATION_COUNTS_BAR_ID } from '../../../../library/validationAnnouncement'
+import type { TranslationKey } from '../../../../types/TranslationKey'
 
 // Matches the API's validation statuses. Only the chip label says "Ignored".
 type ChipVariant = 'error' | 'warning' | 'ignore'
 
 // Written out rather than built from the variant, so a key scan still finds them.
-const CHIP_LABEL_KEYS: Record<ChipVariant, string> = {
+const CHIP_LABEL_KEYS: Record<ChipVariant, TranslationKey> = {
   error: 'sample_units.validation_status.chip_label_error',
   warning: 'sample_units.validation_status.chip_label_warning',
   ignore: 'sample_units.validation_status.chip_label_ignored',
