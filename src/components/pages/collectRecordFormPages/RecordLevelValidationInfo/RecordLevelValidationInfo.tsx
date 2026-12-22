@@ -81,7 +81,7 @@ const RecordLevelValidationInfo = ({
             <InlineMessage type={status as MessageType}>{validationMessage}</InlineMessage>
             {isWarning || isIgnored ? (
               <InputIgnoreValidationWarningCheckboxWithLabel
-                onChange={(event) => {
+                onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
                   handleIgnoreWarningChange({ event, validationId: validation.validation_id })
                 }}
                 checked={isIgnored}

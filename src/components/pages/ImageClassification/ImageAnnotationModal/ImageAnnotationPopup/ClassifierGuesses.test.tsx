@@ -59,7 +59,7 @@ test('Picking another classifier guess makes it current, unconfirms the point an
 
   await userEvent.click(screen.getByRole('radio', { name: /Rubble/ }))
 
-  const [{ points }] = setDataToReview.mock.calls[0]
+  const { points }: ImageClassificationResponse = setDataToReview.mock.calls[0][0]
   const updatedPoint = points.find(({ id }) => id === selectedPoint.id)
 
   expect(updatedPoint.annotations.map(({ id }) => id)).toEqual(['rubble', 'coral'])

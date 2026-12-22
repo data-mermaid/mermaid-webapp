@@ -189,7 +189,7 @@ const Modal = ({
 }: ModalProps) => {
   const { t } = useTranslation()
   const _closeModalWithEscapeKey = useEffect(() => {
-    const close = (event) => {
+    const close = (event: KeyboardEvent) => {
       if (allowCloseWithEscapeKey && event.code === 'Escape') {
         onDismiss()
       }

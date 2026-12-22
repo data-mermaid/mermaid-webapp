@@ -160,7 +160,7 @@ const NewAttributeModal = ({
     setAttributeName(selectedItem.label)
   }
 
-  const handleNewAttributeChange = (event) => {
+  const handleNewAttributeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const valueToUse = usesSpeciesForm ? event.target.value.toLowerCase() : event.target.value
     attributeProposalForm.setFieldValue(formAttributes.attributeProperty, valueToUse)
   }

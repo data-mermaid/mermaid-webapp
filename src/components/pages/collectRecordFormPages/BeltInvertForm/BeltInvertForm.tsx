@@ -22,10 +22,16 @@ import { useUnsavedDirtyFormDataUtilities } from '../../../../library/useUnsaved
 import CollectRecordFormPage from '../CollectRecordFormPage'
 import ErrorBoundary from '../../../ErrorBoundary'
 import beltInvertObservationReducer from './beltInvertObservationReducer'
-import BeltInvertObservationTable from './BeltInvertObservationTable'
-import BeltInvertTransectInputs from './BeltInvertTransectInputs'
+import BeltInvertObservationTable, {
+  type BeltInvertObservationTableProps,
+  type InvertAttributeOptionInput,
+} from './BeltInvertObservationTable'
+import BeltInvertTransectInputs, {
+  type BeltInvertTransectInputsProps,
+} from './BeltInvertTransectInputs'
 import NewAttributeModal from '../../../NewAttributeModal'
 import useIsMounted from '../../../../library/useIsMounted'
+import type { BeltInvertRecord } from '../../../../App/mermaidData/mermaidDataTypes'
 
 interface BeltInvertFormProps {
   isNewRecord?: boolean
@@ -53,7 +59,7 @@ const BeltInvertForm = ({ isNewRecord = true }: BeltInvertFormProps) => {
   const handleHttpResponseError = useHttpResponseErrorHandler()
   const observationsReducer = useReducer(beltInvertObservationReducer, [])
   const [areObservationsInputsDirty, setAreObservationsInputsDirty] = useState(false)
-  const [collectRecordBeingEdited, setCollectRecordBeingEdited] = useState()
+  const [collectRecordBeingEdited, setCollectRecordBeingEdited] = useState<BeltInvertRecord>()
   const [idsNotAssociatedWithData, setIdsNotAssociatedWithData] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [isNewAttributeModalOpen, setIsNewAttributeModalOpen] = useState(false)
@@ -104,7 +110,9 @@ const BeltInvertForm = ({ isNewRecord = true }: BeltInvertFormProps) => {
 
               const observationAttributeIds =
                 collectRecordResponse?.data?.obs_belt_inverts
-                  ?.map((observation) => observation?.invert_attribute)
+                  ?.map(
+                    (observation: { invert_attribute?: string }) => observation?.invert_attribute,
+                  )
                   .filter(Boolean) ?? []
 
               if (observationAttributeIds.length) {
@@ -186,7 +194,7 @@ const BeltInvertForm = ({ isNewRecord = true }: BeltInvertFormProps) => {
     )
   }, [collectRecordBeingEdited, getPersistedUnsavedFormikData])
 
-  const handleCollectRecordChange = (collectRecordResponse) => {
+  const handleCollectRecordChange = (collectRecordResponse: BeltInvertRecord) => {
     setCollectRecordBeingEdited(collectRecordResponse)
     setSubNavNode(
       getDataForSubNavNode({
@@ -204,9 +212,11 @@ const BeltInvertForm = ({ isNewRecord = true }: BeltInvertFormProps) => {
 
   const updateInvertAttributesStateWithOfflineStorageData = useCallback(() => {
     if (databaseSwitchboardInstance) {
-      databaseSwitchboardInstance.getInvertAttributes().then((invertAttributesResponse) => {
-        setInvertAttributes(invertAttributesResponse)
-      })
+      databaseSwitchboardInstance
+        .getInvertAttributes()
+        .then((invertAttributesResponse: InvertAttributeOptionInput[]) => {
+          setInvertAttributes(invertAttributesResponse)
+        })
     }
   }, [databaseSwitchboardInstance])
 
@@ -233,7 +243,7 @@ const BeltInvertForm = ({ isNewRecord = true }: BeltInvertFormProps) => {
         genusName,
         speciesName,
       })
-      .then((newInvertSpecies) => {
+      .then((newInvertSpecies: { id: string }) => {
         setAreObservationsInputsDirty(true)
         observationsDispatch({
           type: 'updateInvertName',
@@ -252,7 +262,7 @@ const BeltInvertForm = ({ isNewRecord = true }: BeltInvertFormProps) => {
         )
         setIsNewAttributeModalOpen(false)
       })
-      .catch((error) => {
+      .catch((error: Error & { existingSpecies?: { id: string; name: string } }) => {
         const errorMessage = error.message || t('sample_units.errors.please_try_again')
         if (error.message === 'Invert species already exists') {
           const existingSpeciesName = error.existingSpecies?.name
@@ -281,7 +291,7 @@ const BeltInvertForm = ({ isNewRecord = true }: BeltInvertFormProps) => {
   }
 
   const PartiallyAppliedBeltInvertObservationTable = useCallback(
-    (props) => {
+    (props: BeltInvertObservationTableProps) => {
       return (
         <BeltInvertObservationTable
           invertAttributes={invertAttributes}
@@ -301,7 +311,7 @@ const BeltInvertForm = ({ isNewRecord = true }: BeltInvertFormProps) => {
   )
 
   const PartiallyAppliedBeltInvertTransectInputs = useCallback(
-    (props) => {
+    (props: BeltInvertTransectInputsProps) => {
       return (
         <BeltInvertTransectInputs
           observationsState={observationsState}

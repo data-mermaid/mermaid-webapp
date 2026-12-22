@@ -1,7 +1,9 @@
 import React from 'react'
 import type { FormikProps } from 'formik'
 import InputWithLabelAndValidation from '../../../mermaidInputs/InputWithLabelAndValidation'
-import LocaleNumberInput from '../../../mermaidInputs/LocaleNumberInput/LocaleNumberInput'
+import LocaleNumberInput, {
+  type LocaleNumberInputProps,
+} from '../../../mermaidInputs/LocaleNumberInput/LocaleNumberInput'
 import { parseApiNumber } from '../../../../library/numbers/parseApiNumber'
 
 interface GfcrDecimalInputFieldProps {
@@ -45,7 +47,7 @@ const GfcrDecimalInputField = ({
       id={id}
       helperText={helperText}
       showHelperText={displayHelp}
-      renderInput={(inputProps) => (
+      renderInput={(inputProps: Pick<LocaleNumberInputProps, 'id'>) => (
         <LocaleNumberInput
           {...inputProps}
           value={numericValue}

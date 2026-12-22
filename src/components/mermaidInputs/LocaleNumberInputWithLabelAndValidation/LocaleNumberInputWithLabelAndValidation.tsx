@@ -1,6 +1,8 @@
 import React from 'react'
 import InputWithLabelAndValidation from '../InputWithLabelAndValidation'
-import LocaleNumberInput from '../LocaleNumberInput/LocaleNumberInput'
+import LocaleNumberInput, {
+  type LocaleNumberInputProps,
+} from '../LocaleNumberInput/LocaleNumberInput'
 import { parseApiNumber } from '../../../library/numbers/parseApiNumber'
 import type { InputValidationProperties } from '../../pages/collectRecordFormPages/getValidationPropertiesForInput'
 
@@ -79,7 +81,7 @@ const LocaleNumberInputWithLabelAndValidation = ({
       validationMessages={validationMessages}
       renderItemAboveInput={renderItemAboveInput}
       isInputDisabled={isInputDisabled}
-      renderInput={(inputProps) => (
+      renderInput={(inputProps: Pick<LocaleNumberInputProps, 'id'>) => (
         <LocaleNumberInput
           {...inputProps}
           name={id}

@@ -28,6 +28,8 @@ import cardStyles from '../ProjectCard/ProjectCard.module.scss'
 import { useNavigate } from 'react-router'
 import { getCurrentUserOptionalFeature } from '../../library/getCurrentUserOptionalFeature'
 import ReleaseAnnouncementModal from '../ReleaseAnnouncementModal'
+import type { AxiosError } from 'axios'
+import type { Project } from '../../App/mermaidData/mermaidDataTypes'
 
 interface DemoProjectCalloutProps {
   handleDemoClick: () => void
@@ -164,7 +166,7 @@ const Projects = () => {
     setIsLoading(true)
     databaseSwitchboardInstance
       .addDemoProject()
-      .then((response) => {
+      .then((response: { id: string }) => {
         return updateUserSettings('hasUserDismissedDemo', true).then(() => {
           refreshCurrentUser() // ensures correct user privileges
           toast.success(...getToastArguments(t('projects.demo.created')))
@@ -172,7 +174,7 @@ const Projects = () => {
           navigate(`/projects/${response.id}/project-info/new-demo`)
         })
       })
-      .catch((error) => {
+      .catch((error: AxiosError) => {
         const isDuplicateError = error.response?.status === 400
         setIsLoading(false)
 
@@ -187,7 +189,7 @@ const Projects = () => {
       })
   }
 
-  const getIsProjectOffline = (projectId) =>
+  const getIsProjectOffline = (projectId: Project['id']) =>
     !!offlineReadyProjectIds.find((offlineProject) => offlineProject.id === projectId)
 
   const getAvailableProjects = () => {
@@ -198,11 +200,11 @@ const Projects = () => {
     return projects.filter((project) => getObjectById(offlineReadyProjectIds, project.id))
   }
 
-  const getFilteredProjects = (projectsToFilter) => {
+  const getFilteredProjects = (projectsToFilter: Project[]) => {
     const queryTerms = splitSearchQueryStrings(projectFilter)
 
     if (queryTerms && queryTerms.length) {
-      const filterKeys = ['name', 'countries']
+      const filterKeys = ['name', 'countries'] as const
 
       return projectsToFilter.filter((project) => {
         return filterKeys.some((key) => {
@@ -214,7 +216,7 @@ const Projects = () => {
     return projectsToFilter
   }
 
-  const getSortedProjects = (projectsToSort) => {
+  const getSortedProjects = (projectsToSort: Project[]): Project[] => {
     return sortArrayByObjectKey(projectsToSort, projectSortKey, isProjectSortAsc)
   }
 
@@ -226,7 +228,7 @@ const Projects = () => {
 
   const filteredSortedProjects = getFilteredSortedProjects()
 
-  const addProjectToProjectsPage = (project) => {
+  const addProjectToProjectsPage = (project: object) => {
     setProjects([...projects, project])
   }
 

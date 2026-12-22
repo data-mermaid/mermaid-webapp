@@ -19,7 +19,7 @@ const observationTarget = (value: string) => ({
 })
 
 const noCounts = { error: 0, warning: 0, ignore: 0 }
-const noTargets = { error: [], warning: [], ignore: [] }
+const noTargets = { error: [] as unknown[], warning: [] as unknown[], ignore: [] as unknown[] }
 
 describe('getValidationSummary targets', () => {
   test('returns an empty summary when results is undefined', () => {

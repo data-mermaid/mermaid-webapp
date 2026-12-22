@@ -40,7 +40,10 @@ type ShownMessage = FieldValidationMessage & { status: ShownStatus }
 const isShownStatus = (status: string | undefined): status is ShownStatus =>
   (SHOWN_STATUSES as readonly string[]).includes(status)
 
-const RESOLVE_MODALS = {
+const RESOLVE_MODALS: Record<
+  string,
+  typeof ResolveDuplicateSiteButtonAndModal | typeof ResolveDuplicateMRButtonAndModal
+> = {
   not_unique_site: ResolveDuplicateSiteButtonAndModal,
   similar_name: ResolveDuplicateMRButtonAndModal,
 }

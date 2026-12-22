@@ -19,7 +19,9 @@ const TRANSECT_NUMBER_INPUT_TEST_IDS = [
   'len-surveyed-input',
 ]
 
-const renderBeltInvertRecord = async ({ updateTransect = (transect) => transect } = {}) => {
+const renderBeltInvertRecord = async ({
+  updateTransect = (transect: Record<string, unknown>) => transect,
+} = {}) => {
   const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
 
   await initiallyHydrateOfflineStorageWithMockData(dexiePerUserDataInstance)
@@ -49,7 +51,10 @@ const renderBeltInvertRecord = async ({ updateTransect = (transect) => transect 
   return { user, dexiePerUserDataInstance }
 }
 
-const saveAndGetTransect = async ({ user, dexiePerUserDataInstance }) => {
+const saveAndGetTransect = async ({
+  user,
+  dexiePerUserDataInstance,
+}: Awaited<ReturnType<typeof renderBeltInvertRecord>>) => {
   await user.click(screen.getByTestId('save-button'))
   await screen.findByTestId('saved-button')
 
@@ -58,7 +63,7 @@ const saveAndGetTransect = async ({ user, dexiePerUserDataInstance }) => {
   return savedRecord.data.beltinvert_transect
 }
 
-const withGermanLocale = async (callback) => {
+const withGermanLocale = async (callback: () => Promise<void>) => {
   const originalLanguage = navigator.language
   Object.defineProperty(navigator, 'language', { value: 'de-DE', configurable: true })
   try {

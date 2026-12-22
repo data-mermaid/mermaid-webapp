@@ -7,7 +7,7 @@ const otherUserProfileId = 'other-user-profile-id'
 const approvedAttribute = {
   id: 'approved',
   status: 90,
-  created_by: null,
+  created_by: null as string | null,
 }
 const currentUsersProposedAttribute = {
   id: 'own-proposed',
@@ -22,7 +22,7 @@ const otherUsersProposedAttribute = {
 // locally created proposals (see eg addInvertSpecies) have no status or created_by
 const localNotYetPushedProposedAttribute = {
   id: 'local-proposed',
-  status: undefined,
+  status: undefined as number | undefined,
   uiState_pushToApi: true,
 }
 

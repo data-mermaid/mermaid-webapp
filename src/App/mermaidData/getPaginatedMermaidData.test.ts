@@ -51,7 +51,7 @@ test('collects items across every page', async () => {
 test('treats a page with no results as empty', async () => {
   const items = await getPaginatedMermaidData({
     ...baseArguments,
-    axios: { get: async () => ({ data: { next: null } }) },
+    axios: { get: async () => ({ data: { next: null as string | null } }) },
     errorCallback: rethrow,
   })
 

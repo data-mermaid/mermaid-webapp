@@ -3,6 +3,12 @@ import { getDatabaseSwitchboardInstanceAuthenticatedOnlineDexieSuccess } from '.
 import { initiallyHydrateOfflineStorageWithMockData } from '../../../../testUtilities/initiallyHydrateOfflineStorageWithMockData'
 import { VALIDATION_STATUS } from '../../../../components/pages/Collect/collectConstants'
 
+interface RecordForDisplay {
+  id: string
+  validations?: { status?: string }
+  uiLabels: { status: string; statusValue: string }
+}
+
 // Regression coverage for the bug where Collect status border colours disappeared
 // in non-English languages: RECORD_STATUS_COLORS used to be keyed on the translated
 // status label. The colour is now keyed on uiLabels.statusValue, a stable value
@@ -18,7 +24,7 @@ test('getCollectRecordsForUIDisplay exposes a stable statusValue that is indepen
 
   expect(records.length).toBeGreaterThan(0)
 
-  records.forEach((record) => {
+  records.forEach((record: RecordForDisplay) => {
     const rawStatus = record.validations?.status
     const expectedStatusValue = STABLE_STATUSES.includes(rawStatus)
       ? rawStatus
@@ -32,9 +38,11 @@ test('getCollectRecordsForUIDisplay exposes a stable statusValue that is indepen
 
   // guard the scenario the bug was about: at least one record with a real status
   // whose translated label differs from its stable value.
-  expect(records.some((record) => record.uiLabels.statusValue === VALIDATION_STATUS.error)).toBe(
-    true,
-  )
+  expect(
+    records.some(
+      (record: RecordForDisplay) => record.uiLabels.statusValue === VALIDATION_STATUS.error,
+    ),
+  ).toBe(true)
 })
 
 test('getCollectRecordsForUIDisplay treats records with no validation status (e.g. created offline) as stale', async () => {
@@ -45,7 +53,7 @@ test('getCollectRecordsForUIDisplay treats records with no validation status (e.
   // clone an existing, fully-formed record and strip its validations to mimic a
   // record created offline that has no validation status yet.
   const allRecords = await dbSwitchboardInstance.dexiePerUserDataInstance.collect_records.toArray()
-  const templateRecord = allRecords.find((record) => record.project === '5')
+  const templateRecord = allRecords.find((record: { project: string }) => record.project === '5')
 
   const offlineRecord = {
     ...structuredClone(templateRecord),
@@ -56,7 +64,9 @@ test('getCollectRecordsForUIDisplay treats records with no validation status (e.
   await dbSwitchboardInstance.dexiePerUserDataInstance.collect_records.put(offlineRecord)
 
   const records = await dbSwitchboardInstance.getCollectRecordsForUIDisplay('5')
-  const offlineRecordForDisplay = records.find((record) => record.id === offlineRecord.id)
+  const offlineRecordForDisplay = records.find(
+    (record: RecordForDisplay) => record.id === offlineRecord.id,
+  )
 
   expect(offlineRecordForDisplay.uiLabels.statusValue).toEqual(VALIDATION_STATUS.stale)
 })

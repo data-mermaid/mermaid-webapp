@@ -1,4 +1,4 @@
-import { driver, DriveStep } from 'driver.js'
+import { driver, type DriverHook, type DriveStep } from 'driver.js'
 import type { TFunction } from 'i18next'
 import i18n from '../../i18n'
 
@@ -92,7 +92,7 @@ export function buildProjectTourSteps(t: TFunction): DriveStep[] {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const handleTourClose = (_element, _step, { state, driver }) => {
+const handleTourClose: DriverHook = (_element, _step, { state, driver }) => {
   const isTourComplete = driver.isLastStep()
   const eventName = isTourComplete
     ? 'demo_tour_completed'

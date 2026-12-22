@@ -161,7 +161,7 @@ export const clearBleachingStatuses = <T extends ObservationWithBleachingStatus>
  * nothing to take a share of.
  */
 export const getBleachingStatusPercents = (
-  observations: ObservationWithBleachingStatus[],
+  observations: readonly ObservationWithBleachingStatus[],
   coralAttributeIds: Set<string>,
   recordType: 'pit' | 'lit',
 ) => {

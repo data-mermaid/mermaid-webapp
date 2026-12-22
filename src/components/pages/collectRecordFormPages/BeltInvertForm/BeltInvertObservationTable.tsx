@@ -65,7 +65,7 @@ interface FormikLike {
   values?: FormikValues
 }
 
-interface InvertAttributeOptionInput {
+export interface InvertAttributeOptionInput {
   id: string
   name: string
   display_name?: string
@@ -105,7 +105,7 @@ const buildSizeOptionsFromBinLabel = (sizeBinLabel: string | number | undefined)
   return sizeOptions
 }
 
-interface BeltInvertObservationTableProps {
+export interface BeltInvertObservationTableProps {
   areValidationsShowing: boolean
   choices: ChoicesWithSizeBins
   collectRecord?: unknown

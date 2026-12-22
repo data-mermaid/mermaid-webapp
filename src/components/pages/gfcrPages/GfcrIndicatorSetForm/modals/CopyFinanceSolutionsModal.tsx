@@ -2,7 +2,16 @@ import React, { useCallback, useEffect, useMemo, useRef, useState, forwardRef } 
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import { toast } from 'react-toastify'
-import { useGlobalFilter, usePagination, useRowSelect, useSortBy, useTable } from 'react-table'
+import {
+  useGlobalFilter,
+  usePagination,
+  useRowSelect,
+  useSortBy,
+  useTable,
+  type CellProps,
+  type Column,
+  type Row,
+} from 'react-table'
 import Modal, { RightFooter, ModalTableOverflowWrapper } from '../../../../generic/Modal'
 import {
   Tr,
@@ -50,6 +59,25 @@ export interface CopyFinanceSolutionsModalProps {
 }
 
 const DEFAULT_PAGE_SIZE = 7
+
+interface CopyableEntry {
+  indicatorSetTitle: string
+  indicatorSetType: string
+  reportDate: string
+  financeSolution: FinanceSolution
+}
+
+interface CopyFinanceSolutionRow {
+  id: string
+  duplicateKey: string
+  isAlreadyInIndicatorSet: boolean
+  indicatorSetTitle: string
+  indicatorSetType: string
+  reportDate: string
+  reportDateLabel: string
+  name: string
+  fs_type: string | undefined
+}
 
 const IndeterminateCheckbox = forwardRef<
   HTMLInputElement,
@@ -119,10 +147,10 @@ const CopyFinanceSolutionsModal = ({
     [indicatorSet.finance_solutions],
   )
 
-  const copyableEntries = useMemo(() => {
+  const copyableEntries = useMemo((): CopyableEntry[] => {
     return gfcrIndicatorSets
-      .filter((set) => set.id !== indicatorSet.id)
-      .flatMap((set) =>
+      .filter((set: IndicatorSet) => set.id !== indicatorSet.id)
+      .flatMap((set: IndicatorSet) =>
         (set.finance_solutions ?? []).map((financeSolution) => ({
           indicatorSetTitle: set.title,
           indicatorSetType: set.indicator_set_type,
@@ -133,7 +161,7 @@ const CopyFinanceSolutionsModal = ({
   }, [gfcrIndicatorSets, indicatorSet.id])
 
   const tableColumns = useMemo(
-    () => [
+    (): Column<CopyFinanceSolutionRow>[] => [
       {
         id: 'selection',
         // react-table's row/column objects aren't real component props, so react/prop-types
@@ -142,7 +170,11 @@ const CopyFinanceSolutionsModal = ({
         // react-table v7 spreads the whole table instance into cell renderers, which is where
         // state and preGlobalFilteredRowsById come from. Reading them here rather than closing
         // over them keeps the columns memo independent of selection state.
-        Cell: ({ row, state: { selectedRowIds }, preGlobalFilteredRowsById }) => {
+        Cell: ({
+          row,
+          state: { selectedRowIds },
+          preGlobalFilteredRowsById,
+        }: CellProps<CopyFinanceSolutionRow>) => {
           const { duplicateKey, isAlreadyInIndicatorSet } = row.original
 
           // selectedRowIds rather than selectedFlatRows, which only holds rows passing the
@@ -207,7 +239,7 @@ const CopyFinanceSolutionsModal = ({
         // stays chronological instead of alphabetical by month name.
         accessor: 'reportDate',
         sortType: reactTableNaturalSort,
-        Cell: ({ row }) => row.original.reportDateLabel,
+        Cell: ({ row }: CellProps<CopyFinanceSolutionRow>) => row.original.reportDateLabel,
       },
       { Header: nameHeaderText, accessor: 'name', sortType: reactTableNaturalSort },
       { Header: fsTypeHeaderText, accessor: 'fs_type', sortType: reactTableNaturalSort },
@@ -223,7 +255,7 @@ const CopyFinanceSolutionsModal = ({
     ],
   )
 
-  const tableCellData = useMemo(() => {
+  const tableCellData = useMemo((): CopyFinanceSolutionRow[] => {
     if (!choices) {
       return []
     }
@@ -268,16 +300,19 @@ const CopyFinanceSolutionsModal = ({
     defaultValue: tableDefaultPrefs,
   })
 
-  const tableGlobalFilters = useCallback((rows, id, query) => {
-    // reportDateLabel has no column of its own, so it is read from the row rather than its values
-    const keys = ['values.indicatorSetTitle', 'original.reportDateLabel', 'values.name']
+  const tableGlobalFilters = useCallback(
+    (rows: Row<CopyFinanceSolutionRow>[], _columnIds: string[], query: string) => {
+      // reportDateLabel has no column of its own, so it is read from the row rather than its values
+      const keys = ['values.indicatorSetTitle', 'original.reportDateLabel', 'values.name']
 
-    const queryTerms = splitSearchQueryStrings(query)
-    const filteredRows =
-      !queryTerms || !queryTerms.length ? rows : getTableFilteredRows(rows, keys, queryTerms)
+      const queryTerms = splitSearchQueryStrings(query)
+      const filteredRows =
+        !queryTerms || !queryTerms.length ? rows : getTableFilteredRows(rows, keys, queryTerms)
 
-    return filteredRows
-  }, [])
+      return filteredRows
+    },
+    [],
+  )
 
   const {
     canNextPage,
@@ -327,7 +362,7 @@ const CopyFinanceSolutionsModal = ({
     onDismiss()
   }
 
-  const handleGlobalFilterChange = (value) => setGlobalFilter(value)
+  const handleGlobalFilterChange = (value: string) => setGlobalFilter(value)
 
   const _setSortByPrefs = useEffect(() => {
     handleSetTableUserPrefs({ propertyKey: 'sortBy', currentValue: sortBy })

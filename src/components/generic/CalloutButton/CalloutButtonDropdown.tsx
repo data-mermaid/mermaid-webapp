@@ -37,7 +37,7 @@ const CalloutButtonDropdown = ({
   const { databaseSwitchboardInstance } = useDatabaseSwitchboardInstance()
   const { refreshCurrentUser } = useCurrentUser()
 
-  const handleSuccessResponse = (response) => {
+  const handleSuccessResponse = (response: { id: string }) => {
     setIsDropdownOpen(false)
     return updateUserSettings('hasUserDismissedDemo', true).then(() => {
       refreshCurrentUser() // ensures correct user privileges
@@ -66,10 +66,10 @@ const CalloutButtonDropdown = ({
     setIsLoading(true)
     databaseSwitchboardInstance
       .addDemoProject()
-      .then((response) => {
+      .then((response: { id: string }) => {
         return handleSuccessResponse(response)
       })
-      .catch((error) => {
+      .catch((error: AxiosError) => {
         handleResponseError(error)
       })
   }

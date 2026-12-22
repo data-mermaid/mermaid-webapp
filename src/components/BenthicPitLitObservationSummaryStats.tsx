@@ -142,15 +142,16 @@ const BenthicPitLitObservationSummaryStats = ({
     )
 
     //group observations TO the top level category name
-    const observationsGroupedByTopLevelCategory: Record<string, Observation[]> =
-      observationsMatchedWithCategories.reduce((accumulator, observation) => {
-        const { topLevelCategoryName } = observation
+    const observationsGroupedByTopLevelCategory = observationsMatchedWithCategories.reduce<
+      Record<string, Observation[]>
+    >((accumulator, observation) => {
+      const { topLevelCategoryName } = observation
 
-        accumulator[topLevelCategoryName] = accumulator[topLevelCategoryName] || []
-        accumulator[topLevelCategoryName].push(observation)
+      accumulator[topLevelCategoryName] = accumulator[topLevelCategoryName] || []
+      accumulator[topLevelCategoryName].push(observation)
 
-        return accumulator
-      }, {})
+      return accumulator
+    }, {})
 
     const topLevelCategoryStats: CategoryStat[] = Object.entries(
       observationsGroupedByTopLevelCategory,

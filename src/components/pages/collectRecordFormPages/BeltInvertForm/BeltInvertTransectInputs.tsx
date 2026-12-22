@@ -54,7 +54,7 @@ interface BeltInvertChoices {
   tides?: ChoiceCollection<NamedChoice>
 }
 
-interface BeltInvertTransectInputsProps {
+export interface BeltInvertTransectInputsProps {
   observationsDispatch: (action: { type: string; payload?: unknown }) => void
   observationsState: ObservationRecord[]
   areValidationsShowing: boolean
@@ -111,10 +111,12 @@ const BeltInvertTransectInputs = ({
       label: `${val} m`,
       value: id,
     }))
-  const invertSizeBinOptions = getOptions(sizeBinChoices?.data ?? []).map((option) => ({
-    ...option,
-    label: formatSizeBinOptionLabel(option.label),
-  }))
+  const invertSizeBinOptions = getOptions(sizeBinChoices?.data ?? []).map(
+    (option: { label: string; value: string }) => ({
+      ...option,
+      label: formatSizeBinOptionLabel(option.label),
+    }),
+  )
   const reefSlopeOptions = getOptions(choices.reefslopes?.data ?? [])
   const visibilityOptions = getOptions(choices.visibilities?.data ?? [])
   const currentOptions = getOptions(choices.currents?.data ?? [])

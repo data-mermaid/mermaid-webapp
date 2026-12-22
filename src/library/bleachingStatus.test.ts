@@ -106,8 +106,10 @@ describe('countBleachedStatuses', () => {
 
 describe('getBleachingStatusPercents', () => {
   const hardCoral = new Set(['acropora'])
-  const getPercents = (observations, recordType: 'pit' | 'lit') =>
-    getBleachingStatusPercents(observations, hardCoral, recordType).map(({ percent }) => percent)
+  const getPercents = (
+    observations: Parameters<typeof getBleachingStatusPercents>[0],
+    recordType: 'pit' | 'lit',
+  ) => getBleachingStatusPercents(observations, hardCoral, recordType).map(({ percent }) => percent)
 
   it.each([
     [

@@ -17,7 +17,7 @@ const RECORD_ID = '60'
 const EDITABLE_NUMBER_INPUT_TEST_IDS = ['depth-input', 'quadrat-size-input']
 
 const renderBleachingRecord = async ({
-  updateQuadratCollection = (collection) => collection,
+  updateQuadratCollection = (collection: Record<string, unknown>) => collection,
 } = {}) => {
   const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
 
@@ -48,7 +48,10 @@ const renderBleachingRecord = async ({
   return { user, dexiePerUserDataInstance }
 }
 
-const saveAndGetQuadratCollection = async ({ user, dexiePerUserDataInstance }) => {
+const saveAndGetQuadratCollection = async ({
+  user,
+  dexiePerUserDataInstance,
+}: Awaited<ReturnType<typeof renderBleachingRecord>>) => {
   await user.click(screen.getByTestId('save-button'))
   await screen.findByTestId('saved-button')
 
@@ -57,7 +60,7 @@ const saveAndGetQuadratCollection = async ({ user, dexiePerUserDataInstance }) =
   return savedRecord.data.quadrat_collection
 }
 
-const withGermanLocale = async (callback) => {
+const withGermanLocale = async (callback: () => Promise<void>) => {
   const originalLanguage = navigator.language
   Object.defineProperty(navigator, 'language', { value: 'de-DE', configurable: true })
   try {

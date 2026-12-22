@@ -27,7 +27,7 @@ test('seen is kept per person', () => {
 
 test('an account created on or after the release, or with no created date, is not eligible', () => {
   const onReleaseDay = { ...existingUser, created_on: '2026-11-16T00:00:00Z' }
-  const withoutCreatedDate = { ...existingUser, created_on: undefined }
+  const withoutCreatedDate = { ...existingUser, created_on: undefined as string | undefined }
 
   expect(getIsEligibleForValidationAnnouncement(onReleaseDay)).toBe(false)
   expect(getIsEligibleForValidationAnnouncement(withoutCreatedDate)).toBe(false)

@@ -24,7 +24,7 @@ const TRANSECT_NUMBER_INPUT_TEST_IDS = [
 
 const renderFishBeltRecord = async ({
   recordId = RECORD_ID,
-  updateTransect = (transect) => transect,
+  updateTransect = (transect: Record<string, unknown>) => transect,
 } = {}) => {
   const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
 
@@ -55,7 +55,10 @@ const renderFishBeltRecord = async ({
   return { user, dexiePerUserDataInstance }
 }
 
-const saveAndGetTransect = async ({ user, dexiePerUserDataInstance }) => {
+const saveAndGetTransect = async ({
+  user,
+  dexiePerUserDataInstance,
+}: Awaited<ReturnType<typeof renderFishBeltRecord>>) => {
   await user.click(screen.getByTestId('save-button'))
   await screen.findByTestId('saved-button')
 
@@ -67,7 +70,7 @@ const saveAndGetTransect = async ({ user, dexiePerUserDataInstance }) => {
 const getTotalBiomass = () =>
   Number(within(screen.getByRole('row', { name: /total_biomass/ })).getByRole('cell').textContent)
 
-const withGermanLocale = async (callback) => {
+const withGermanLocale = async (callback: () => Promise<void>) => {
   const originalLanguage = navigator.language
   Object.defineProperty(navigator, 'language', { value: 'de-DE', configurable: true })
   try {
