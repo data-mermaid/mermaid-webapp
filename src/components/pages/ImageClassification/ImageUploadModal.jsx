@@ -116,7 +116,7 @@ const ImageUploadModal = ({
         callback: () => {
           toast.error(
             ...getToastArguments(
-              `${t('media.errors.failed_upload', { fileName: file.name })}: ${error.message}`,
+              `${t('media.errors.failed_upload', { fileName: file.name })} ${error.message}`,
             ),
           )
         },
