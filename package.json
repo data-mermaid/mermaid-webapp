@@ -51,7 +51,6 @@
     "styled-components": "^6.7.0",
     "uuid": "^14.0.3",
     "vite-plugin-i18next-loader": "^4.1.0",
-    "web-vitals": "^0.2.4",
     "yup": "^1.7.1"
   },
   "scripts": {
@@ -87,7 +86,6 @@
     "@sentry/vite-plugin": "^11.27.0",
     "@storybook/addon-a11y": "^10.6.8",
     "@storybook/addon-docs": "^10.6.8",
-    "@storybook/addon-onboarding": "^10.6.8",
     "@storybook/addon-vitest": "^10.6.8",
     "@storybook/react-vite": "^10.6.8",
     "@testing-library/dom": "^10.4.2",
