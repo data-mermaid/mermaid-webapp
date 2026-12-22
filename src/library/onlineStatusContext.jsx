@@ -54,8 +54,9 @@ const OnlineStatusProvider = ({ children, value = {} }) => {
           if (generation !== healthCheckGenerationRef.current) {
             return
           }
-          // While the server is considered reachable, one failure only schedules a retry
-          if (!isRetry && isServerReachableRef.current === true) {
+          // Unless the server is already known to be unreachable, one failure only schedules a
+          // retry. A null state is unknown (set when the browser went offline), not unreachable.
+          if (!isRetry && isServerReachableRef.current !== false) {
             if (!healthCheckRetryRef.current) {
               healthCheckRetryRef.current = window.setTimeout(() => {
                 healthCheckRetryRef.current = undefined
