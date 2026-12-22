@@ -1,4 +1,4 @@
-import { useAuth0 } from '@auth0/auth0-react'
+import { MissingRefreshTokenError, useAuth0 } from '@auth0/auth0-react'
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -26,6 +26,36 @@ interface UseAuthenticationReturn {
   getAccessToken: () => Promise<string>
 }
 
+// Auth0 error codes meaning the stored session cannot be refreshed and the user has to log in
+// again. invalid_grant is what /oauth/token returns for a revoked, expired or reused refresh
+// token ("Unknown or invalid refresh token.").
+const AUTH0_RELOGIN_ERROR_CODES = ['invalid_grant', 'missing_refresh_token', 'login_required']
+
+const getAuth0ErrorCode = (error: unknown): string | undefined => {
+  const code = (error as { error?: unknown } | null | undefined)?.error
+
+  return typeof code === 'string' ? code : undefined
+}
+
+const isAuth0ReloginError = (error: unknown): boolean => {
+  if (error instanceof MissingRefreshTokenError) {
+    return true
+  }
+
+  const code = getAuth0ErrorCode(error)
+
+  return code !== undefined && AUTH0_RELOGIN_ERROR_CODES.includes(code)
+}
+
+// The current page, to come back to after logging in. Anything that is not a same-origin path
+// falls back to the home page.
+const getCurrentReturnTo = (): string => {
+  const { pathname, search } = window.location
+  const isValidReturnPath = pathname.startsWith('/') && !pathname.startsWith('//')
+
+  return isValidReturnPath ? `${pathname}${search}` : '/'
+}
+
 const useAuthentication = ({
   dexieCurrentUserInstance,
 }: UseAuthenticationParams): UseAuthenticationReturn => {
@@ -35,6 +65,15 @@ const useAuthentication = ({
   const navigate = useNavigate()
   const { t } = useTranslation()
   const authenticationFailedText = t('api_errors.app_not_authenticated_or_ready')
+
+  const {
+    isAuthenticated: isAuth0Authenticated,
+    loginWithRedirect: auth0LoginWithRedirect,
+    isLoading: isAuth0Loading,
+    logout: auth0Logout,
+    getAccessTokenSilently: getAuth0AccessTokenSilently,
+    user: auth0User,
+  } = useAuth0()
 
   const setAuthenticatedStates = useCallback(() => {
     localStorage.setItem('hasAuth0Authenticated', 'true')
@@ -57,12 +96,28 @@ const useAuthentication = ({
         return
       }
 
-      // Nothing else reports a failed refresh, and whether the Auth0 tenant is issuing
-      // refresh tokens correctly can only be judged from the rate of these events.
+      // The stored session can no longer be refreshed (revoked, expired or reused refresh
+      // token). Logging in again is the expected recovery, so clear the stale session and
+      // start a fresh login that returns the user to this page. Only a breadcrumb is left:
+      // these are not app faults, so they are kept out of the Sentry error rate.
+      if (isAuth0ReloginError(error)) {
+        Sentry.addBreadcrumb({
+          category: 'auth',
+          level: 'info',
+          message: 'Auth0 session can no longer be refreshed, redirecting to login',
+          data: { error: getAuth0ErrorCode(error) },
+        })
+        setUnauthenticatedStates()
+        auth0LoginWithRedirect({ appState: { returnTo: getCurrentReturnTo() } })
+
+        return
+      }
+
+      // Nothing else reports an unexpected token failure, so report it and tell the user.
       Sentry.captureException(error)
       toast.error(...getToastArguments(authenticationFailedText))
     },
-    [isAppOnline, authenticationFailedText],
+    [isAppOnline, authenticationFailedText, setUnauthenticatedStates, auth0LoginWithRedirect],
   )
 
   const handlePostLoginRedirect = useCallback(() => {
@@ -84,15 +139,6 @@ const useAuthentication = ({
 
     safeSessionStorageOperation(() => sessionStorage.removeItem('auth0_returnTo'))
   }, [navigate])
-
-  const {
-    isAuthenticated: isAuth0Authenticated,
-    loginWithRedirect: auth0LoginWithRedirect,
-    isLoading: isAuth0Loading,
-    logout: auth0Logout,
-    getAccessTokenSilently: getAuth0AccessTokenSilently,
-    user: auth0User,
-  } = useAuth0()
 
   const _sentryUserContext = useEffect(() => {
     // Without this every Sentry issue reports zero users, so there is no way to tell one stuck
@@ -158,14 +204,9 @@ const useAuthentication = ({
           setEmailNotVerified(true)
         }
       } else {
-        const { pathname, search } = window.location
-
-        const returnTo = `${pathname}${search}`
-        const isValidReturnPath = pathname.startsWith('/') && !pathname.startsWith('//')
-
         auth0LoginWithRedirect({
           appState: {
-            returnTo: isValidReturnPath ? returnTo : '/',
+            returnTo: getCurrentReturnTo(),
           },
         })
       }
@@ -204,14 +245,11 @@ const useAuthentication = ({
   const loginMermaid = useCallback(() => {
     setEmailNotVerified(false)
 
-    const { pathname, search } = window.location
-    const isValidReturnPath = pathname.startsWith('/') && !pathname.startsWith('//')
-
     // Route through the SDK so the full OAuth PKCE flow is initialized
     // (redirect_uri, state, code_challenge, nonce).
     auth0LoginWithRedirect({
       appState: {
-        returnTo: isValidReturnPath ? `${pathname}${search}` : '/',
+        returnTo: getCurrentReturnTo(),
       },
     })
   }, [auth0LoginWithRedirect])
