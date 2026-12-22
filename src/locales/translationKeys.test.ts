@@ -36,7 +36,10 @@ const KEY_USAGE = /(?:\bt\(\s*|\b(?:i18nKey|translationKey)=\{?)(['"`])([^'"`$]+
 const isEnglishKey = (key: string) => {
   const path = key.split('.')
   const lastPart = path.pop()
-  const parent = path.reduce<unknown>((node, part) => node?.[part], en)
+  const parent = path.reduce<Record<string, unknown> | undefined>(
+    (node, part) => node?.[part] as Record<string, unknown> | undefined,
+    en,
+  )
 
   return ['', '_one', '_other'].some((suffix) => typeof parent?.[lastPart + suffix] === 'string')
 }
