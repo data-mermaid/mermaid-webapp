@@ -21,7 +21,9 @@ const TRANSECT_NUMBER_INPUT_TEST_IDS = [
   'interval-start-input',
 ]
 
-const renderBenthicPitRecord = async ({ updateData = (data) => data } = {}) => {
+const renderBenthicPitRecord = async ({
+  updateData = (data: { benthic_transect: Record<string, unknown> }) => data,
+} = {}) => {
   const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
 
   await initiallyHydrateOfflineStorageWithMockData(dexiePerUserDataInstance)
@@ -48,7 +50,10 @@ const renderBenthicPitRecord = async ({ updateData = (data) => data } = {}) => {
   return { user, dexiePerUserDataInstance }
 }
 
-const saveAndGetData = async ({ user, dexiePerUserDataInstance }) => {
+const saveAndGetData = async ({
+  user,
+  dexiePerUserDataInstance,
+}: Awaited<ReturnType<typeof renderBenthicPitRecord>>) => {
   await user.click(screen.getByTestId('save-button'))
   await screen.findByTestId('saved-button')
 
@@ -57,7 +62,7 @@ const saveAndGetData = async ({ user, dexiePerUserDataInstance }) => {
   return savedRecord.data
 }
 
-const withGermanLocale = async (callback) => {
+const withGermanLocale = async (callback: () => Promise<void>) => {
   const originalLanguage = navigator.language
   Object.defineProperty(navigator, 'language', { value: 'de-DE', configurable: true })
   try {

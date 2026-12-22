@@ -114,11 +114,11 @@ const ProjectToolBarSection = ({
     currentUser,
     'demo_project',
   )
-  const setFilter = (event) => {
+  const setFilter = (event: React.ChangeEvent<HTMLInputElement>) => {
     setProjectFilter(event.target.value)
   }
 
-  const setSortBy = (event) => {
+  const setSortBy = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setProjectSortKey(event.target.value)
     if (event.target.value === 'updated_on') {
       setIsProjectSortAsc(false)

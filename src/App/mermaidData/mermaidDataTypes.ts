@@ -157,6 +157,9 @@ export interface Project {
   data_policy_bleachingqc: number
   data_policy_macroinvertebrate: number
   includes_gfcr: boolean
+  is_demo?: boolean
+  user_citation?: string
+  default_citation?: string
 }
 
 export type Projects = Project[]

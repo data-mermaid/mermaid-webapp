@@ -32,17 +32,17 @@ export const noLabelSymbol = '-'
 export const getObservationsPropertyNames = (collectRecord: {
   data?: { protocol?: Protocol }
 }): string[] => {
-  return (
-    {
-      fishbelt: ['obs_belt_fishes'],
-      benthicpit: ['obs_benthic_pits'],
-      benthiclit: ['obs_benthic_lits'],
-      habitatcomplexity: ['obs_habitat_complexities'],
-      benthicpqt: ['obs_benthic_photo_quadrats'],
-      bleachingqc: ['obs_colonies_bleached', 'obs_quadrat_benthic_percent'],
-      macroinvertebrate: ['obs_belt_inverts'],
-    }[collectRecord?.data?.protocol ?? ''] ?? []
-  )
+  const propertyNamesByProtocol: Record<string, string[]> = {
+    fishbelt: ['obs_belt_fishes'],
+    benthicpit: ['obs_benthic_pits'],
+    benthiclit: ['obs_benthic_lits'],
+    habitatcomplexity: ['obs_habitat_complexities'],
+    benthicpqt: ['obs_benthic_photo_quadrats'],
+    bleachingqc: ['obs_colonies_bleached', 'obs_quadrat_benthic_percent'],
+    macroinvertebrate: ['obs_belt_inverts'],
+  }
+
+  return propertyNamesByProtocol[collectRecord?.data?.protocol ?? ''] ?? []
 }
 
 export const getProtocolMethodsType = (protocol: Protocol): string | undefined => {

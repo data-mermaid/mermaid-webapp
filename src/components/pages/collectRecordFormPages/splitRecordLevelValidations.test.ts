@@ -23,7 +23,7 @@ const similarDate = {
   status: 'warning',
   fields: ['data.sample_event.sample_date'],
 }
-const duplicateImages = { code: 'duplicate_images', status: 'warning', fields: [] }
+const duplicateImages = { code: 'duplicate_images', status: 'warning', fields: [] as string[] }
 const observersOnly = { code: 'some_code', status: 'warning', fields: ['data.observers'] }
 
 test.each([

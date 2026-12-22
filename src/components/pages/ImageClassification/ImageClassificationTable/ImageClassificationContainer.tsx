@@ -56,7 +56,7 @@ const ImageClassificationContainer = (props: ImageClassificationContainerProps) 
     if (!databaseSwitchboardInstance || !handleHttpResponseError || !projectId || !recordId) {
       throw new Error('pollCollectRecordUntilAllImagesProcessed has missing dependencies')
     }
-    let intervalId
+    let intervalId: ReturnType<typeof setTimeout> | undefined
     let pollCount = 0
 
     const pollCollectRecordForImages = async () => {
@@ -74,7 +74,9 @@ const ImageClassificationContainer = (props: ImageClassificationContainerProps) 
         // the upload is complete if previously processed images are present
         const areAllUploadedImagesProcessed =
           response.results.length &&
-          response.results.every((file) => getIsImageProcessed(file.classification_status?.status))
+          response.results.every((file: ImageClassificationImage) =>
+            getIsImageProcessed(file.classification_status?.status),
+          )
 
         // ... so we need to check if any images are still being uploaded as well
         // (since useState values will be stale within a closure/setInterval callback,

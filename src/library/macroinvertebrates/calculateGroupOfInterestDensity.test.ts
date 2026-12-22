@@ -10,7 +10,7 @@ const other = { id: 'goi-other', name: 'Other', taxonomic_rank: 'goi' as const }
 const family1 = { id: 'family-1', taxonomic_rank: 'family', parent: 'order-1' }
 const family2 = { id: 'family-2', taxonomic_rank: 'family', parent: 'order-1' }
 const order1 = { id: 'order-1', taxonomic_rank: 'order', parent: 'class-1' }
-const class1 = { id: 'class-1', taxonomic_rank: 'class', parent: null }
+const class1 = { id: 'class-1', taxonomic_rank: 'class', parent: null as string | null }
 
 // F1: 2 corallivore genera + 1 other genus → 2 distinct GoIs
 const genusG1 = {

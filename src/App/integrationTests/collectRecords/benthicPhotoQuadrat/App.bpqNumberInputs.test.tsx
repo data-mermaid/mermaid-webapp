@@ -31,11 +31,14 @@ const renderBenthicPhotoQuadratRecord = async () => {
   return { user, dexiePerUserDataInstance }
 }
 
-const saveAndGetRecord = async ({ user, dexiePerUserDataInstance }) => {
+const saveAndGetRecord = async ({
+  user,
+  dexiePerUserDataInstance,
+}: Awaited<ReturnType<typeof renderBenthicPhotoQuadratRecord>>) => {
   await user.click(screen.getByTestId('save-button'))
   await screen.findByTestId('saved-button')
 
-  return dexiePerUserDataInstance.collect_records.get('90')
+  return dexiePerUserDataInstance.table('collect_records').get('90')
 }
 
 describe('Benthic photo quadrat observation number inputs', () => {

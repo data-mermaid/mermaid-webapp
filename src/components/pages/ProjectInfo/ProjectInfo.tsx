@@ -41,8 +41,10 @@ import {
 } from './ProjectInfo.styles'
 import { OrganizationList } from './OrganizationsList'
 import { startProjectTour } from '../../../library/demoProjectTour'
+import type { AxiosError } from 'axios'
+import type { Project } from '../../../App/mermaidData/mermaidDataTypes'
 
-const getWhichServerCitationToUse = (project) =>
+const getWhichServerCitationToUse = (project: Project | undefined) =>
   project?.user_citation // false if empty string, which is how the server stores undefined
     ? project?.user_citation
     : project?.default_citation
@@ -134,7 +136,7 @@ const ProjectInfo = ({ isNewDemoProject }: ProjectInfoProps) => {
             }
           }
         })
-        .catch((error) => {
+        .catch((error: AxiosError) => {
           const errorStatus = error.response?.status
 
           if (isMounted.current) {
@@ -185,13 +187,13 @@ const ProjectInfo = ({ isNewDemoProject }: ProjectInfoProps) => {
 
       databaseSwitchboardInstance
         .saveProject({ projectId, editedValues: valuesToUse })
-        .then((updatedProject) => {
+        .then((updatedProject: Project) => {
           setProjectBeingEdited(updatedProject) // to ensure isSuggestedCitationDirty is fresh
           setSaveButtonState(buttonGroupStates.saved)
           toast.success(...getToastArguments(projectSavedToastText))
           actions.resetForm({ values }) // resets formik's dirty state
         })
-        .catch((error) => {
+        .catch((error: Error) => {
           // validation error is a custom error (doesn't have the same structure as HTTP response error)
           if (error.message === 'Validation Error') {
             setProjectNameError(projectNameExistsErrorText)
@@ -235,7 +237,7 @@ const ProjectInfo = ({ isNewDemoProject }: ProjectInfoProps) => {
   )
 
   const checkValidationMessage = () => {
-    let errorMessage = []
+    let errorMessage: unknown[] = []
 
     if (formik.errors.name) {
       errorMessage = [formik.errors.name]
@@ -269,7 +271,7 @@ const ProjectInfo = ({ isNewDemoProject }: ProjectInfoProps) => {
         toast.success(...getToastArguments(t(projectDeletedToastText)))
         navigate(`/projects`)
       })
-      .catch((error) => {
+      .catch((error: Error) => {
         setIsDeletingProject(false)
         handleHttpResponseError({
           error,
@@ -280,14 +282,14 @@ const ProjectInfo = ({ isNewDemoProject }: ProjectInfoProps) => {
       })
   }
 
-  const updateIncludesGfcr = (includesGfcrValue) => {
+  const updateIncludesGfcr = (includesGfcrValue: boolean) => {
     const editedValues = { includes_gfcr: includesGfcrValue }
 
     setIsUpdatingGfcr(true)
 
     databaseSwitchboardInstance
       .saveProject({ projectId, editedValues })
-      .then((updatedProject) => {
+      .then((updatedProject: Project) => {
         setIsUpdatingGfcr(false)
 
         setProjectBeingEdited(updatedProject)
@@ -299,7 +301,7 @@ const ProjectInfo = ({ isNewDemoProject }: ProjectInfoProps) => {
           toast.success(...getToastArguments(gfcrDisabledToastText))
         }
       })
-      .catch((error) => {
+      .catch((error: Error) => {
         setIsUpdatingGfcr(false)
 
         handleHttpResponseError({
@@ -358,7 +360,7 @@ const ProjectInfo = ({ isNewDemoProject }: ProjectInfoProps) => {
             id="organizations"
             options={projectTagOptions}
             helperText={t('organizations.type_to_search')}
-            onChange={(selectedItem) => {
+            onChange={(selectedItem: { label: string }) => {
               const { label: selectedItemLabel } = selectedItem
               const existingOrganizations = [...formik.getFieldProps('tags').value]
 
@@ -377,7 +379,7 @@ const ProjectInfo = ({ isNewDemoProject }: ProjectInfoProps) => {
         </InputAutocompleteWrapper>
         <OrganizationList
           organizations={formik.getFieldProps('tags').value}
-          handleOrganizationsChange={(item) => {
+          handleOrganizationsChange={(item: string) => {
             const existingOrganizations = [...formik.getFieldProps('tags').value]
             const foundItemIndex = existingOrganizations.indexOf(item)
 
@@ -418,7 +420,7 @@ const ProjectInfo = ({ isNewDemoProject }: ProjectInfoProps) => {
         <H3>{organizationsText}</H3>
         {tags.length ? (
           <ul>
-            {tags.map((org) => (
+            {tags.map((org: string) => (
               <li key={org}>{org}</li>
             ))}
           </ul>
@@ -468,7 +470,7 @@ const ProjectInfo = ({ isNewDemoProject }: ProjectInfoProps) => {
       <NewOrganizationModal
         isOpen={IsNewOrganizationNameModalOpen}
         onDismiss={closeNewOrganizationNameModal}
-        onSubmit={(selectedItemLabel) => {
+        onSubmit={(selectedItemLabel: string) => {
           const existingOrganizations = [...formik.getFieldProps('tags').value]
 
           formik.setFieldValue('tags', [...existingOrganizations, selectedItemLabel])

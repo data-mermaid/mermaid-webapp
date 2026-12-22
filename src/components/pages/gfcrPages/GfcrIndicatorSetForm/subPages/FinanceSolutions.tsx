@@ -8,7 +8,15 @@ import { useCurrentUser } from '../../../../../App/CurrentUserContext'
 import { useCurrentProject } from '../../../../../App/CurrentProjectContext'
 import { splitSearchQueryStrings } from '../../../../../library/splitSearchQueryStrings'
 import { getTableFilteredRows } from '../../../../../library/getTableFilteredRows'
-import { useGlobalFilter, usePagination, useSortBy, useTable } from 'react-table'
+import {
+  useGlobalFilter,
+  usePagination,
+  useSortBy,
+  useTable,
+  type CellProps,
+  type ColumnWithStrictAccessor,
+  type Row,
+} from 'react-table'
 import { PAGE_SIZE_DEFAULT } from '../../../../../library/constants/constants'
 import { IconCopy, IconPlus } from '../../../../icons'
 import { ButtonSecondary, ToolbarButtonWrapper } from '../../../../generic/buttons'
@@ -38,6 +46,19 @@ import {
   IndicatorSet,
 } from '../../../../../App/mermaidData/mermaidDataTypes'
 import styles from './FinanceSolutions.module.scss'
+
+interface FinanceSolutionRow {
+  name: React.ReactElement
+  fs_type: string | undefined
+  sector: string | undefined
+  geographical_coverage: string | undefined
+  used_an_incubator: string | null
+  taf_name: string
+  local_enterprise: boolean | null
+  gender_smart: boolean | null
+  number_of_solutions_supported_by: number | null
+  sustainable_finance_mechanisms: string
+}
 
 interface FinanceSolutionsProps {
   indicatorSet: IndicatorSet
@@ -84,15 +105,15 @@ const FinanceSolutions = ({
   const [isCopyModalOpen, setIsCopyModalOpen] = useState(false)
 
   const hasCopyTargets = gfcrIndicatorSets
-    .filter((otherIndicatorSet) => otherIndicatorSet.id !== indicatorSet.id)
-    .some((otherIndicatorSet) => otherIndicatorSet.finance_solutions?.length > 0)
+    .filter((otherIndicatorSet: IndicatorSet) => otherIndicatorSet.id !== indicatorSet.id)
+    .some((otherIndicatorSet: IndicatorSet) => otherIndicatorSet.finance_solutions?.length > 0)
 
   // A column is hidden when it is blank for every row. For the applicability
   // driven columns (the yes/no columns, "used an incubator" and "number of
   // solutions supported") "blank" means the field does not apply to any row's
   // type (see decision on M1981); for the text columns it means no value was
   // entered.
-  const columnHasData = useMemo(() => {
+  const columnHasData = useMemo((): Partial<Record<keyof FinanceSolutionRow, boolean>> => {
     const financeSolutions = indicatorSet.finance_solutions
 
     return {
@@ -120,7 +141,7 @@ const FinanceSolutions = ({
   }, [indicatorSet.finance_solutions])
 
   const tableColumns = useMemo(() => {
-    const columns = [
+    const columns: ColumnWithStrictAccessor<FinanceSolutionRow>[] = [
       {
         Header: businessFinanceSolutionNameHeaderText,
         accessor: 'name',
@@ -156,8 +177,7 @@ const FinanceSolutions = ({
         accessor: 'local_enterprise',
         sortType: reactTableNaturalSort,
         align: 'center',
-        // eslint-disable-next-line react/prop-types
-        Cell: ({ value }) =>
+        Cell: ({ value }: CellProps<FinanceSolutionRow, boolean | null>) =>
           typeof value === 'boolean' ? <IconCheckLabel isCheck={value} /> : null,
       },
       {
@@ -165,8 +185,7 @@ const FinanceSolutions = ({
         accessor: 'gender_smart',
         sortType: reactTableNaturalSort,
         align: 'center',
-        // eslint-disable-next-line react/prop-types
-        Cell: ({ value }) =>
+        Cell: ({ value }: CellProps<FinanceSolutionRow, boolean | null>) =>
           typeof value === 'boolean' ? <IconCheckLabel isCheck={value} /> : null,
       },
       {
@@ -201,10 +220,10 @@ const FinanceSolutions = ({
   ])
 
   const handleEditFinanceSolution = useCallback(
-    (event) => {
+    (event: React.MouseEvent<HTMLElement>) => {
       event.preventDefault()
       const financeSolution = indicatorSet.finance_solutions.find(
-        (financeSolution) => financeSolution.id === event.target.id,
+        (financeSolution) => financeSolution.id === (event.target as HTMLElement).id,
       )
 
       setFinanceSolutionBeingEdited(financeSolution)
@@ -213,7 +232,7 @@ const FinanceSolutions = ({
     [indicatorSet.finance_solutions],
   )
 
-  const tableCellData = useMemo(() => {
+  const tableCellData = useMemo((): FinanceSolutionRow[] | undefined => {
     if (!choices) {
       return
     }
@@ -293,24 +312,27 @@ const FinanceSolutions = ({
     defaultValue: tableDefaultPrefs,
   })
 
-  const tableGlobalFilters = useCallback((rows, id, query) => {
-    const keys = [
-      'values.name.props.children',
-      'values.fs_type',
-      'values.sector',
-      'values.geographical_coverage',
-      'values.used_an_incubator',
-      'values.taf_name',
-      'values.gender_smart',
-      'values.local_enterprise',
-      'values.number_of_solutions_supported_by',
-      'values.sustainable_finance_mechanisms',
-    ]
+  const tableGlobalFilters = useCallback(
+    (rows: Row<FinanceSolutionRow>[], _columnIds: string[], query: string) => {
+      const keys = [
+        'values.name.props.children',
+        'values.fs_type',
+        'values.sector',
+        'values.geographical_coverage',
+        'values.used_an_incubator',
+        'values.taf_name',
+        'values.gender_smart',
+        'values.local_enterprise',
+        'values.number_of_solutions_supported_by',
+        'values.sustainable_finance_mechanisms',
+      ]
 
-    const queryTerms = splitSearchQueryStrings(query)
+      const queryTerms = splitSearchQueryStrings(query)
 
-    return !queryTerms || !queryTerms.length ? rows : getTableFilteredRows(rows, keys, queryTerms)
-  }, [])
+      return !queryTerms || !queryTerms.length ? rows : getTableFilteredRows(rows, keys, queryTerms)
+    },
+    [],
+  )
 
   const {
     canNextPage,
@@ -346,11 +368,11 @@ const FinanceSolutions = ({
     usePagination,
   )
 
-  const handleRowsNumberChange = (e) => {
+  const handleRowsNumberChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setPageSize(Number(e.target.value))
   }
 
-  const handleGlobalFilterChange = (value) => setGlobalFilter(value)
+  const handleGlobalFilterChange = (value: string) => setGlobalFilter(value)
 
   const _setSortByPrefs = useEffect(() => {
     handleSetTableUserPrefs({ propertyKey: 'sortBy', currentValue: sortBy })
@@ -364,18 +386,18 @@ const FinanceSolutions = ({
     handleSetTableUserPrefs({ propertyKey: 'pageSize', currentValue: pageSize })
   }, [pageSize, handleSetTableUserPrefs])
 
-  const handleAddFinanceSolution = (event) => {
+  const handleAddFinanceSolution = (event: React.MouseEvent) => {
     event.preventDefault()
     setIsModalOpen(true)
   }
 
-  const handleFinanceSolutionModalDismiss = (resetForm) => {
+  const handleFinanceSolutionModalDismiss = (resetForm: () => void) => {
     resetForm()
     setFinanceSolutionBeingEdited(undefined)
     setIsModalOpen(false)
   }
 
-  const handleOpenCopyModal = (event) => {
+  const handleOpenCopyModal = (event: React.MouseEvent) => {
     event.preventDefault()
     setIsCopyModalOpen(true)
   }

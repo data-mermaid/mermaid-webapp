@@ -104,10 +104,14 @@ interface ImageClassificationObservationTableProps {
   onObservationIdsChange?: (observationIds: Set<string>) => void
 }
 
-const sortByLatest = (a, b) =>
+const sortByLatest = (a: Pick<DistilledImage, 'file'>, b: Pick<DistilledImage, 'file'>) =>
   new Date(a.file.created_on).getTime() - new Date(b.file.created_on).getTime()
-const sortAlphabetically = (a, b) => a.benthicAttributeLabel.localeCompare(b.benthicAttributeLabel)
-const prioritizeConfirmedAnnotations = (a, b) => b.is_confirmed - a.is_confirmed
+const sortAlphabetically = (a: DistilledAnnotationData, b: DistilledAnnotationData) =>
+  a.benthicAttributeLabel.localeCompare(b.benthicAttributeLabel)
+const prioritizeConfirmedAnnotations = (
+  a: ImageClassificationPointAnnotation,
+  b: ImageClassificationPointAnnotation,
+) => Number(b.is_confirmed) - Number(a.is_confirmed)
 
 // The table counts each point by its first annotation, so a confirmed one has to come first
 const sortPointAnnotations = (points: ImageClassificationImage['points']) =>
@@ -263,7 +267,7 @@ const ImageClassificationObservationTable = ({
     [benthicAttributes],
   )
   const distillAnnotationData = useCallback(
-    (items) => {
+    (items: ImageClassificationImage['points']): DistilledAnnotationData | null => {
       if (!benthicAttributes || !growthForms) {
         return null
       }
@@ -412,7 +416,7 @@ const ImageClassificationObservationTable = ({
     const allPoints = distilledImages?.flatMap((image) => {
       return image.distilledAnnotationData
     })
-    const categoryGroups = allPoints.reduce(
+    const categoryGroups = allPoints.reduce<CategoryGroup>(
       (accumulator, point) => {
         const topLevelId = benthicAttributes.find(
           ({ id }) => id === point.benthicAttributeId,
@@ -450,10 +454,10 @@ const ImageClassificationObservationTable = ({
     setIsRemovePhotoModalOpen(false)
   }
 
-  const removePhotoFromDatabase = async (photo = undefined) => {
+  const removePhotoFromDatabase = async (photo?: ImageClassificationImage) => {
     setIsRemovingPhoto(true)
 
-    let photoToBeRemoved
+    let photoToBeRemoved: ImageClassificationImage | undefined
     try {
       photoToBeRemoved = isRemovePhotoModalOpen ? removingPhotoFile : photo
 
@@ -511,7 +515,7 @@ const ImageClassificationObservationTable = ({
         footerContent={
           <RightFooter>
             <ButtonSecondary onClick={closeRemovePhotoModal}>{t('buttons.cancel')}</ButtonSecondary>
-            <ButtonCaution disabled={isRemovingPhoto} onClick={removePhotoFromDatabase}>
+            <ButtonCaution disabled={isRemovingPhoto} onClick={() => removePhotoFromDatabase()}>
               {t('image_classification.remove_photo')}
             </ButtonCaution>
           </RightFooter>

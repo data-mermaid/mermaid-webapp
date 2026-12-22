@@ -9,7 +9,7 @@ const macroinvertebrateEnabledUser = {
   first_name: 'FakeFirstName',
   last_name: 'FakeLastName',
   full_name: 'FakeFirstName FakeLastName',
-  projects: [],
+  projects: [] as { id: string }[],
   collect_state: {},
   optional_features: [{ label: 'macroinvertebrate_enabled', enabled: true }],
 }
@@ -19,9 +19,9 @@ const macroinvertebrateDisabledUser = {
   first_name: 'FakeFirstName',
   last_name: 'FakeLastName',
   full_name: 'FakeFirstName FakeLastName',
-  projects: [],
+  projects: [] as { id: string }[],
   collect_state: {},
-  optional_features: [],
+  optional_features: [] as { label: string; enabled: boolean }[],
 }
 
 test('MethodsFilterDropDown renders 7 options when macroinvertebrate feature is enabled', async () => {
