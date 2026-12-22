@@ -10,6 +10,7 @@ import { setWorkerUrl } from 'maplibre-gl'
 // and without it production maps load no data.
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
+import { guardDomMutationsAgainstBrowserTranslation } from './library/guardDomMutationsAgainstBrowserTranslation'
 import { initSentry } from './sentry'
 import { registerServiceWorker } from './registerServiceWorker'
 import reportWebVitals from './reportWebVitals'
@@ -25,6 +26,8 @@ import '@mantine/core/styles.css'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import './index.css'
 
+// Must run before createRoot so React never calls the unguarded DOM methods.
+guardDomMutationsAgainstBrowserTranslation()
 initSentry()
 registerServiceWorker()
 setWorkerUrl(maplibreWorkerUrl)
