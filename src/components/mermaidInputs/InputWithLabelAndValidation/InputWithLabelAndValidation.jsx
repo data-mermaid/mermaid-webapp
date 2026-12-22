@@ -1,8 +1,7 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import PropTypes from 'prop-types'
 
 import { InputRow } from '../../generic/form'
-import { useStopInputScrollingIncrementNumber } from '../../../library/useStopInputScrollingIncrementNumber'
 
 import mermaidInputsPropTypes from '../mermaidInputsPropTypes'
 import InputNoRowWithLabelAndValidation from '../InputNoRowWithLabelAndValidation'
@@ -25,10 +24,6 @@ const InputWithLabelAndValidation = ({
   showHelperText = false,
   ...restOfProps
 }) => {
-  const textFieldRef = useRef()
-
-  useStopInputScrollingIncrementNumber(textFieldRef)
-
   return (
     <InputRow
       required={required}
