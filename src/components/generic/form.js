@@ -66,11 +66,6 @@ export const inputTextareaSelectStyles = css`
     outline: ${theme.color.outline};
     outline-offset: -3px;
   }
-  &::-webkit-outer-spin-button,
-  &::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-  }
-  -moz-appearance: textfield;
   &:disabled {
     background: ${theme.color.disabledInputBackground};
     cursor: not-allowed;
@@ -125,9 +120,6 @@ export const Select = styled.select`
 `
 export const Input = styled.input`
   ${inputTextareaSelectStyles}
-  &[type='number'] {
-    text-align: right;
-  }
   &[type='text'] {
     text-align: ${(props) => props.$textAlign || 'left'};
   }
