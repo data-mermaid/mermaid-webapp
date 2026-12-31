@@ -1,4 +1,5 @@
 import { dateFormat } from '../../../library/strings/dateFormat'
+import { hasNonEmptyValue } from '../../../library/hasNonEmptyValue'
 import { toIncludeBleachingFormValue } from '../../../library/bleachingStatus'
 
 const getCollectRecordDataInitialValues = (collectRecord) => {
@@ -59,11 +60,24 @@ const getBenthicPhotoQuadratAdditionalValues = (collectRecord) => {
   }
 }
 
+const getIsIntervalSizeAsStart = ({ interval_size, interval_start, is_interval_size_as_start }) => {
+  const isSyncedFlag = is_interval_size_as_start ?? true
+  const hasBothValues = hasNonEmptyValue(interval_size) && hasNonEmptyValue(interval_start)
+
+  if (!isSyncedFlag || !hasBothValues) {
+    return isSyncedFlag
+  }
+
+  return Number(interval_size) === Number(interval_start)
+}
+
 const getBenthicPitAdditionalValues = (collectRecord) => {
+  const data = collectRecord?.data
+
   return {
-    interval_start: collectRecord?.data?.interval_start ?? '',
-    interval_size: collectRecord?.data?.interval_size ?? '',
-    is_interval_size_as_start: collectRecord?.data?.is_interval_size_as_start ?? true,
+    interval_start: data?.interval_start ?? '',
+    interval_size: data?.interval_size ?? '',
+    is_interval_size_as_start: getIsIntervalSizeAsStart({ ...data }),
   }
 }
 
@@ -75,10 +89,12 @@ const getIncludeBleachingInitialValues = (collectRecord) => {
 }
 
 const getHabitatComplexityAdditionalValues = (collectRecord) => {
+  const data = collectRecord?.data
+
   return {
-    is_interval_size_as_start: collectRecord?.data?.is_interval_size_as_start ?? true,
-    interval_size: collectRecord?.data?.interval_size ?? '',
-    interval_start: collectRecord?.data?.interval_start ?? '',
+    is_interval_size_as_start: getIsIntervalSizeAsStart({ ...data }),
+    interval_size: data?.interval_size ?? '',
+    interval_start: data?.interval_start ?? '',
   }
 }
 
