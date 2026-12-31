@@ -86,7 +86,12 @@ describe('Benthic PIT transect number inputs', () => {
   test('with interval size as interval start ticked, interval start shows interval size as typed and both save as numbers', async () => {
     await withGermanLocale(async () => {
       const { user, dexiePerUserDataInstance } = await renderBenthicPitRecord({
-        updateData: (data) => ({ ...data, is_interval_size_as_start: true }),
+        updateData: (data) => ({
+          ...data,
+          is_interval_size_as_start: true,
+          interval_size: 2,
+          interval_start: 2,
+        }),
       })
       const intervalSizeInput = screen.getByTestId('interval-size-input')
 
