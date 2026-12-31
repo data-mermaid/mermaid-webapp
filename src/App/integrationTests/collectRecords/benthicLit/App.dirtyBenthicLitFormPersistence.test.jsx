@@ -32,7 +32,7 @@ test('Unsaved NEW benthic LIT form edits clear when the user navigates away and 
   // enter a depth
   await user.type(await within(form).findByTestId('depth-input'), '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
 
   // nav away (confirm the unsaved changes prompt)
   vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
@@ -65,7 +65,7 @@ test('Unsaved EDIT benthic LIT form edits clear when the user navigates away and
   const form = await screen.findByRole('form')
 
   // initial unedited depth value
-  expect(within(form).getByTestId('depth-input')).toHaveValue(20)
+  expect(within(form).getByTestId('depth-input')).toHaveValue('20')
 
   // enter a depth
   const depthInput = await within(form).findByTestId('depth-input')
@@ -73,7 +73,7 @@ test('Unsaved EDIT benthic LIT form edits clear when the user navigates away and
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
 
   // nav away (confirm the unsaved changes prompt)
   vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
@@ -91,7 +91,7 @@ test('Unsaved EDIT benthic LIT form edits clear when the user navigates away and
 
   await waitFor(() =>
     // initial unedited depth value
-    expect(within(formAfterNav).getByTestId('depth-input')).toHaveValue(20),
+    expect(within(formAfterNav).getByTestId('depth-input')).toHaveValue('20'),
   )
 })
 test('Unsaved NEW benthic LIT form edits persist through change in online/offline status', async () => {
@@ -116,12 +116,12 @@ test('Unsaved NEW benthic LIT form edits persist through change in online/offlin
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(screen.getByTestId('save-button')).toBeEnabled()
 
   await user.click(screen.getByTestId('offline-toggle-switch-label'))
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(await screen.findByTestId('save-button')).toBeEnabled()
 })
 
@@ -140,7 +140,7 @@ test('Unsaved EDIT benthic LIT form edits persist through change in online/offli
   const form = await screen.findByRole('form')
 
   // initial unedited depth value
-  expect(within(form).getByTestId('depth-input')).toHaveValue(20)
+  expect(within(form).getByTestId('depth-input')).toHaveValue('20')
 
   // enter a depth
   const depthInput = await within(form).findByTestId('depth-input')
@@ -148,11 +148,11 @@ test('Unsaved EDIT benthic LIT form edits persist through change in online/offli
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(screen.getByTestId('save-button')).toBeEnabled()
 
   await user.click(screen.getByTestId('offline-toggle-switch-label'))
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(await screen.findByTestId('save-button')).toBeEnabled()
 })

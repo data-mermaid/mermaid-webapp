@@ -1,4 +1,5 @@
 import { createUuid } from '../../../../library/createUuid'
+import { parseApiNumber } from '../../../../library/numbers/parseApiNumber'
 import { updateObservationReducerValue } from '../updateObservationReducerValue'
 
 const habitatComplexityObservationReducer = (state, action) => {
@@ -12,7 +13,8 @@ const habitatComplexityObservationReducer = (state, action) => {
     const intervalStartToUse = isIntervalStart ? Number(intervalStart) : 0
     const intervalSizeToUse = Number(intervalSize)
 
-    if (!intervalSize) {
+    // An interval size of 0 is a value, so its rows show intervals, as the text '0' did.
+    if (parseApiNumber(intervalSize) === null) {
       return observations.map((observation) => ({ ...observation, interval: '-' }))
     }
 

@@ -3,6 +3,7 @@ import { StyleSheetManager, ThemeProvider } from 'styled-components'
 import { toast } from 'react-toastify'
 import React, { useCallback, useMemo } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
+import * as Sentry from '@sentry/react'
 
 import { BellNotificationProvider } from './BellNotificationContext'
 import { CurrentUserProvider } from './CurrentUserContext'
@@ -36,6 +37,10 @@ import useIsMounted from '../library/useIsMounted'
 import { getProjectIdFromLocation } from '../library/getProjectIdFromLocation'
 import { routes } from './routes'
 import { API_DATA_TABLE_NAMES } from '../library/constants/constants'
+
+// The data router in index.jsx only has a '*' route. Wrapping these nested
+// Routes lets Sentry name transactions by the matched route path.
+const SentryRoutes = Sentry.withSentryReactRouterV7Routing(Routes)
 
 function App({ dexieCurrentUserInstance }) {
   const { isAppOnline, setServerNotReachable } = useOnlineStatus()
@@ -246,7 +251,7 @@ function App({ dexieCurrentUserInstance }) {
                          */
                         isMermaidAuthenticated ? (
                           <ErrorBoundary>
-                            <Routes>
+                            <SentryRoutes>
                               {routes.map(({ path, Component }) => (
                                 <Route
                                   exact
@@ -272,7 +277,7 @@ function App({ dexieCurrentUserInstance }) {
                                 element={<Navigate to="/projects" />}
                               />
                               <Route path="/*" element={<PageNotFound />} />
-                            </Routes>
+                            </SentryRoutes>
                           </ErrorBoundary>
                         ) : emailNotVerified ? (
                           <EmailVerificationRequired onLogin={loginMermaid} />

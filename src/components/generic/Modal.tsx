@@ -47,8 +47,6 @@ const ModalTitle = styled.div`
   grid-template-columns: auto auto;
 
   h2 {
-    justify-self: start;
-    align-self: center;
     margin: 0;
   }
 
@@ -56,6 +54,14 @@ const ModalTitle = styled.div`
     align-self: top;
     justify-self: end;
   }
+`
+
+const ModalTitleGroup = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${theme.spacing.small};
+  justify-self: start;
+  align-self: center;
 `
 
 const ModalToolbar = styled.div`
@@ -155,6 +161,7 @@ interface ModalProps {
   mainContent: React.ReactNode
   onDismiss(...args: unknown[]): unknown
   title: string
+  titleEndAdornment?: React.ReactNode
   toolbarContent?: React.ReactNode
   maxWidth?: string
   maxHeight?: string
@@ -170,6 +177,7 @@ const Modal = ({
   isOpen,
   onDismiss,
   footerContent,
+  titleEndAdornment = undefined,
   toolbarContent = undefined,
   maxWidth = undefined,
   maxHeight = undefined,
@@ -204,7 +212,10 @@ const Modal = ({
           $padding={padding}
         >
           <ModalTitle>
-            <h2 id="modal-title">{title}</h2>
+            <ModalTitleGroup>
+              <h2 id="modal-title">{title}</h2>
+              {titleEndAdornment}
+            </ModalTitleGroup>
             {displayCloseIcon && (
               <CloseButton type="button" className="close-button" onClick={onDismiss}>
                 <IconClose aria-label={t('buttons.close')} />

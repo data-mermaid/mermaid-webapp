@@ -10,6 +10,7 @@ import { getOptions } from '../../../../library/getOptions'
 import getValidationPropertiesForInput from '../getValidationPropertiesForInput'
 import { H2 } from '../../../generic/text'
 import InputWithLabelAndValidation from '../../../mermaidInputs/InputWithLabelAndValidation'
+import LocaleNumberInputWithLabelAndValidation from '../../../mermaidInputs/LocaleNumberInputWithLabelAndValidation/LocaleNumberInputWithLabelAndValidation'
 import { InputWrapper } from '../../../generic/form'
 import TextareaWithLabelAndValidation from '../../../mermaidInputs/TextareaWithLabelAndValidation'
 import InputSelectWithLabelAndValidation from '../../../mermaidInputs/InputSelectWithLabelAndValidation'
@@ -114,12 +115,6 @@ const BenthicPhotoQuadratTransectInputs = ({
     areValidationsShowing,
   )
 
-  const handleTransectNumberChange = (event) => {
-    formik.handleChange(event)
-    markFieldValidationsStale({
-      validationPath: TRANSECT_NUMBER_VALIDATION_PATH,
-    })
-  }
   const handleLabelChange = (event) => {
     formik.handleChange(event)
     markFieldValidationsStale({
@@ -130,42 +125,6 @@ const BenthicPhotoQuadratTransectInputs = ({
     formik.handleChange(event)
     markFieldValidationsStale({
       validationPath: SAMPLE_TIME_VALIDATION_PATH,
-    })
-  }
-  const handleDepthChange = (event) => {
-    formik.handleChange(event)
-    markFieldValidationsStale({
-      validationPath: DEPTH_VALIDATION_PATH,
-    })
-  }
-  const handleLengthSurveyedChange = (event) => {
-    formik.handleChange(event)
-    markFieldValidationsStale({
-      validationPath: LENGTH_SURVEYED_VALIDATION_PATH,
-    })
-  }
-  const handleQuadratNumberStartChange = (event) => {
-    formik.handleChange(event)
-    markFieldValidationsStale({
-      validationPath: QUADRAT_NUMBER_START_VALIDATION_PATH,
-    })
-  }
-  const handleQuadratSizeChange = (event) => {
-    formik.handleChange(event)
-    markFieldValidationsStale({
-      validationPath: QUADRAT_SIZE_VALIDATION_PATH,
-    })
-  }
-  const handleNumberOfQuadratsChange = (event) => {
-    formik.handleChange(event)
-    markFieldValidationsStale({
-      validationPath: NUM_QUADRATS_VALIDATION_PATH,
-    })
-  }
-  const handleNumberOfPointsPerQuadratChange = (event) => {
-    formik.handleChange(event)
-    markFieldValidationsStale({
-      validationPath: NUM_POINTS_PER_QUADRAT_VALIDATION_PATH,
     })
   }
   const handleReefSlopeChange = (event) => {
@@ -210,19 +169,19 @@ const BenthicPhotoQuadratTransectInputs = ({
     <>
       <InputWrapper>
         <H2>{t('transect')}</H2>
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('transect_number')}
           required={true}
           id="number"
           testId="transect-number"
-          type="number"
+          decimalPlaces={0}
+          withThousandSeparator={false}
           validationPath={TRANSECT_NUMBER_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
           {...transectNumberValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.number}
-          onChange={handleTransectNumberChange}
           helperText={t('transect_number_info')}
         />
         <InputWithLabelAndValidation
@@ -253,101 +212,96 @@ const BenthicPhotoQuadratTransectInputs = ({
           onChange={handleSampleTimeChange}
           helperText={t('sample_units.sample_time_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('sample_units.depth')}
           required={true}
           id="depth"
+          testId="depth"
+          decimalPlaces={1}
           validationPath={DEPTH_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
-          testId="depth"
-          type="number"
           {...depthValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.depth}
-          onChange={handleDepthChange}
           unit="m"
           helperText={t('sample_units.depth_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('sample_units.transect_length_surveyed')}
           required={true}
           id="len_surveyed"
           testId="len-surveyed"
-          type="number"
+          decimalPlaces={1}
           validationPath={LENGTH_SURVEYED_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
           {...lengthSurveyedValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.len_surveyed}
-          onChange={handleLengthSurveyedChange}
           unit="m"
           helperText={t('sample_units.transect_length_surveyed_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('observations.quadrat_number_start')}
           required={true}
           id="quadrat_number_start"
           testId="quadrat-number-start"
-          type="number"
-          step="any"
+          decimalPlaces={0}
+          withThousandSeparator={false}
           validationPath={QUADRAT_NUMBER_START_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
           {...quadratNumberStartValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.quadrat_number_start}
-          onChange={handleQuadratNumberStartChange}
           helperText={t('observations.quadrat_number_start_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('quadrat_size')}
           required={true}
           id="quadrat_size"
           testId="quadrat-size"
-          type="number"
-          unit="m²"
-          step="any"
+          decimalPlaces={2}
           validationPath={QUADRAT_SIZE_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
           {...quadratSizeValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.quadrat_size}
-          onChange={handleQuadratSizeChange}
+          unit="m²"
           helperText={t('quadrat_size_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('observations.number_of_quadrats')}
           required={true}
           id="num_quadrats"
           testId="num-quadrats"
-          type="number"
+          decimalPlaces={0}
+          withThousandSeparator={false}
           validationPath={NUM_QUADRATS_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
           {...numberOfQuadratsValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.num_quadrats}
-          onChange={handleNumberOfQuadratsChange}
           helperText={t('observations.number_of_quadrats_info')}
         />
-        <InputWithLabelAndValidation
+        <LocaleNumberInputWithLabelAndValidation
+          formik={formik}
           label={t('observations.number_of_points_per_quadrat')}
           required={true}
           id="num_points_per_quadrat"
           testId="num-points-per-quadrat"
-          type="number"
+          decimalPlaces={0}
+          withThousandSeparator={false}
           validationPath={NUM_POINTS_PER_QUADRAT_VALIDATION_PATH}
+          markFieldValidationsStale={markFieldValidationsStale}
           ignoreNonObservationFieldValidations={ignoreNonObservationFieldValidations}
           unignoreNonObservationFieldValidations={unignoreNonObservationFieldValidations}
           {...numberOfPointsPerQuadratValidationProperties}
-          onBlur={formik.handleBlur}
-          value={formik.values.num_points_per_quadrat}
-          onChange={handleNumberOfPointsPerQuadratChange}
           helperText={t('observations.number_of_points_per_quadrat_info')}
-          disabled={isImageClassificationSelected}
+          isInputDisabled={isImageClassificationSelected}
         />
         <InputSelectWithLabelAndValidation
           label={t('reef_slope')}

@@ -32,7 +32,7 @@ test('Unsaved NEW fishbelt form edits clear when the user navigates away and bac
   // enter a depth
   await user.type(within(form).getByTestId('depth-input'), '45')
 
-  expect(within(form).getByTestId('depth-input')).toHaveValue(45)
+  expect(within(form).getByTestId('depth-input')).toHaveValue('45')
 
   // nav away (confirm the unsaved changes prompt)
   vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
@@ -65,7 +65,7 @@ test('Unsaved EDIT fishbelt form edits clear when the user navigates away and ba
   const form = await screen.findByRole('form')
 
   // initial unedited depth value
-  expect(within(form).getByTestId('depth-input')).toHaveValue(10)
+  expect(within(form).getByTestId('depth-input')).toHaveValue('10')
 
   // enter a depth
   const depthInput = await within(form).findByTestId('depth-input')
@@ -73,7 +73,7 @@ test('Unsaved EDIT fishbelt form edits clear when the user navigates away and ba
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
 
   // nav away (confirm the unsaved changes prompt)
   vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
@@ -94,7 +94,7 @@ test('Unsaved EDIT fishbelt form edits clear when the user navigates away and ba
   const formAfterNav = await screen.findByRole('form')
 
   // initial unedited depth value
-  await waitFor(() => expect(within(formAfterNav).getByTestId('depth-input')).toHaveValue(20))
+  await waitFor(() => expect(within(formAfterNav).getByTestId('depth-input')).toHaveValue('20'))
 })
 
 test('Cancelling the unsaved changes prompt keeps the user on the fishbelt form with their edits', async () => {
@@ -122,7 +122,7 @@ test('Cancelling the unsaved changes prompt keeps the user on the fishbelt form 
   await user.click(within(sideNav).getByRole('link', { name: /collecting/i }))
 
   await waitFor(() => expect(confirmSpy).toHaveBeenCalledTimes(1))
-  expect(within(screen.getByRole('form')).getByTestId('depth-input')).toHaveValue(45)
+  expect(within(screen.getByRole('form')).getByTestId('depth-input')).toHaveValue('45')
 })
 
 test('Unsaved NEW fishbelt form edits persist through change in online/offline status', async () => {
@@ -147,12 +147,12 @@ test('Unsaved NEW fishbelt form edits persist through change in online/offline s
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(screen.getByTestId('save-button')).toBeEnabled()
 
   await user.click(screen.getByTestId('offline-toggle-switch-label'))
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(await screen.findByTestId('save-button')).toBeEnabled()
 })
 
@@ -171,7 +171,7 @@ test('Unsaved EDIT fishbelt form edits persist through change in online/offline 
   const form = await screen.findByRole('form')
 
   // initial unedited depth value
-  expect(within(form).getByTestId('depth-input')).toHaveValue(10)
+  expect(within(form).getByTestId('depth-input')).toHaveValue('10')
 
   // enter a depth
   const depthInput = await within(form).findByTestId('depth-input')
@@ -179,11 +179,11 @@ test('Unsaved EDIT fishbelt form edits persist through change in online/offline 
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(screen.getByTestId('save-button')).toBeEnabled()
 
   await user.click(screen.getByTestId('offline-toggle-switch-label'))
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(await screen.findByTestId('save-button')).toBeEnabled()
 })

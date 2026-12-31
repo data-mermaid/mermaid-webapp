@@ -27,6 +27,7 @@ import { IconClose } from '../icons'
 import cardStyles from '../ProjectCard/ProjectCard.module.scss'
 import { useNavigate } from 'react-router'
 import { getCurrentUserOptionalFeature } from '../../library/getCurrentUserOptionalFeature'
+import ReleaseAnnouncementModal from '../ReleaseAnnouncementModal'
 
 interface DemoProjectCalloutProps {
   handleDemoClick: () => void
@@ -274,33 +275,36 @@ const Projects = () => {
       data-testid="projects-loading-indicator"
     />
   ) : (
-    <HomePageLayout
-      topRow={
-        <ProjectToolBarSection
-          updateUserSettings={updateUserSettings}
-          setProjectFilter={setProjectFilter}
-          projectSortKey={projectSortKey}
-          setProjectSortKey={setProjectSortKey}
-          setIsProjectSortAsc={setIsProjectSortAsc}
-          addProjectToProjectsPage={addProjectToProjectsPage}
-          handleExploreButtonClick={handleExploreButtonClick}
-          userHasDemoProject={userHasDemoProject}
-        />
-      }
-      bottomRow={
-        <div role="list">
-          {isDemoCalloutVisible && (
-            <DemoProjectCallout
-              updateUserSettings={updateUserSettings}
-              handleDemoClick={createDemoProject}
-              userHasProjects={userHasProjects}
-              setIsDemoCalloutVisible={setIsDemoCalloutVisible}
-            />
-          )}
-          {projectCardsList}
-        </div>
-      }
-    />
+    <>
+      <ReleaseAnnouncementModal />
+      <HomePageLayout
+        topRow={
+          <ProjectToolBarSection
+            updateUserSettings={updateUserSettings}
+            setProjectFilter={setProjectFilter}
+            projectSortKey={projectSortKey}
+            setProjectSortKey={setProjectSortKey}
+            setIsProjectSortAsc={setIsProjectSortAsc}
+            addProjectToProjectsPage={addProjectToProjectsPage}
+            handleExploreButtonClick={handleExploreButtonClick}
+            userHasDemoProject={userHasDemoProject}
+          />
+        }
+        bottomRow={
+          <div role="list">
+            {isDemoCalloutVisible && (
+              <DemoProjectCallout
+                updateUserSettings={updateUserSettings}
+                handleDemoClick={createDemoProject}
+                userHasProjects={userHasProjects}
+                setIsDemoCalloutVisible={setIsDemoCalloutVisible}
+              />
+            )}
+            {projectCardsList}
+          </div>
+        }
+      />
+    </>
   )
 }
 

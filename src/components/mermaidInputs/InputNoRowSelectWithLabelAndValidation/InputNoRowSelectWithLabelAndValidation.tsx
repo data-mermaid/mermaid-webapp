@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import React, { ComponentPropsWithRef, ReactNode, useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
-import PropTypes from 'prop-types'
+import { styled } from 'styled-components'
 import { useTranslation } from 'react-i18next'
 import { getProjectIdFromLocation } from '../../../library/getProjectIdFromLocation'
 import {
@@ -11,12 +11,49 @@ import {
   LabelContainer,
   RequiredIndicator,
 } from '../../generic/form'
-import { inputOptionsPropTypes } from '../../../library/miscPropTypes'
-import InputValidationInfo from '../InputValidationInfo/InputValidationInfo'
-import mermaidInputsPropTypes from '../mermaidInputsPropTypes'
+import InputValidationInfo, {
+  DuplicateWarningResolver,
+  FieldValidationIgnoreHandler,
+} from '../InputValidationInfo/InputValidationInfo'
 import { IconButton } from '../../generic/buttons'
 import { ViewLink } from '../../generic/links'
 import { IconInfo, IconSites, IconMgmt } from '../../icons'
+import type { InputOption } from '../../../App/mermaidData/mermaidDataTypes'
+import type { InputValidationProperties } from '../../pages/collectRecordFormPages/getValidationPropertiesForInput'
+
+// Inside the label so it follows the last word when a long label wraps. Without the base
+// indicator's leading space, it reads "Label*" like the text inputs beside it.
+const LabelRequiredIndicator = styled(RequiredIndicator)`
+  &::after {
+    content: '*';
+  }
+`
+
+// Block, not flex, so the info icon follows the last word of a wrapped label.
+const InlineLabelContainer = styled(LabelContainer)`
+  display: block;
+`
+
+interface OwnProps extends InputValidationProperties {
+  displayViewLink?: boolean
+  helperText?: ReactNode
+  id: string
+  ignoreNonObservationFieldValidations?: FieldValidationIgnoreHandler
+  isEmptyOptionShown?: boolean
+  label: string
+  options: InputOption[]
+  required: boolean
+  showHelperText?: boolean
+  testId?: string
+  unignoreNonObservationFieldValidations?: FieldValidationIgnoreHandler
+  updateValueAndResetValidationForDuplicateWarning?: DuplicateWarningResolver
+  validationPath?: string
+  value?: string
+}
+
+// Any other prop, including a ref, goes to the select element.
+type InputNoRowSelectWithLabelAndValidationProps = OwnProps &
+  Omit<ComponentPropsWithRef<'select'>, keyof OwnProps>
 
 const InputNoRowSelectWithLabelAndValidation = ({
   label,
@@ -33,10 +70,11 @@ const InputNoRowSelectWithLabelAndValidation = ({
   updateValueAndResetValidationForDuplicateWarning = () => {},
   displayViewLink = false,
   showHelperText = false,
+  isEmptyOptionShown = true,
   testId = undefined,
   ...restOfProps
-}) => {
-  const [internalShowHelperText, setInternalShowHelperText] = useState()
+}: InputNoRowSelectWithLabelAndValidationProps) => {
+  const [internalShowHelperText, setInternalShowHelperText] = useState<boolean>()
   const { t } = useTranslation()
 
   useEffect(() => {
@@ -53,7 +91,7 @@ const InputNoRowSelectWithLabelAndValidation = ({
     </option>
   ))
 
-  const handleInfoIconClick = (event) => {
+  const handleInfoIconClick = (event: React.MouseEvent) => {
     setInternalShowHelperText(!internalShowHelperText)
 
     event.stopPropagation()
@@ -65,17 +103,17 @@ const InputNoRowSelectWithLabelAndValidation = ({
 
   return (
     <>
-      <LabelContainer>
+      <InlineLabelContainer>
         <label id={`aria-label${id}`} htmlFor={id}>
           {label}
+          {required ? <LabelRequiredIndicator /> : null}
         </label>
-        <span>{required ? <RequiredIndicator /> : null}</span>
         {helperText ? (
-          <IconButton type="button" onClick={(event) => handleInfoIconClick(event, label)}>
+          <IconButton type="button" onClick={handleInfoIconClick}>
             <IconInfo aria-label="info" />
           </IconButton>
         ) : null}
-      </LabelContainer>
+      </InlineLabelContainer>
 
       <div>
         <InputContainer>
@@ -87,12 +125,17 @@ const InputNoRowSelectWithLabelAndValidation = ({
             value={value}
             {...restOfProps}
           >
-            <option value="">{`${t('choose')}...`}</option>
+            {isEmptyOptionShown ? <option value="">{`${t('choose')}...`}</option> : null}
             {optionList}
           </Select>
 
           {displayViewLink ? (
-            <ViewLink disabled={!value} href={linkToSiteOrMR}>
+            // Without an href the anchor is no longer a link to assistive tech, so it needs the role.
+            <ViewLink
+              role={value ? undefined : 'link'}
+              aria-disabled={!value}
+              href={value ? linkToSiteOrMR : undefined}
+            >
               <IconContainer>{label === 'Site' ? <IconSites /> : <IconMgmt />}</IconContainer>
               {t('buttons.view')}
             </ViewLink>
@@ -115,24 +158,6 @@ const InputNoRowSelectWithLabelAndValidation = ({
       />
     </>
   )
-}
-
-InputNoRowSelectWithLabelAndValidation.propTypes = {
-  displayViewLink: PropTypes.bool,
-  helperText: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
-  id: PropTypes.string.isRequired,
-  required: PropTypes.bool.isRequired,
-  ignoreNonObservationFieldValidations: PropTypes.func,
-  label: PropTypes.string.isRequired,
-  options: inputOptionsPropTypes.isRequired,
-  unignoreNonObservationFieldValidations: PropTypes.func,
-  validationPath: PropTypes.string,
-  testId: PropTypes.string,
-  value: PropTypes.string,
-  validationMessages: mermaidInputsPropTypes.validationMessagesPropType,
-  validationType: PropTypes.string,
-  updateValueAndResetValidationForDuplicateWarning: PropTypes.func,
-  showHelperText: PropTypes.bool,
 }
 
 export default InputNoRowSelectWithLabelAndValidation

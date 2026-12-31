@@ -50,10 +50,10 @@ const saveBleachingRecord = async (user) => {
   expect(sampleTimeInput).toHaveValue('12:34')
 
   await user.type(depthInput, '10000')
-  expect(depthInput).toHaveValue(10000)
+  expect(depthInput).toHaveValue('10,000')
 
   await user.type(quadratSizeInput, '2')
-  expect(quadratSizeInput).toHaveValue(2)
+  expect(quadratSizeInput).toHaveValue('2')
 
   await user.selectOptions(visibilityInput, 'a3ba3f14-330d-47ee-9763-bc32d37d03a5')
   await waitFor(() =>
@@ -125,11 +125,11 @@ describe('Online', () => {
       expect(screen.getByTestId('management-select')).toHaveDisplayValue(
         'Management Regimes B [Management Regimes 2]',
       )
-      expect(screen.getByTestId('depth-input')).toHaveValue(10000)
+      expect(screen.getByTestId('depth-input')).toHaveValue('10,000')
       expect(screen.getByTestId('sample-date-input')).toHaveValue('2021-04-21')
       expect(screen.getByTestId('sample-time-input')).toHaveValue('12:34')
       expect(within(form).getByTestId('label-input')).toHaveValue('some label')
-      expect(screen.getByTestId('quadrat-size-input')).toHaveValue(2)
+      expect(screen.getByTestId('quadrat-size-input')).toHaveValue('2')
       expect(screen.getByTestId('visibility-select')).toHaveDisplayValue('1-5m - poor')
       expect(screen.getByTestId('current-select')).toHaveDisplayValue('high')
       expect(screen.getByTestId('relative-depth-select')).toHaveDisplayValue('deep')
@@ -201,11 +201,11 @@ describe('Online', () => {
       expect(screen.getByTestId('management-select')).toHaveDisplayValue(
         'Management Regimes B [Management Regimes 2]',
       )
-      expect(screen.getByTestId('depth-input')).toHaveValue(10000)
+      expect(screen.getByTestId('depth-input')).toHaveValue('10,000')
       expect(screen.getByTestId('sample-date-input')).toHaveValue('2021-04-21')
       expect(screen.getByTestId('sample-time-input')).toHaveValue('12:34')
       expect(screen.getByTestId('label-input')).toHaveValue('some label')
-      expect(screen.getByTestId('quadrat-size-input')).toHaveValue(2)
+      expect(screen.getByTestId('quadrat-size-input')).toHaveValue('2')
       expect(screen.getByTestId('notes-textarea')).toHaveValue('some notes')
     })
   }, 50000)

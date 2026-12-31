@@ -48,7 +48,7 @@ test('Unsaved NEW macroinvertebrate form edits clear when the user navigates awa
   // enter a depth
   await user.type(within(form).getByTestId('depth-input'), '45')
 
-  expect(within(form).getByTestId('depth-input')).toHaveValue(45)
+  expect(within(form).getByTestId('depth-input')).toHaveValue('45')
 
   // nav away (confirm the unsaved changes prompt)
   vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
@@ -90,7 +90,7 @@ test('Unsaved EDIT macroinvertebrate form edits clear when the user navigates aw
   const form = await screen.findByRole('form')
 
   // initial unedited depth value
-  await waitFor(() => expect(within(form).getByTestId('depth-input')).toHaveValue(10))
+  await waitFor(() => expect(within(form).getByTestId('depth-input')).toHaveValue('10'))
 
   // enter a depth
   const depthInput = await within(form).findByTestId('depth-input')
@@ -98,7 +98,7 @@ test('Unsaved EDIT macroinvertebrate form edits clear when the user navigates aw
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
 
   // nav away (confirm the unsaved changes prompt)
   vi.spyOn(window, 'confirm').mockReturnValueOnce(true)
@@ -119,7 +119,7 @@ test('Unsaved EDIT macroinvertebrate form edits clear when the user navigates aw
   const formAfterNav = await screen.findByRole('form')
 
   // initial unedited depth value
-  await waitFor(() => expect(within(formAfterNav).getByTestId('depth-input')).toHaveValue(20))
+  await waitFor(() => expect(within(formAfterNav).getByTestId('depth-input')).toHaveValue('20'))
 })
 test('Unsaved NEW macroinvertebrate form edits persist through change in online/offline status', async () => {
   const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
@@ -143,12 +143,12 @@ test('Unsaved NEW macroinvertebrate form edits persist through change in online/
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(screen.getByTestId('save-button')).toBeEnabled()
 
   await user.click(screen.getByTestId('offline-toggle-switch-label'))
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(await screen.findByTestId('save-button')).toBeEnabled()
 })
 
@@ -167,7 +167,7 @@ test('Unsaved EDIT macroinvertebrate form edits persist through change in online
   const form = await screen.findByRole('form')
 
   // initial unedited depth value
-  expect(within(form).getByTestId('depth-input')).toHaveValue(10)
+  expect(within(form).getByTestId('depth-input')).toHaveValue('10')
 
   // enter a depth
   const depthInput = await within(form).findByTestId('depth-input')
@@ -175,11 +175,11 @@ test('Unsaved EDIT macroinvertebrate form edits persist through change in online
   await user.clear(depthInput)
   await user.type(depthInput, '45')
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(screen.getByTestId('save-button')).toBeEnabled()
 
   await user.click(screen.getByTestId('offline-toggle-switch-label'))
 
-  expect(await within(form).findByTestId('depth-input')).toHaveValue(45)
+  expect(await within(form).findByTestId('depth-input')).toHaveValue('45')
   expect(await screen.findByTestId('save-button')).toBeEnabled()
 })

@@ -20,6 +20,14 @@ const ToastWrapper = styled.div`
       background: ${theme.color.secondaryHover};
     }
   }
+  /* react-toastify sets word-break: break-word on every toast, so an action button that shrinks
+     splits its label mid-word. The width cap lets a long translated label wrap at a space
+     without squeezing the message. */
+  .Toastify__toast > button:not(.Toastify__close-button) {
+    flex-shrink: 0;
+    max-width: 50%;
+    word-break: normal;
+  }
   .Toastify__toast--warning {
     border-left-color: ${theme.color.warningColor};
   }
