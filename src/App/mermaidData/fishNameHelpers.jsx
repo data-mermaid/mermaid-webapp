@@ -69,6 +69,11 @@ export const getFishNameTable = ({
     (item) => item.id === fishNameId,
   )
 
+  if (!fishNameInfo) {
+    // An observation can reference a species that ensureFishSpeciesLoaded could not fetch.
+    return null
+  }
+
   const tableLanguage = {
     family: i18next.t('observations.family'),
     biomassConstants: i18next.t('observations.biomass_constants'),

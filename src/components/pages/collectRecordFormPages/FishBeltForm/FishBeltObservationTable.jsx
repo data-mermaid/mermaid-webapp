@@ -174,7 +174,7 @@ const FishBeltObservationTable = ({
       })
 
       setFishNamePopoverContent(popoverTable)
-      setObservationIdWithFishNamePopoverShowing(observationId)
+      setObservationIdWithFishNamePopoverShowing(popoverTable ? observationId : null)
     },
     [choices, fishFamilies, fishGenera, fishSpecies, fishGroupings],
   )

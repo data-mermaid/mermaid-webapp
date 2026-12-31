@@ -189,3 +189,99 @@ test('Fishbelt observations add new species - proposing new species that already
 
   expect(isSpeciesInOfflineStorageUnchanged).toBeTruthy()
 })
+
+test('Fishbelt observations add new species - shows the proposed species in the fish info popover and keeps fish groupings selectable', async () => {
+  const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
+
+  // The shared mock data has no fish groupings
+  await dexiePerUserDataInstance.fish_groupings.put({
+    id: 'mock-fish-grouping',
+    name: 'Mock fish grouping',
+    fish_attributes: [],
+    biomass_constant_a: 0.01,
+    biomass_constant_b: 3,
+    biomass_constant_c: 1,
+  })
+
+  const { user } = renderAuthenticatedOnline(
+    <App dexieCurrentUserInstance={dexieCurrentUserInstance} />,
+    {
+      initialEntries: ['/projects/5/collecting/fishbelt/2'],
+      dexiePerUserDataInstance,
+      dexieCurrentUserInstance,
+    },
+  )
+
+  await screen.findByTestId('record-form-title')
+
+  mockMermaidApiAllSuccessful.use(
+    http.post(
+      `${import.meta.env.VITE_MERMAID_API}/pull/`,
+
+      () => {
+        return HttpResponse.json({
+          fish_species: {
+            updates: [
+              {
+                id: 'newly-proposed-species',
+                display_name: 'Nebrius ridens',
+                name: 'ridens',
+                genus: '018c6b47-9e6f-456d-8db2-ce1c91e8e1c4',
+              },
+            ],
+          },
+        })
+      },
+    ),
+  )
+
+  const fishbeltForm = screen.getByRole('form')
+  const observationsTable = (await within(fishbeltForm).findAllByRole('table'))[0]
+
+  const firstFishNameInput = within(observationsTable).getByDisplayValue(
+    'Lethrinus rubrioperculatus',
+  )
+
+  await user.type(firstFishNameInput, 'supercalifragilistic')
+
+  await user.click(await screen.findByTestId('propose-new-species-button'))
+
+  const modal = screen.getByTestId('attribute-proposal-modal')
+
+  const genusInput = await within(modal).findByTestId('attribute-label')
+  const speciesInput = within(modal).getByTestId('new-attribute-name')
+
+  await user.type(genusInput, 'Neb')
+
+  await user.selectOptions(
+    within(modal).getByRole('listbox'),
+    within(modal).getByRole('option', { name: 'Nebrius' }),
+  )
+
+  await user.type(speciesInput, 'Ridens')
+
+  await user.click(within(modal).getByTestId('next-form-page'))
+  await within(modal).findByTestId('proposed-summary')
+  await user.click(within(modal).getByTestId('submit-proposal-button'))
+
+  const fishbeltFormAfterSubmit = screen.getByRole('form')
+
+  await within(fishbeltFormAfterSubmit).findByDisplayValue('Nebrius ridens')
+
+  const observationsTableAfterSubmit = within(fishbeltFormAfterSubmit).getAllByRole('table')[0]
+  const firstObservationRow = within(observationsTableAfterSubmit).getAllByRole('row')[1]
+
+  // the fish info button is only displayed on hover, so we query it by label instead of role
+  await user.click(within(firstObservationRow).getByLabelText('view_fish_info'))
+
+  expect(
+    await within(firstObservationRow).findByText('Nebrius ridens', { selector: 'label' }),
+  ).toBeInTheDocument()
+
+  const secondFishNameInput = within(observationsTableAfterSubmit).getAllByLabelText('fish_name')[1]
+
+  await user.clear(secondFishNameInput)
+  await user.type(secondFishNameInput, 'Mock fish group')
+
+  expect(await screen.findByRole('option', { name: 'Mock fish grouping' })).toBeInTheDocument()
+})

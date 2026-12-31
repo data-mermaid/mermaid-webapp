@@ -63,6 +63,25 @@ const FishBeltForm = ({ isNewRecord = true }) => {
     ? t('sample_units.errors.supporting_data_unavailable')
     : t('sample_units.errors.data_unavailable')
 
+  const applyFishNameData = useCallback(
+    ({ species, genera, families, groupings }) => {
+      setFishNameConstants(getFishNameConstants({ species, genera, families, groupings }))
+      setFishNameOptions(
+        getFishNameOptions({
+          species: getSelectableAttributes(species, currentUser.id),
+          genera,
+          families,
+          groupings,
+        }),
+      )
+      setFishSpecies(species)
+      setFishGenera(genera)
+      setFishFamilies(families)
+      setFishGroupings(groupings)
+    },
+    [currentUser],
+  )
+
   const _getSupportingData = useEffect(() => {
     if (databaseSwitchboardInstance && projectId && !isSyncInProgress) {
       const promises = [
@@ -114,20 +133,6 @@ const FishBeltForm = ({ isNewRecord = true }) => {
                 }
               }
 
-              const updateFishNameConstants = getFishNameConstants({
-                species: resolvedFishSpecies,
-                genera: fishGeneraResponse,
-                families: fishFamiliesResponse,
-                groupings: fishGroupingsResponse,
-              })
-
-              const updateFishNameOptions = getFishNameOptions({
-                species: getSelectableAttributes(resolvedFishSpecies, currentUser.id),
-                genera: fishGeneraResponse,
-                families: fishFamiliesResponse,
-                groupings: fishGroupingsResponse,
-              })
-
               const generaOptions = fishGeneraResponse.map((genus) => ({
                 label: genus.name,
                 value: genus.id,
@@ -144,13 +149,13 @@ const FishBeltForm = ({ isNewRecord = true }) => {
 
               setSites(sortArrayByObjectKey(sitesResponse, 'name'))
               setCollectRecordBeingEdited(collectRecordResponse)
-              setFishNameConstants(updateFishNameConstants)
-              setFishNameOptions(updateFishNameOptions)
               setModalAttributeOptions(generaOptions)
-              setFishSpecies(resolvedFishSpecies)
-              setFishGenera(fishGeneraResponse)
-              setFishFamilies(fishFamiliesResponse)
-              setFishGroupings(fishGroupingsResponse)
+              applyFishNameData({
+                species: resolvedFishSpecies,
+                genera: fishGeneraResponse,
+                families: fishFamiliesResponse,
+                groupings: fishGroupingsResponse,
+              })
               setIsLoading(false)
             }
           },
@@ -173,7 +178,7 @@ const FishBeltForm = ({ isNewRecord = true }) => {
     handleHttpResponseError,
     isSyncInProgress,
     errorMessage,
-    currentUser,
+    applyFishNameData,
   ])
 
   const closeNewObservationModal = () => {
@@ -214,17 +219,16 @@ const FishBeltForm = ({ isNewRecord = true }) => {
         databaseSwitchboardInstance.getFishSpecies(),
         databaseSwitchboardInstance.getFishGenera(),
         databaseSwitchboardInstance.getFishFamilies(),
-      ]).then(([species, genera, families]) => {
-        const updateFishNameOptions = getFishNameOptions({
-          species: getSelectableAttributes(species, currentUser.id),
-          genera,
-          families,
-        })
+        databaseSwitchboardInstance.getFishGroupings(),
+      ]).then(([species, genera, families, groupings]) => {
+        if (!isMounted.current) {
+          return
+        }
 
-        setFishNameOptions(updateFishNameOptions)
+        applyFishNameData({ species, genera, families, groupings })
       })
     }
-  }, [databaseSwitchboardInstance, currentUser])
+  }, [databaseSwitchboardInstance, applyFishNameData, isMounted])
 
   const onSubmitNewFishSpecies = ({ genusId, genusName, speciesName }) => {
     databaseSwitchboardInstance
