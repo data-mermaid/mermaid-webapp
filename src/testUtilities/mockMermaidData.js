@@ -769,6 +769,51 @@ const choices = {
       },
     ],
   },
+  fishgroupfunctions: {
+    name: 'fishgroupfunctions',
+    data: [
+      {
+        id: '110740ed-2223-4531-bf5e-c83db70f7e84',
+        name: 'piscivore',
+        updated_on: '2018-10-12T12:58:45.905338Z',
+      },
+      {
+        id: '4d268d15-a189-4925-b51f-fc7bddff5e47',
+        name: 'macro-invertivore',
+        updated_on: '2018-10-12T12:58:45.905235Z',
+      },
+      {
+        id: '93553f68-2e87-447e-b523-d98eb326081d',
+        name: 'pisci-invertivore',
+        updated_on: '2018-10-12T12:58:45.905312Z',
+      },
+    ],
+  },
+  fishgroupsizes: {
+    name: 'fishgroupsizes',
+    data: [
+      {
+        id: '239e669e-f42b-454d-a5ea-d2adf7198a51',
+        name: 'small group',
+        updated_on: '2018-10-12T12:58:45.793586Z',
+      },
+    ],
+  },
+  fishgrouptrophics: {
+    name: 'fishgrouptrophics',
+    data: [
+      {
+        id: '2dda0d31-dd2c-4ffa-8ea5-99c01f49802f',
+        name: 'invertivore-mobile',
+        updated_on: '2018-10-12T12:58:45.896015Z',
+      },
+      {
+        id: 'e7aeb7b3-6f85-437a-b538-a2b7141b8e1c',
+        name: 'piscivore',
+        updated_on: '2018-10-12T12:58:45.895921Z',
+      },
+    ],
+  },
   fishsizebins: {
     name: 'fishsizebins',
     data: [

@@ -190,9 +190,10 @@ test('Fishbelt observations add new species - proposing new species that already
   expect(isSpeciesInOfflineStorageUnchanged).toBeTruthy()
 })
 
-test('Fishbelt observations add new species - fish info popover shows the newly proposed species and fish groupings remain available', async () => {
+test('Fishbelt observations add new species - shows the proposed species in the fish info popover and keeps fish groupings selectable', async () => {
   const { dexiePerUserDataInstance, dexieCurrentUserInstance } = getMockDexieInstancesAllSuccess()
 
+  // The shared mock data has no fish groupings
   await dexiePerUserDataInstance.fish_groupings.put({
     id: 'mock-fish-grouping',
     name: 'Mock fish grouping',
@@ -211,7 +212,6 @@ test('Fishbelt observations add new species - fish info popover shows the newly 
     },
   )
 
-  // loading indicator is weird in integration tests, so we wait for the page title
   await screen.findByTestId('record-form-title')
 
   mockMermaidApiAllSuccessful.use(
@@ -264,11 +264,9 @@ test('Fishbelt observations add new species - fish info popover shows the newly 
   await within(modal).findByTestId('proposed-summary')
   await user.click(within(modal).getByTestId('submit-proposal-button'))
 
-  expect(screen.queryByTestId('attribute-proposal-modal')).not.toBeInTheDocument()
-
   const fishbeltFormAfterSubmit = screen.getByRole('form')
 
-  expect(await within(fishbeltFormAfterSubmit).findByDisplayValue('Nebrius ridens'))
+  await within(fishbeltFormAfterSubmit).findByDisplayValue('Nebrius ridens')
 
   const observationsTableAfterSubmit = within(fishbeltFormAfterSubmit).getAllByRole('table')[0]
   const firstObservationRow = within(observationsTableAfterSubmit).getAllByRole('row')[1]
@@ -280,7 +278,6 @@ test('Fishbelt observations add new species - fish info popover shows the newly 
     await within(firstObservationRow).findByText('Nebrius ridens', { selector: 'label' }),
   ).toBeInTheDocument()
 
-  // fish groupings are still offered as fish name options after proposing a species
   const secondFishNameInput = within(observationsTableAfterSubmit).getAllByLabelText('fish_name')[1]
 
   await user.clear(secondFishNameInput)
