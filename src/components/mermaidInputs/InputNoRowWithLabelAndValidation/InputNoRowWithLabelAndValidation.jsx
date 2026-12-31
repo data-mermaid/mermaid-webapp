@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 
 import {
@@ -8,8 +8,6 @@ import {
   LabelContainer,
   RequiredIndicator,
 } from '../../generic/form'
-import { useStopInputScrollingIncrementNumber } from '../../../library/useStopInputScrollingIncrementNumber'
-import InputNumberNoScrollWithUnit from '../../generic/InputNumberNoScrollWithUnit'
 
 import InputValidationInfo from '../InputValidationInfo/InputValidationInfo'
 import mermaidInputsPropTypes from '../mermaidInputsPropTypes'
@@ -35,10 +33,6 @@ const InputNoRowWithLabelAndValidation = ({
   testId = undefined,
   ...restOfProps
 }) => {
-  const textFieldRef = useRef()
-
-  useStopInputScrollingIncrementNumber(textFieldRef)
-
   const [internalShowHelperText, setInternalShowHelperText] = useState()
 
   useEffect(() => {
@@ -58,16 +52,7 @@ const InputNoRowWithLabelAndValidation = ({
     'data-testid': testId ? `${testId}-input` : undefined,
   }
 
-  const defaultInput = unit ? (
-    <InputNumberNoScrollWithUnit
-      {...inputProps}
-      unit={unit}
-      disabled={isInputDisabled}
-      {...restOfProps}
-    />
-  ) : (
-    <Input {...inputProps} {...restOfProps} ref={textFieldRef} />
-  )
+  const defaultInput = <Input {...inputProps} {...restOfProps} />
 
   const inputType = renderInput
     ? renderInput({ ...inputProps, unit, disabled: isInputDisabled })

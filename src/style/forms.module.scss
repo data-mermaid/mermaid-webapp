@@ -20,11 +20,6 @@
     outline: $border-medium solid $primary;
     outline-offset: -3px;
   }
-  &::-webkit-outer-spin-button,
-  &::-webkit-inner-spin-button {
-    -webkit-appearance: auto;
-    -moz-appearance: textfield;
-  }
   &:disabled {
     background: $disabled-input-background;
     cursor: not-allowed;
@@ -35,9 +30,6 @@
 //from form.Input
 .form__input {
   @include form-base;
-  &[type='number'] {
-    text-align: right;
-  }
   &[type='text'] {
     text-align: left;
   }
