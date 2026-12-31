@@ -9,6 +9,7 @@ import { IconDown, IconUp } from './icons'
 import { CoralAttributeIdsByType, getBleachingStatusPercents } from '../library/bleachingStatus'
 import { useTranslation } from 'react-i18next'
 import { InputOption } from '../App/mermaidData/mermaidDataTypes'
+import type { TranslationKey } from '../types/TranslationKey'
 
 interface BenthicAttribute extends InputOption {
   topLevelCategory: string
@@ -59,7 +60,7 @@ const StatusTh = styled(Th)`
 
 interface BleachingStatusPercent {
   id: number
-  translationKey: string
+  translationKey: TranslationKey
   percent: string
 }
 

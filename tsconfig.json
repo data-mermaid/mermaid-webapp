@@ -24,5 +24,5 @@
     "types": ["vite/client", "vitest/globals", "node"],
     "useUnknownInCatchVariables": true
   },
-  "include": ["src"]
+  "include": ["src", "i18next.d.ts"]
 }

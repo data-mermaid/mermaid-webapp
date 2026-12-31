@@ -7,6 +7,7 @@ import { MessageType } from '../../../types/constants'
 import { ButtonThatLooksLikeLinkUnderlined } from '../buttons'
 import { MessagePill } from '../InlineMessage/InlineMessage'
 import { useValidationDisclosure } from './ValidationDisclosure'
+import type { TranslationKey } from '../../../types/TranslationKey'
 
 interface GroupMessage {
   status?: MessageType
@@ -23,7 +24,7 @@ interface ValidationMessageGroupProps {
 const CHIP_STATUSES = ['error', 'warning', 'ignore'] as const
 
 // Shared with the form's status indicator chips, so a row's chip reads like the toolbar's.
-const CHIP_LABEL_KEYS: Record<(typeof CHIP_STATUSES)[number], string> = {
+const CHIP_LABEL_KEYS: Record<(typeof CHIP_STATUSES)[number], TranslationKey> = {
   error: 'sample_units.validation_status.chip_label_error',
   warning: 'sample_units.validation_status.chip_label_warning',
   ignore: 'sample_units.validation_status.chip_label_ignored',

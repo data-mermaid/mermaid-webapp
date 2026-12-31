@@ -1,6 +1,7 @@
 import i18n from '../../i18n'
+import type { TranslationKey } from '../types/TranslationKey'
 
-const POLICY_TOKENS: Record<number, string> = {
+const POLICY_TOKENS: Record<number, TranslationKey> = {
   10: 'data_sharing.private',
   50: 'data_sharing.public_summary',
   100: 'data_sharing.public',

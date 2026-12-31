@@ -2,6 +2,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import _ from 'lodash'
+import type { TranslationKey } from '../../../../types/TranslationKey'
 
 export interface Image {
   image_id: string
@@ -35,7 +36,7 @@ const formatImageNames = (imgNames: string[], count: number, t: TFunction): stri
 
 const formatDuplicateImagesMessage = (
   images: Image[],
-  locationKey: string,
+  locationKey: TranslationKey,
   t: TFunction,
 ): string | null => {
   if (images.length === 0) {

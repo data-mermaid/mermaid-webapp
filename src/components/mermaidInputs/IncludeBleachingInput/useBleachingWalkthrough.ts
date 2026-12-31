@@ -11,6 +11,7 @@ import {
   getIsAccountFromBeforeRelease,
 } from '../../../library/releaseAnnouncements'
 import { links } from '../../../link_constants'
+import type { TranslationKey } from '../../../types/TranslationKey'
 
 // Gives a saved record's values time to replace the form's defaults, so the field step reads the
 // record's own Include bleaching value.
@@ -75,7 +76,7 @@ export const useBleachingWalkthrough = (includeBleaching: string) => {
       }
 
       let isTornDownByEffect = false
-      let nextButtonTextKey = 'buttons.done'
+      let nextButtonTextKey: TranslationKey = 'buttons.done'
 
       if (isFieldStep) {
         nextButtonTextKey = isBleachingOn ? 'buttons.next_page' : 'bleaching_walkthrough.got_it'
