@@ -172,3 +172,35 @@ test('A failed health check and the browser going offline are reported', async (
 
   expect(getReportedReasons()).toContain('browser_offline')
 })
+
+// reportOfflineSwitch reports each reason once per page load, and this test's offline event uses up
+// browser_offline, so it has to run after the test that expects that report.
+test('A failed health check right after the browser reconnects is retried and brings the app back online', async () => {
+  useFakeTimersThatStillTick()
+  let healthCheckCount = 0
+  mockMermaidApiAllSuccessful.use(
+    http.get(`${apiBaseUrl}/health/`, () => {
+      healthCheckCount += 1
+
+      // The first check after reconnecting fails while the network is still coming back
+      return healthCheckCount === 2 ? HttpResponse.error() : HttpResponse.json({}, { status: 200 })
+    }),
+  )
+
+  const onlineStatus = mountProviderAndCaptureStatus()
+
+  await waitFor(() => expect(healthCheckCount).toBe(1))
+
+  act(() => {
+    window.dispatchEvent(new Event('offline'))
+  })
+  await waitFor(() => expect(onlineStatus.isAppOnline).toBe(false))
+
+  act(() => {
+    window.dispatchEvent(new Event('online'))
+  })
+  await waitFor(() => expect(healthCheckCount).toBe(2))
+  await act(() => vi.advanceTimersByTimeAsync(5000))
+
+  await waitFor(() => expect(onlineStatus.isAppOnline).toBe(true))
+})
