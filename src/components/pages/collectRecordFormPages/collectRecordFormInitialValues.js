@@ -1,4 +1,5 @@
 import { dateFormat } from '../../../library/strings/dateFormat'
+import { hasNonEmptyValue } from '../../../library/hasNonEmptyValue'
 import { toIncludeBleachingFormValue } from '../../../library/bleachingStatus'
 
 const getCollectRecordDataInitialValues = (collectRecord) => {
@@ -59,12 +60,11 @@ const getBenthicPhotoQuadratAdditionalValues = (collectRecord) => {
   }
 }
 
-const isEmptyValue = (value) => value === undefined || value === null || value === ''
-
 const getIsIntervalSizeAsStart = ({ interval_size, interval_start, is_interval_size_as_start }) => {
   const isSyncedFlag = is_interval_size_as_start ?? true
+  const hasBothValues = hasNonEmptyValue(interval_size) && hasNonEmptyValue(interval_start)
 
-  if (!isSyncedFlag || isEmptyValue(interval_size) || isEmptyValue(interval_start)) {
+  if (!isSyncedFlag || !hasBothValues) {
     return isSyncedFlag
   }
 
