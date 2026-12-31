@@ -32,6 +32,15 @@ const promptToReload = () => {
 }
 
 /**
+ * Chrome rejects register() with this when it can't reach the origin's storage: site data blocked
+ * for the domain, a full disk or quota, or a damaged profile. That is a problem with the user's
+ * browser rather than with the app, so it shouldn't raise a high-priority error.
+ */
+export const isStorageUnavailableError = (error: unknown) =>
+  typeof (error as { message?: unknown })?.message === 'string' &&
+  (error as { message: string }).message.includes('Failed to access storage')
+
+/**
  * Registers the workbox service worker that vite-plugin-pwa emits as service-worker.js.
  *
  * The browser only fetches the script when it has no active worker for this scope, so a
@@ -61,12 +70,19 @@ export const registerServiceWorker = () => {
 
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/service-worker.js', { scope: '/' }).catch((error) => {
-      Sentry.captureException(error, {
-        extra: {
-          isNavigatorOnline: navigator.onLine,
-          visibilityState: document.visibilityState,
-        },
-      })
+      const extra = {
+        isNavigatorOnline: navigator.onLine,
+        visibilityState: document.visibilityState,
+      }
+      if (isStorageUnavailableError(error)) {
+        Sentry.captureException(error, {
+          level: 'warning',
+          tags: { sw_failure: 'storage_unavailable' },
+          extra,
+        })
+      } else {
+        Sentry.captureException(error, { extra })
+      }
       // Registration can fail before the translation file has loaded.
       const showToast = () => toast.error(...getToastArguments(i18n.t('offline.setup_failed')))
       if (i18n.isInitialized) {
