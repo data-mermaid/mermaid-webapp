@@ -61,7 +61,10 @@ const SubmittedHabitatComplexityInfoTable = ({
           title={`${t('sample_units.transect_length_surveyed')} (${t('measurements.meter_short')})`}
           value={len_surveyed}
         />
-        <TableRowItem title={t('interval_size_m')} value={interval_size} />
+        <TableRowItem
+          title={`${t('observations.interval_size')} (${t('measurements.meter_short')})`}
+          value={interval_size}
+        />
         <TableRowItem title={t('reef_slope')} options={reefslopes.data} value={reef_slope} />
         <TableRowItem title={t('visibility')} options={visibilities.data} value={visibility} />
         <TableRowItem title={t('current')} options={currents.data} value={current} />

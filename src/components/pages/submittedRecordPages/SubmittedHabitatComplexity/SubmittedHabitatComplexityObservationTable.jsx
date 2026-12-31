@@ -32,7 +32,7 @@ const SubmittedHabitatComplexityObservationTable = ({ choices, submittedRecord =
           <thead>
             <Tr>
               <TheadItem> </TheadItem>
-              <TheadItem $align="left">{t('interval')}</TheadItem>
+              <TheadItem $align="left">{t('observations.interval')}</TheadItem>
               <TheadItem $align="right">{t('habitat_complexity_score')}</TheadItem>
             </Tr>
           </thead>

@@ -253,7 +253,7 @@ const BeltInvertForm = ({ isNewRecord = true }: BeltInvertFormProps) => {
         setIsNewAttributeModalOpen(false)
       })
       .catch((error) => {
-        const errorMessage = error.message || t('sample_units.errors.please_try_again')
+        const errorMessage = error.message || t('try_again')
         if (error.message === 'Invert species already exists') {
           const existingSpeciesName = error.existingSpecies?.name
           toast.error(
