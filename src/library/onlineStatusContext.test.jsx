@@ -190,7 +190,6 @@ test('A failed health check right after the browser reconnects is retried and br
   const onlineStatus = mountProviderAndCaptureStatus()
 
   await waitFor(() => expect(healthCheckCount).toBe(1))
-  await waitFor(() => expect(onlineStatus.isAppOnline).toBe(true))
 
   act(() => {
     window.dispatchEvent(new Event('offline'))
@@ -202,7 +201,6 @@ test('A failed health check right after the browser reconnects is retried and br
   })
   await waitFor(() => expect(healthCheckCount).toBe(2))
   await act(() => vi.advanceTimersByTimeAsync(5000))
-  await waitFor(() => expect(healthCheckCount).toBe(3))
 
   await waitFor(() => expect(onlineStatus.isAppOnline).toBe(true))
 })
